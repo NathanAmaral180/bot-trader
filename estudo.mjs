@@ -1,10 +1,10 @@
-// Estudo da equipe de bots (aprendizado contÃ­nuo, sem ver o futuro).
+// Estudo da equipe de bots (aprendizado contínuo, sem ver o futuro).
 //
-// SÃ£o 3 bots, cada um com um caminho (famÃ­lia de estratÃ©gia) diferente. Todo mÃªs:
+// São 3 bots, cada um com um caminho (família de estratégia) diferente. Todo mês:
 //  1. Cada bot estuda os 365 dias anteriores e escolhe a melhor regra DENTRO do seu caminho.
-//  2. A equipe divide o dinheiro: quem foi melhor nos Ãºltimos 3 meses recebe 50%, o 2Âº 30%, o 3Âº 20%.
-//     Assim o caminho que estÃ¡ dando certo "puxa" mais dinheiro, mas nenhum bot para de explorar.
-//  3. Todos operam o mÃªs seguinte sem conhecer o futuro. Depois avanÃ§a um mÃªs e repete.
+//  2. A equipe divide o dinheiro: quem foi melhor nos últimos 3 meses recebe 50%, o 2º 30%, o 3º 20%.
+//     Assim o caminho que está dando certo "puxa" mais dinheiro, mas nenhum bot para de explorar.
+//  3. Todos operam o mês seguinte sem conhecer o futuro. Depois avança um mês e repete.
 //
 // Gera progresso.json (usado pela demo) e evolucao.html.  Uso: node estudo.mjs
 
@@ -21,7 +21,7 @@ const DIA = 86400000, TREINO = 365, TESTE = 30, AQUEC = 200, HISTORICO = 2200, I
 
 const data = (t) => new Date(t).toISOString().slice(0, 10);
 
-// Divide o dinheiro conforme o resultado somado dos Ãºltimos 3 meses
+// Divide o dinheiro conforme o resultado somado dos últimos 3 meses
 function calcularPesos(ultimos) {
   if (ultimos.length < JANELA) return Object.fromEntries(BOTS.map((b) => [b.id, 1 / BOTS.length]));
   const soma = (id) => ultimos.reduce((s, p) => s + p.bots[id].lucro, 0);
@@ -69,7 +69,7 @@ async function main() {
     return { lucro: lucro / moedas.length, hold: hold / moedas.length, ganhas, fechadas };
   }
 
-  // ---------- Caminhada mÃªs a mÃªs ----------
+  // ---------- Caminhada mês a mês ----------
   const passos = [];
   const din = { equipe: INICIAL, mercado: INICIAL, ...Object.fromEntries(BOTS.map((b) => [b.id, INICIAL])) };
   const anterior = {};
@@ -82,7 +82,7 @@ async function main() {
       const ap = aprender(listaDe[b.id], inicio - TREINO * DIA, inicio);
       const r = ap.config ? operar(ap.config, inicio, fim) : { lucro: 0, hold: operar(todas[0], inicio, fim).hold, ganhas: 0, fechadas: 0 };
       hold = r.hold;
-      bots[b.id] = { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Ficou parado: nenhuma regra funcionou no Ãºltimo ano.',
+      bots[b.id] = { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Ficou parado: nenhuma regra funcionou no último ano.',
         mudou: !!anterior[b.id] && !!ap.config && chave(anterior[b.id]) !== chave(ap.config),
         lucro: +r.lucro.toFixed(2), ganhas: r.ganhas, fechadas: r.fechadas };
       if (ap.config) anterior[b.id] = ap.config;
@@ -121,17 +121,17 @@ async function main() {
 }
 
 // =====================================================================
-// PÃ¡gina
+// Página
 // =====================================================================
 const us = (n) => 'US$ ' + Math.round(n).toLocaleString('pt-BR');
-const sinal = (n) => (n >= 0 ? '+' : 'âˆ’') + 'US$ ' + Math.abs(Math.round(n)).toLocaleString('pt-BR');
-const pct = (n) => (n >= 0 ? '+' : 'âˆ’') + Math.abs(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+const sinal = (n) => (n >= 0 ? '+' : '−') + 'US$ ' + Math.abs(Math.round(n)).toLocaleString('pt-BR');
+const pct = (n) => (n >= 0 ? '+' : '−') + Math.abs(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
 const cls = (n) => (n >= 0 ? 'pos' : 'neg');
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const mes = (d) => `${MESES[+d.slice(5, 7) - 1]}/${d.slice(2, 4)}`;
 const BOT = Object.fromEntries(BOTS.map((b) => [b.id, b]));
 
-// pior queda: do maior valor atÃ© o menor valor depois dele
+// pior queda: do maior valor até o menor valor depois dele
 function piorQueda(ps, k) {
   let topo = { v: INICIAL, d: ps[0].inicio }, pior = { de: topo, ate: topo, perda: 0 };
   for (const p of ps) {
@@ -143,9 +143,9 @@ function piorQueda(ps, k) {
 }
 
 function grafico(ps) {
-  const W = 900, H = 320, m = { l: 64, r: 150, t: 16, b: 30 };
+  const W = 900, H = 320, m = { l: 78, r: 150, t: 16, b: 30 };
   const series = [
-    { k: 'mercado', nome: 'SÃ³ guardar', cor: '#6b7785', larg: 1.5, tr: '5 4' },
+    { k: 'mercado', nome: 'Só guardar', cor: '#6b7785', larg: 1.5, tr: '5 4' },
     ...BOTS.map((b) => ({ k: b.id, nome: b.nome, cor: b.cor, larg: 1.6 })),
     { k: 'equipe', nome: 'Equipe', cor: '#f2f5f8', larg: 3.2 },
   ];
@@ -157,7 +157,7 @@ function grafico(ps) {
   const y = (v) => m.t + (1 - v / topo) * (H - m.t - m.b);
   const ticks = []; for (let t = 0; t <= topo; t += passo) ticks.push(t);
   const anos = []; ps.forEach((p, i) => { if (!i || p.inicio.slice(0, 4) !== ps[i - 1].inicio.slice(0, 4)) anos.push({ i: i + 1, a: p.inicio.slice(0, 4) }); });
-  // rÃ³tulos no fim das linhas, sem sobrepor
+  // rótulos no fim das linhas, sem sobrepor
   const rot = series.map((s) => ({ ...s, v: pts.at(-1).dinheiro[s.k], y: y(pts.at(-1).dinheiro[s.k]) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < rot.length; i++) if (rot[i].y - rot[i - 1].y < 16) rot[i].y = rot[i - 1].y + 16;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quanto US$ 1.000 virou com cada bot">
@@ -175,13 +175,13 @@ function pagina(pr) {
   const maxEq = Math.max(...ps.map((p) => p.dinheiro.equipe));
   const anosTxt = (ps.length / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
-  // EstÃ¡ evoluindo? ganho mÃ©dio por mÃªs (em US$ a cada US$ 1.000) no 1Âº ano x Ãºltimo ano
+  // Está evoluindo? ganho médio por mês (em US$ a cada US$ 1.000) no 1º ano x último ano
   const mediaMes = (xs) => xs.reduce((s, p) => s + p.equipe, 0) / xs.length * 10;
   const ini = mediaMes(ps.slice(0, 12)), fim = mediaMes(ps.slice(-12));
   const mercIni = ps.slice(0, 12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
   const mercFim = ps.slice(-12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
   const dif = fim - ini;
-  const evol = dif > 2 ? { txt: 'SIM, EVOLUIU', c: 'pos' } : dif < -2 ? { txt: 'NÃƒO, PIOROU', c: 'neg' } : { txt: 'FICOU IGUAL', c: 'neutro' };
+  const evol = dif > 2 ? { txt: 'SIM, EVOLUIU', c: 'pos' } : dif < -2 ? { txt: 'NÃO, PIOROU', c: 'neg' } : { txt: 'FICOU IGUAL', c: 'neutro' };
   const escala = Math.max(Math.abs(ini), Math.abs(fim), Math.abs(mercIni), Math.abs(mercFim), 1);
   const barra = (v, rot, cor) => `<div class="barra"><span class="br-rot">${rot}</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="${v >= 0 ? 'left:50%' : `right:50%`};width:${Math.abs(v) / escala * 50}%;background:${cor}"></span></span><span class="br-num ${cls(v)}">${sinal(v)}</span></div>`;
 
@@ -189,18 +189,18 @@ function pagina(pr) {
   const meses = Object.fromEntries(BOTS.map((b) => [b.id, ps.filter((p) => p.vencedor === b.id).length]));
   const ranking = BOTS.slice().sort((a, b) => d[b.id] - d[a.id]);
   const cards = ranking.map((b, i) => `<article class="bot" style="--c:${b.cor}">
-    <div class="bot-topo"><span class="pos-n">${i + 1}Âº</span><h3>${b.nome}</h3><span class="peso">${Math.round(pr.pesosAtuais[b.id] * 100)}% do dinheiro hoje</span></div>
+    <div class="bot-topo"><span class="pos-n">${i + 1}º</span><h3>${b.nome}</h3><span class="peso">${Math.round(pr.pesosAtuais[b.id] * 100)}% do dinheiro hoje</span></div>
     <p class="ideia">${b.ideia}</p>
-    <div class="bot-num"><span class="grande ${cls(d[b.id] - INICIAL)}">${us(d[b.id])}</span><span class="mudo">comeÃ§ou com ${us(INICIAL)} Â· ${sinal(d[b.id] - INICIAL)}</span></div>
-    <p class="mudo pq">Foi o melhor do mÃªs ${meses[b.id]} vezes em ${ps.length}.</p>
-    <p class="regra"><strong>Regra que estÃ¡ usando agora:</strong> ${pr.atuais[b.id].descricao}</p>
+    <div class="bot-num"><span class="grande ${cls(d[b.id] - INICIAL)}">${us(d[b.id])}</span><span class="mudo">começou com ${us(INICIAL)} · ${sinal(d[b.id] - INICIAL)}</span></div>
+    <p class="mudo pq">Foi o melhor do mês ${meses[b.id]} vezes em ${ps.length}.</p>
+    <p class="regra"><strong>Regra que está usando agora:</strong> ${pr.atuais[b.id].descricao}</p>
   </article>`).join('');
 
   const linhas = ps.slice().reverse().map((p, i, arr) => {
     const prox = arr[i + 1];
     const trocou = prox && p.lider && prox.lider && p.lider !== prox.lider;
     return `<tr><td>${mes(p.inicio)}</td>
-    <td>${p.lider ? `<span class="dot" style="background:${BOT[p.lider].cor}"></span>${BOT[p.lider].nome}${trocou ? ' <span class="chip">NOVO LÃDER</span>' : ''}` : '<span class="mudo">dividido igual</span>'}</td>
+    <td>${p.lider ? `<span class="dot" style="background:${BOT[p.lider].cor}"></span>${BOT[p.lider].nome}${trocou ? ' <span class="chip">NOVO LÍDER</span>' : ''}` : '<span class="mudo">dividido igual</span>'}</td>
     <td><span class="dot" style="background:${BOT[p.vencedor].cor}"></span>${BOT[p.vencedor].nome}</td>
     <td class="${cls(p.ganhoEquipe)}">${sinal(p.ganhoEquipe)}</td>
     <td class="${cls(p.mercado)}">${pct(p.mercado)}</td>
@@ -211,10 +211,10 @@ function pagina(pr) {
     ? `A equipe ganhou mais do que simplesmente guardar as moedas.`
     : ganhoEquipe > 0
       ? `A equipe deu lucro, mas ganhou menos do que simplesmente guardar as moedas. Em troca, perdeu muito menos nas quedas.`
-      : `A equipe ainda nÃ£o deu lucro.`;
+      : `A equipe ainda não deu lucro.`;
 
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EvoluÃ§Ã£o dos Bots</title>
+<title>Evolução dos Bots</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#0f1419;--painel:#171e26;--linha:#26313d;--texto:#e6ebf0;--suave:#8b98a6;--ouro:#e0a84a;--alta:#3fb68b;--baixa:#e5605a;color-scheme:dark}
@@ -260,69 +260,69 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .chip{font:700 10px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:4px;background:rgba(224,168,74,.15);color:var(--ouro);margin-left:4px}
 .aviso{font-size:13px;color:var(--suave);border:1px dashed var(--linha);border-radius:8px;padding:12px 16px;margin:0}
 </style></head><body><div class="w">
-<nav><a href="./">DiÃ¡rio da Demo</a><a class="at" href="evolucao.html">EvoluÃ§Ã£o</a><a href="painel.html">Mesa de Treino</a></nav>
+<nav><a href="./">Diário da Demo</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
 
-<header><h1>EvoluÃ§Ã£o dos Bots</h1>
-<p class="sub">SimulaÃ§Ã£o com dinheiro de mentira, desde ${mes(ps[0].inicio)} (${anosTxt} anos), em 6 criptomoedas. Atualizada em ${pr.geradoEm.slice(8, 10)}/${pr.geradoEm.slice(5, 7)}/${pr.geradoEm.slice(0, 4)}.</p></header>
+<header><h1>Evolução dos Bots</h1>
+<p class="sub">Simulação com dinheiro de mentira, desde ${mes(ps[0].inicio)} (${anosTxt} anos), em 6 criptomoedas. Atualizada em ${pr.geradoEm.slice(8, 10)}/${pr.geradoEm.slice(5, 7)}/${pr.geradoEm.slice(0, 4)}.</p></header>
 
 <section>
   <div class="resp">
-    <div><div class="r">A equipe comeÃ§ou com</div><div class="v">${us(INICIAL)}</div><div class="mudo">em ${mes(ps[0].inicio)}</div></div>
+    <div><div class="r">A equipe começou com</div><div class="v">${us(INICIAL)}</div><div class="mudo">em ${mes(ps[0].inicio)}</div></div>
     <div><div class="r">Hoje tem</div><div class="v ${cls(ganhoEquipe)}">${us(d.equipe)}</div><div class="${cls(ganhoEquipe)}">${ganhoEquipe >= 0 ? 'ganhou' : 'perdeu'} ${us(Math.abs(ganhoEquipe))} (${pct(ganhoEquipe / 10)})</div></div>
-    <div><div class="r">Pior momento</div><div class="v neg">âˆ’${us(qEq.perda)}</div><div class="mudo">caiu de ${us(qEq.de.v)} para ${us(qEq.ate.v)} (${mes(qEq.de.d)} â†’ ${mes(qEq.ate.d)})</div></div>
+    <div><div class="r">Pior momento</div><div class="v neg">−${us(qEq.perda)}</div><div class="mudo">caiu de ${us(qEq.de.v)} para ${us(qEq.ate.v)} (${mes(qEq.de.d)} → ${mes(qEq.ate.d)})</div></div>
   </div>
 </section>
 
 <section class="b">
   <p class="frase">${veredito}</p>
   <div class="comp">
-    <div><div class="r">Se tivesse sÃ³ comprado e guardado as moedas</div><div class="v ${cls(ganhoMercado)}">${us(d.mercado)}</div><div class="mudo">${ganhoMercado >= 0 ? 'ganharia' : 'perderia'} ${us(Math.abs(ganhoMercado))}</div></div>
-    <div><div class="r">Pior momento de quem sÃ³ guardou</div><div class="v neg">âˆ’${us(qMe.perda)}</div><div class="mudo">caiu de ${us(qMe.de.v)} para ${us(qMe.ate.v)} (${mes(qMe.de.d)} â†’ ${mes(qMe.ate.d)})</div></div>
+    <div><div class="r">Se tivesse só comprado e guardado as moedas</div><div class="v ${cls(ganhoMercado)}">${us(d.mercado)}</div><div class="mudo">${ganhoMercado >= 0 ? 'ganharia' : 'perderia'} ${us(Math.abs(ganhoMercado))}</div></div>
+    <div><div class="r">Pior momento de quem só guardou</div><div class="v neg">−${us(qMe.perda)}</div><div class="mudo">caiu de ${us(qMe.de.v)} para ${us(qMe.ate.v)} (${mes(qMe.de.d)} → ${mes(qMe.ate.d)})</div></div>
   </div>
-  <p class="sub">Maior valor que a equipe jÃ¡ teve: ${us(maxEq)}.</p>
+  <p class="sub">Maior valor que a equipe já teve: ${us(maxEq)}.</p>
 </section>
 
 <section class="b">
-  <h2>Ele estÃ¡ evoluindo?</h2>
+  <h2>Ele está evoluindo?</h2>
   <div class="selo ${evol.c}">${evol.txt}</div>
-  <p class="sub" style="margin-top:0">Quanto a equipe ganhava por mÃªs, em mÃ©dia, a cada US$ 1.000. Comparando o primeiro ano com o Ãºltimo ano.</p>
+  <p class="sub" style="margin-top:0">Quanto a equipe ganhava por mês, em média, a cada US$ 1.000. Comparando o primeiro ano com o último ano.</p>
   <div class="barras">
-    ${barra(ini, `Equipe no 1Âº ano`, '#8b98a6')}
-    ${barra(fim, `Equipe no Ãºltimo ano`, '#f2f5f8')}
-    ${barra(mercIni, `<span class="mudo">Mercado no 1Âº ano</span>`, '#3a4654')}
-    ${barra(mercFim, `<span class="mudo">Mercado no Ãºltimo ano</span>`, '#3a4654')}
+    ${barra(ini, `Equipe no 1º ano`, '#8b98a6')}
+    ${barra(fim, `Equipe no último ano`, '#f2f5f8')}
+    ${barra(mercIni, `<span class="mudo">Mercado no 1º ano</span>`, '#3a4654')}
+    ${barra(mercFim, `<span class="mudo">Mercado no último ano</span>`, '#3a4654')}
   </div>
-  <p class="sub">${dif > 2 ? `No Ãºltimo ano a equipe ganha ${sinal(dif)} a mais por mÃªs do que no comeÃ§o.` : dif < -2 ? `No Ãºltimo ano a equipe ganha ${sinal(dif).replace('âˆ’', '')} a menos por mÃªs do que no comeÃ§o.` : 'O resultado por mÃªs praticamente nÃ£o mudou entre o comeÃ§o e agora.'} ${fim > mercFim ? 'No Ãºltimo ano ela foi melhor que o mercado, que caiu.' : ''}</p>
+  <p class="sub">${dif > 2 ? `No último ano a equipe ganha ${sinal(dif)} a mais por mês do que no começo.` : dif < -2 ? `No último ano a equipe ganha ${sinal(dif).replace('−', '')} a menos por mês do que no começo.` : 'O resultado por mês praticamente não mudou entre o começo e agora.'} ${fim > mercFim ? 'No último ano ela foi melhor que o mercado, que caiu.' : ''}</p>
 </section>
 
 <section>
   <h2>A corrida dos bots</h2>
-  <p class="sub">Cada bot segue um caminho diferente e estuda sozinho para melhorar nele. Todo mÃªs, quem foi melhor nos Ãºltimos 3 meses recebe 50% do dinheiro da equipe, o 2Âº recebe 30% e o 3Âº 20%. Assim o caminho que estÃ¡ dando certo puxa os outros, mas ninguÃ©m para de tentar.</p>
+  <p class="sub">Cada bot segue um caminho diferente e estuda sozinho para melhorar nele. Todo mês, quem foi melhor nos últimos 3 meses recebe 50% do dinheiro da equipe, o 2º recebe 30% e o 3º 20%. Assim o caminho que está dando certo puxa os outros, mas ninguém para de tentar.</p>
   <div class="bots" style="margin-top:14px">${cards}</div>
 </section>
 
 <section class="b">
   <h2>Quanto US$ 1.000 virou</h2>
-  <p class="sub">A linha branca grossa Ã© a equipe. A tracejada cinza Ã© quem sÃ³ comprou e guardou.</p>
+  <p class="sub">A linha branca grossa é a equipe. A tracejada cinza é quem só comprou e guardou.</p>
   <div class="gwrap">${grafico(ps)}</div>
 </section>
 
 <section class="b">
-  <h2>MÃªs a mÃªs</h2>
-  <p class="sub">LÃ­der Ã© quem recebeu mais dinheiro naquele mÃªs. Melhor do mÃªs Ã© quem mais ganhou no fim.</p>
-  <div class="t"><table><thead><tr><th>MÃªs</th><th>LÃ­der (mais dinheiro)</th><th>Melhor do mÃªs</th><th>Equipe ganhou</th><th>Mercado</th><th>Dinheiro da equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <h2>Mês a mês</h2>
+  <p class="sub">Líder é quem recebeu mais dinheiro naquele mês. Melhor do mês é quem mais ganhou no fim.</p>
+  <div class="t"><table><thead><tr><th>Mês</th><th>Líder (mais dinheiro)</th><th>Melhor do mês</th><th>Equipe ganhou</th><th>Mercado</th><th>Dinheiro da equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>
 </section>
 
 <section class="b">
   <h2>Como o estudo funciona</h2>
   <div class="passos3">
-    <div><b>1. Estuda o passado</b>Todo mÃªs, cada bot olha o Ãºltimo ano e testa centenas de regras do seu caminho para achar a melhor.</div>
-    <div><b>2. Opera sem ver o futuro</b>Usa essa regra no mÃªs seguinte, que ele nunca viu. Ã‰ isso que torna o teste honesto.</div>
-    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos Ãºltimos 3 meses recebe mais dinheiro. Depois avanÃ§a um mÃªs e repete.</div>
+    <div><b>1. Estuda o passado</b>Todo mês, cada bot olha o último ano e testa centenas de regras do seu caminho para achar a melhor.</div>
+    <div><b>2. Opera sem ver o futuro</b>Usa essa regra no mês seguinte, que ele nunca viu. É isso que torna o teste honesto.</div>
+    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos últimos 3 meses recebe mais dinheiro. Depois avança um mês e repete.</div>
   </div>
 </section>
 
-<p class="aviso">Tudo aqui Ã© simulaÃ§Ã£o com dinheiro de mentira, jÃ¡ descontando as taxas da corretora (0,1% por operaÃ§Ã£o). Resultado passado nÃ£o garante resultado futuro. Os bots nÃ£o preveem o futuro: eles escolhem a regra que funcionou melhor no Ãºltimo ano.</p>
+<p class="aviso">Tudo aqui é simulação com dinheiro de mentira, já descontando as taxas da corretora (0,1% por operação). Resultado passado não garante resultado futuro. Os bots não preveem o futuro: eles escolhem a regra que funcionou melhor no último ano.</p>
 </div></body></html>`;
 }
 
