@@ -562,6 +562,7 @@ function balao(b, html, x, y, mini) {
   let el = baloes[b.id];
   if (!el) { el = document.createElement('div'); el.className = 'pensa'; el.style.setProperty('--c', b.cor); el.style.setProperty('--cEsc', b.esc); $('palco').appendChild(el); baloes[b.id] = el; }
   el.classList.toggle('mini', !!mini);
+  el.style.zIndex = mini ? 1 : 3;
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
   el.style.opacity = html ? 1 : 0;
   el.style.left = (x / W * 100) + '%'; el.style.top = (y / H * 100) + '%';
