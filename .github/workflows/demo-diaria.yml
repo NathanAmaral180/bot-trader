@@ -1,14 +1,23 @@
-﻿# Roda a demo do bot todo dia e publica o relatÃ³rio.
-# Nenhuma ordem real Ã© enviada: sÃ³ dados pÃºblicos e dinheiro fictÃ­cio.
-name: Demo diÃ¡ria do bot
+﻿# Roda a demo do bot de hora em hora e reestuda o mercado uma vez por dia.
+# Nenhuma ordem real é enviada: só dados públicos e dinheiro fictício.
+name: Demo diária do bot
 
 on:
   schedule:
-    - cron: '30 0 * * *'   # 00:30 UTC = 21:30 em BrasÃ­lia, logo apÃ³s fechar a vela diÃ¡ria
-  workflow_dispatch:        # permite rodar na mÃ£o pela aba Actions
+    - cron: '7 * * * *'     # todo hora, no minuto 7
+  workflow_dispatch:        # permite rodar na mão pela aba Actions
+    inputs:
+      estudar:
+        description: 'Refazer o estudo agora'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
+
+concurrency:
+  group: demo
+  cancel-in-progress: false
 
 jobs:
   demo:
@@ -20,16 +29,26 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Atualizar carteira fictÃ­cia
+      # O estudo roda uma vez por dia (logo após fechar a vela diária) ou quando pedido na mão
+      - name: Estudar o mercado
+        run: |
+          HORA=$(date -u +%H)
+          if [ "${{ inputs.estudar }}" = "true" ] || [ "$HORA" = "00" ] || [ ! -f progresso.json ]; then
+            node estudo.mjs
+          else
+            echo "Estudo de hoje já feito; pulando."
+          fi
+
+      - name: Atualizar carteira fictícia
         run: node demo-diario.mjs
 
-      - name: Publicar relatÃ³rio como pÃ¡gina inicial
+      - name: Publicar relatório como página inicial
         run: cp relatorio.html index.html
 
-      - name: Salvar resultado no repositÃ³rio
+      - name: Salvar resultado no repositório
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add carteira-demo.json relatorio.html index.html
-          git diff --staged --quiet || git commit -m "Demo: atualizaÃ§Ã£o de $(date -u +%Y-%m-%d)"
-          git push
+          git add carteira-demo.json relatorio.html index.html progresso.json evolucao.html
+          git diff --staged --quiet || git commit -m "Demo: atualização de $(date -u +'%Y-%m-%d %H:%M')"
+          git pull --rebase -q && git push

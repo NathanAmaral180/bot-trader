@@ -1,0 +1,2040 @@
+{
+ "geradoEm": "2026-12-01T02:47:39.414Z",
+ "combinacoesTestadas": 1224,
+ "configAtual": {
+  "rapida": 5,
+  "lenta": 20,
+  "rsiMax": 70,
+  "rsiCompra": 30,
+  "rsiVenda": 60,
+  "janela": 10,
+  "stop": 0,
+  "alvo": 0.05,
+  "movel": 0.06,
+  "tendencia": false,
+  "estrategia": "medias"
+ },
+ "descricaoAtual": "Cruzamento de médias 5/20 · stop móvel 6% · alvo 5%",
+ "passos": [
+  {
+   "inicio": "2022-06-11",
+   "fim": "2022-07-10",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": true,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · só a favor da tendência",
+   "mudou": false,
+   "treino": {
+    "lucro": 57.87048390922365,
+    "acerto": 34.61538461538461,
+    "operacoes": 26
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -11.43,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 100,
+    "hold": 88.57,
+    "fixa": 100
+   }
+  },
+  {
+   "inicio": "2022-07-11",
+   "fim": "2022-08-09",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": true,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · só a favor da tendência",
+   "mudou": false,
+   "treino": {
+    "lucro": 69.28878424919081,
+    "acerto": 39.130434782608695,
+    "operacoes": 23
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 27.34,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 100,
+    "hold": 112.78,
+    "fixa": 100
+   }
+  },
+  {
+   "inicio": "2022-08-10",
+   "fim": "2022-09-08",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.04,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": true,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 4% · só a favor da tendência",
+   "mudou": true,
+   "treino": {
+    "lucro": 43.04322515123878,
+    "acerto": 15.789473684210526,
+    "operacoes": 19
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -15.35,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 100,
+    "hold": 95.48,
+    "fixa": 100
+   }
+  },
+  {
+   "inicio": "2022-09-09",
+   "fim": "2022-10-08",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.015,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%",
+   "mudou": true,
+   "treino": {
+    "lucro": 12.031245055407226,
+    "acerto": 98.38709677419355,
+    "operacoes": 62
+   },
+   "teste": {
+    "lucro": 0.22,
+    "ganhas": 1,
+    "fechadas": 1
+   },
+   "hold": -0.48,
+   "fixa": -0.42,
+   "moedas": 6,
+   "curva": {
+    "bot": 100.22,
+    "hold": 95.01,
+    "fixa": 99.58
+   }
+  },
+  {
+   "inicio": "2022-10-09",
+   "fim": "2022-11-07",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.015,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%",
+   "mudou": false,
+   "treino": {
+    "lucro": 11.714938250065083,
+    "acerto": 98.36065573770492,
+    "operacoes": 61
+   },
+   "teste": {
+    "lucro": 0.65,
+    "ganhas": 3,
+    "fechadas": 3
+   },
+   "hold": 16.98,
+   "fixa": 1.42,
+   "moedas": 6,
+   "curva": {
+    "bot": 100.87,
+    "hold": 111.15,
+    "fixa": 100.99
+   }
+  },
+  {
+   "inicio": "2022-11-08",
+   "fim": "2022-12-07",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.015,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%",
+   "mudou": false,
+   "treino": {
+    "lucro": 12.45712024689893,
+    "acerto": 98.4375,
+    "operacoes": 64
+   },
+   "teste": {
+    "lucro": 0.59,
+    "ganhas": 5,
+    "fechadas": 6
+   },
+   "hold": -11.98,
+   "fixa": -1.1,
+   "moedas": 6,
+   "curva": {
+    "bot": 101.46,
+    "hold": 97.83,
+    "fixa": 99.88
+   }
+  },
+  {
+   "inicio": "2022-12-08",
+   "fim": "2023-01-06",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.015,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%",
+   "mudou": false,
+   "treino": {
+    "lucro": 14.524418233124047,
+    "acerto": 98.48484848484848,
+    "operacoes": 66
+   },
+   "teste": {
+    "lucro": -1.62,
+    "ganhas": 1,
+    "fechadas": 2
+   },
+   "hold": -8.91,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 99.82,
+    "hold": 89.12,
+    "fixa": 99.88
+   }
+  },
+  {
+   "inicio": "2023-01-07",
+   "fim": "2023-02-05",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 70,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.015,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 70 · alvo 1,5%",
+   "mudou": true,
+   "treino": {
+    "lucro": 12.848838129037283,
+    "acerto": 100,
+    "operacoes": 63
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 35.34,
+   "fixa": 1.73,
+   "moedas": 6,
+   "curva": {
+    "bot": 99.82,
+    "hold": 120.61,
+    "fixa": 101.61
+   }
+  },
+  {
+   "inicio": "2023-02-06",
+   "fim": "2023-03-07",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 9/21 · stop 2% · stop móvel 6%",
+   "mudou": true,
+   "treino": {
+    "lucro": 14.721656664178651,
+    "acerto": 32.608695652173914,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": -1.46,
+    "ganhas": 0,
+    "fechadas": 4
+   },
+   "hold": -7.91,
+   "fixa": -0.73,
+   "moedas": 6,
+   "curva": {
+    "bot": 98.36,
+    "hold": 111.07,
+    "fixa": 100.87
+   }
+  },
+  {
+   "inicio": "2023-03-08",
+   "fim": "2023-04-06",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 9/21 · stop 2% · stop móvel 6%",
+   "mudou": false,
+   "treino": {
+    "lucro": 14.625227056097055,
+    "acerto": 32.608695652173914,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": -1.1,
+    "ganhas": 0,
+    "fechadas": 3
+   },
+   "hold": 20.25,
+   "fixa": -0.24,
+   "moedas": 6,
+   "curva": {
+    "bot": 97.28,
+    "hold": 133.57,
+    "fixa": 100.62
+   }
+  },
+  {
+   "inicio": "2023-04-07",
+   "fim": "2023-05-06",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0.03,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · stop móvel 3%",
+   "mudou": true,
+   "treino": {
+    "lucro": 16.51902738018165,
+    "acerto": 35.9375,
+    "operacoes": 64
+   },
+   "teste": {
+    "lucro": -0.63,
+    "ganhas": 1,
+    "fechadas": 4
+   },
+   "hold": -0.21,
+   "fixa": -1.27,
+   "moedas": 6,
+   "curva": {
+    "bot": 96.67,
+    "hold": 133.29,
+    "fixa": 99.35
+   }
+  },
+  {
+   "inicio": "2023-05-07",
+   "fim": "2023-06-05",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 35,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0.04,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": true,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · stop 4% · só a favor da tendência",
+   "mudou": true,
+   "treino": {
+    "lucro": 14.927929417090901,
+    "acerto": 64.28571428571429,
+    "operacoes": 14
+   },
+   "teste": {
+    "lucro": 0.07,
+    "ganhas": 3,
+    "fechadas": 8
+   },
+   "hold": -5.66,
+   "fixa": -0.92,
+   "moedas": 6,
+   "curva": {
+    "bot": 96.73,
+    "hold": 125.74,
+    "fixa": 98.44
+   }
+  },
+  {
+   "inicio": "2023-06-06",
+   "fim": "2023-07-05",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 70,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 70 · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 61.586102317873646,
+    "acerto": 92.3076923076923,
+    "operacoes": 26
+   },
+   "teste": {
+    "lucro": 2.5,
+    "ganhas": 1,
+    "fechadas": 1
+   },
+   "hold": -3.82,
+   "fixa": 1.87,
+   "moedas": 6,
+   "curva": {
+    "bot": 99.15,
+    "hold": 120.94,
+    "fixa": 100.28
+   }
+  },
+  {
+   "inicio": "2023-07-06",
+   "fim": "2023-08-04",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 25,
+    "rsiVenda": 70,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 25, vende acima de 70 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 44.91162513147126,
+    "acerto": 87.5,
+    "operacoes": 24
+   },
+   "teste": {
+    "lucro": -0.57,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 11.28,
+   "fixa": -1.82,
+   "moedas": 6,
+   "curva": {
+    "bot": 98.58,
+    "hold": 134.59,
+    "fixa": 98.45
+   }
+  },
+  {
+   "inicio": "2023-08-05",
+   "fim": "2023-09-03",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 35,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 51.316940844750995,
+    "acerto": 71.73913043478261,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": -6.45,
+    "ganhas": 2,
+    "fechadas": 3
+   },
+   "hold": -13.89,
+   "fixa": -0.37,
+   "moedas": 6,
+   "curva": {
+    "bot": 92.22,
+    "hold": 115.89,
+    "fixa": 98.09
+   }
+  },
+  {
+   "inicio": "2023-09-04",
+   "fim": "2023-10-03",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 35,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 45.68948021472167,
+    "acerto": 75,
+    "operacoes": 48
+   },
+   "teste": {
+    "lucro": 2.54,
+    "ganhas": 5,
+    "fechadas": 5
+   },
+   "hold": 5.15,
+   "fixa": 1.34,
+   "moedas": 6,
+   "curva": {
+    "bot": 94.57,
+    "hold": 121.86,
+    "fixa": 99.4
+   }
+  },
+  {
+   "inicio": "2023-10-04",
+   "fim": "2023-11-02",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 35,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 39.84966280339677,
+    "acerto": 65.21739130434783,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": 8.21,
+    "ganhas": 5,
+    "fechadas": 5
+   },
+   "hold": 23.65,
+   "fixa": 12.81,
+   "moedas": 6,
+   "curva": {
+    "bot": 102.33,
+    "hold": 150.68,
+    "fixa": 112.14
+   }
+  },
+  {
+   "inicio": "2023-11-03",
+   "fim": "2023-12-02",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 35,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 41.89139803103293,
+    "acerto": 65.21739130434783,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": 0.03,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 20.1,
+   "fixa": -2.91,
+   "moedas": 6,
+   "curva": {
+    "bot": 102.36,
+    "hold": 180.97,
+    "fixa": 108.87
+   }
+  },
+  {
+   "inicio": "2023-12-03",
+   "fim": "2024-01-01",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 93.17801093231799,
+    "acerto": 36.84210526315789,
+    "operacoes": 57
+   },
+   "teste": {
+    "lucro": 5.34,
+    "ganhas": 0,
+    "fechadas": 1
+   },
+   "hold": 23.02,
+   "fixa": 6.26,
+   "moedas": 6,
+   "curva": {
+    "bot": 107.83,
+    "hold": 222.62,
+    "fixa": 115.69
+   }
+  },
+  {
+   "inicio": "2024-01-02",
+   "fim": "2024-01-31",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 174.4737036956973,
+    "acerto": 40.67796610169492,
+    "operacoes": 59
+   },
+   "teste": {
+    "lucro": -6.72,
+    "ganhas": 0,
+    "fechadas": 4
+   },
+   "hold": -9.03,
+   "fixa": -1.81,
+   "moedas": 6,
+   "curva": {
+    "bot": 100.58,
+    "hold": 202.51,
+    "fixa": 113.6
+   }
+  },
+  {
+   "inicio": "2024-02-01",
+   "fim": "2024-03-01",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 66.06174894146325,
+    "acerto": 32.78688524590164,
+    "operacoes": 61
+   },
+   "teste": {
+    "lucro": 14.61,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 42.71,
+   "fixa": 17.34,
+   "moedas": 6,
+   "curva": {
+    "bot": 115.27,
+    "hold": 289.01,
+    "fixa": 133.3
+   }
+  },
+  {
+   "inicio": "2024-03-02",
+   "fim": "2024-03-31",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 5/20 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 107.40167378936125,
+    "acerto": 35.08771929824561,
+    "operacoes": 57
+   },
+   "teste": {
+    "lucro": 4.3,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 29.59,
+   "fixa": 0.72,
+   "moedas": 6,
+   "curva": {
+    "bot": 120.22,
+    "hold": 374.52,
+    "fixa": 134.26
+   }
+  },
+  {
+   "inicio": "2024-04-01",
+   "fim": "2024-04-30",
+   "config": {
+    "rapida": 12,
+    "lenta": 26,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0.04,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 12/26 · stop 4%",
+   "mudou": true,
+   "treino": {
+    "lucro": 149.68140721382292,
+    "acerto": 22.22222222222222,
+    "operacoes": 18
+   },
+   "teste": {
+    "lucro": -1.4,
+    "ganhas": 0,
+    "fechadas": 2
+   },
+   "hold": -18.91,
+   "fixa": -1.1,
+   "moedas": 6,
+   "curva": {
+    "bot": 118.54,
+    "hold": 303.69,
+    "fixa": 132.79
+   }
+  },
+  {
+   "inicio": "2024-05-01",
+   "fim": "2024-05-30",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 9/21 · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 139.81922974320395,
+    "acerto": 47.82608695652174,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": 2.82,
+    "ganhas": 1,
+    "fechadas": 3
+   },
+   "hold": 15.96,
+   "fixa": -1.16,
+   "moedas": 6,
+   "curva": {
+    "bot": 121.89,
+    "hold": 352.15,
+    "fixa": 131.24
+   }
+  },
+  {
+   "inicio": "2024-05-31",
+   "fim": "2024-06-29",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 9/21 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 160.18238986083034,
+    "acerto": 50,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -11.87,
+   "fixa": -0.73,
+   "moedas": 6,
+   "curva": {
+    "bot": 121.89,
+    "hold": 310.36,
+    "fixa": 130.28
+   }
+  },
+  {
+   "inicio": "2024-06-30",
+   "fim": "2024-07-29",
+   "config": {
+    "rapida": 12,
+    "lenta": 26,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 12/26 · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 145.79728300582516,
+    "acerto": 36.36363636363637,
+    "operacoes": 22
+   },
+   "teste": {
+    "lucro": 3.02,
+    "ganhas": 1,
+    "fechadas": 1
+   },
+   "hold": 9.28,
+   "fixa": 3.23,
+   "moedas": 6,
+   "curva": {
+    "bot": 125.57,
+    "hold": 339.15,
+    "fixa": 134.49
+   }
+  },
+  {
+   "inicio": "2024-07-30",
+   "fim": "2024-08-28",
+   "config": {
+    "rapida": 12,
+    "lenta": 26,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 12/26 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 174.2827823531795,
+    "acerto": 40.909090909090914,
+    "operacoes": 22
+   },
+   "teste": {
+    "lucro": -3.36,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -15.33,
+   "fixa": -1.81,
+   "moedas": 6,
+   "curva": {
+    "bot": 121.34,
+    "hold": 287.16,
+    "fixa": 132.06
+   }
+  },
+  {
+   "inicio": "2024-08-29",
+   "fim": "2024-09-27",
+   "config": {
+    "rapida": 12,
+    "lenta": 26,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 12/26 · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 127.35797749454844,
+    "acerto": 41.66666666666667,
+    "operacoes": 24
+   },
+   "teste": {
+    "lucro": 5.21,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 11.83,
+   "fixa": -1.13,
+   "moedas": 6,
+   "curva": {
+    "bot": 127.67,
+    "hold": 321.12,
+    "fixa": 130.57
+   }
+  },
+  {
+   "inicio": "2024-09-28",
+   "fim": "2024-10-27",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 10 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 110.93358423898896,
+    "acerto": 45.65217391304348,
+    "operacoes": 46
+   },
+   "teste": {
+    "lucro": 1.18,
+    "ganhas": 1,
+    "fechadas": 5
+   },
+   "hold": 0.76,
+   "fixa": 0.31,
+   "moedas": 6,
+   "curva": {
+    "bot": 129.18,
+    "hold": 323.57,
+    "fixa": 130.98
+   }
+  },
+  {
+   "inicio": "2024-10-28",
+   "fim": "2024-11-26",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 10 dias · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 67.0537968012204,
+    "acerto": 46.15384615384615,
+    "operacoes": 52
+   },
+   "teste": {
+    "lucro": 49.45,
+    "ganhas": 1,
+    "fechadas": 3
+   },
+   "hold": 66.88,
+   "fixa": 40.08,
+   "moedas": 6,
+   "curva": {
+    "bot": 193.06,
+    "hold": 539.99,
+    "fixa": 183.47
+   }
+  },
+  {
+   "inicio": "2024-11-27",
+   "fim": "2024-12-26",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 107.4770240695974,
+    "acerto": 43.75,
+    "operacoes": 16
+   },
+   "teste": {
+    "lucro": -0.33,
+    "ganhas": 0,
+    "fechadas": 1
+   },
+   "hold": 0.14,
+   "fixa": -3.24,
+   "moedas": 6,
+   "curva": {
+    "bot": 192.42,
+    "hold": 540.74,
+    "fixa": 177.53
+   }
+  },
+  {
+   "inicio": "2024-12-27",
+   "fim": "2025-01-25",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 10 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 109.28854519323427,
+    "acerto": 50.98039215686274,
+    "operacoes": 51
+   },
+   "teste": {
+    "lucro": -4.14,
+    "ganhas": 0,
+    "fechadas": 6
+   },
+   "hold": 17.86,
+   "fixa": 2.03,
+   "moedas": 6,
+   "curva": {
+    "bot": 184.45,
+    "hold": 637.33,
+    "fixa": 181.13
+   }
+  },
+  {
+   "inicio": "2025-01-26",
+   "fim": "2025-02-24",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 128.23594973699275,
+    "acerto": 50,
+    "operacoes": 16
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -24.01,
+   "fixa": -0.37,
+   "moedas": 6,
+   "curva": {
+    "bot": 184.45,
+    "hold": 484.34,
+    "fixa": 180.47
+   }
+  },
+  {
+   "inicio": "2025-02-25",
+   "fim": "2025-03-26",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 91.93921398349448,
+    "acerto": 42.10526315789473,
+    "operacoes": 19
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -5.65,
+   "fixa": -1.6,
+   "moedas": 6,
+   "curva": {
+    "bot": 184.45,
+    "hold": 456.96,
+    "fixa": 177.59
+   }
+  },
+  {
+   "inicio": "2025-03-27",
+   "fim": "2025-04-25",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 20,
+    "stop": 0.04,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 20 dias · stop 4%",
+   "mudou": true,
+   "treino": {
+    "lucro": 50.151254732274026,
+    "acerto": 15.789473684210526,
+    "operacoes": 38
+   },
+   "teste": {
+    "lucro": -1.03,
+    "ganhas": 0,
+    "fechadas": 2
+   },
+   "hold": -1.81,
+   "fixa": 0.18,
+   "moedas": 6,
+   "curva": {
+    "bot": 182.55,
+    "hold": 448.7,
+    "fixa": 177.9
+   }
+  },
+  {
+   "inicio": "2025-04-26",
+   "fim": "2025-05-25",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 20,
+    "stop": 0.04,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 20 dias · stop 4%",
+   "mudou": false,
+   "treino": {
+    "lucro": 50.80949141109059,
+    "acerto": 15.789473684210526,
+    "operacoes": 38
+   },
+   "teste": {
+    "lucro": 7.66,
+    "ganhas": 0,
+    "fechadas": 2
+   },
+   "hold": 18.97,
+   "fixa": -2.51,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.54,
+    "hold": 533.82,
+    "fixa": 173.43
+   }
+  },
+  {
+   "inicio": "2025-05-26",
+   "fim": "2025-06-24",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 68.50618001874575,
+    "acerto": 41.66666666666667,
+    "operacoes": 12
+   },
+   "teste": {
+    "lucro": -3.11,
+    "ganhas": 0,
+    "fechadas": 1
+   },
+   "hold": -10.1,
+   "fixa": -1.1,
+   "moedas": 6,
+   "curva": {
+    "bot": 190.43,
+    "hold": 479.93,
+    "fixa": 171.53
+   }
+  },
+  {
+   "inicio": "2025-06-25",
+   "fim": "2025-07-24",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 53.85169574133321,
+    "acerto": 52.94117647058824,
+    "operacoes": 17
+   },
+   "teste": {
+    "lucro": 12.94,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 32.52,
+   "fixa": 13.32,
+   "moedas": 6,
+   "curva": {
+    "bot": 215.08,
+    "hold": 636.03,
+    "fixa": 194.37
+   }
+  },
+  {
+   "inicio": "2025-07-25",
+   "fim": "2025-08-23",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 20,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 20 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 89.08283045179553,
+    "acerto": 40,
+    "operacoes": 25
+   },
+   "teste": {
+    "lucro": -2.6,
+    "ganhas": 0,
+    "fechadas": 3
+   },
+   "hold": 7.44,
+   "fixa": -1.72,
+   "moedas": 6,
+   "curva": {
+    "bot": 209.48,
+    "hold": 683.37,
+    "fixa": 191.02
+   }
+  },
+  {
+   "inicio": "2025-08-24",
+   "fim": "2025-09-22",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": true,
+   "treino": {
+    "lucro": 90.85215473516178,
+    "acerto": 62.5,
+    "operacoes": 16
+   },
+   "teste": {
+    "lucro": 0.62,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 0.95,
+   "fixa": 1.57,
+   "moedas": 6,
+   "curva": {
+    "bot": 210.79,
+    "hold": 689.87,
+    "fixa": 194.01
+   }
+  },
+  {
+   "inicio": "2025-09-23",
+   "fim": "2025-10-22",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção",
+   "mudou": false,
+   "treino": {
+    "lucro": 85.68627915487114,
+    "acerto": 63.1578947368421,
+    "operacoes": 19
+   },
+   "teste": {
+    "lucro": -1.89,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -9.8,
+   "fixa": -1.83,
+   "moedas": 6,
+   "curva": {
+    "bot": 206.8,
+    "hold": 622.25,
+    "fixa": 190.46
+   }
+  },
+  {
+   "inicio": "2025-10-23",
+   "fim": "2025-11-21",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 10 dias · stop 2%",
+   "mudou": true,
+   "treino": {
+    "lucro": 77.69571048536538,
+    "acerto": 21.686746987951807,
+    "operacoes": 83
+   },
+   "teste": {
+    "lucro": -1.83,
+    "ganhas": 0,
+    "fechadas": 5
+   },
+   "hold": -26.09,
+   "fixa": -1.1,
+   "moedas": 6,
+   "curva": {
+    "bot": 203.01,
+    "hold": 459.89,
+    "fixa": 188.37
+   }
+  },
+  {
+   "inicio": "2025-11-22",
+   "fim": "2025-12-21",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%",
+   "mudou": true,
+   "treino": {
+    "lucro": 21.464650052370132,
+    "acerto": 52.63157894736842,
+    "operacoes": 38
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 1.13,
+   "fixa": -0.37,
+   "moedas": 6,
+   "curva": {
+    "bot": 203.01,
+    "hold": 465.07,
+    "fixa": 187.68
+   }
+  },
+  {
+   "inicio": "2025-12-22",
+   "fim": "2026-01-20",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%",
+   "mudou": false,
+   "treino": {
+    "lucro": 18.201175162455176,
+    "acerto": 56.25,
+    "operacoes": 32
+   },
+   "teste": {
+    "lucro": -2.42,
+    "ganhas": 0,
+    "fechadas": 3
+   },
+   "hold": -1.23,
+   "fixa": -0.72,
+   "moedas": 6,
+   "curva": {
+    "bot": 198.1,
+    "hold": 459.36,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-01-21",
+   "fim": "2026-02-19",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%",
+   "mudou": false,
+   "treino": {
+    "lucro": 17.63320871594637,
+    "acerto": 54.54545454545454,
+    "operacoes": 33
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -29.55,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 198.1,
+    "hold": 323.64,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-02-20",
+   "fim": "2026-03-21",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%",
+   "mudou": false,
+   "treino": {
+    "lucro": 17.63320871594637,
+    "acerto": 54.54545454545454,
+    "operacoes": 33
+   },
+   "teste": {
+    "lucro": -0.87,
+    "ganhas": 0,
+    "fechadas": 1
+   },
+   "hold": 0.2,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.37,
+    "hold": 324.29,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-03-22",
+   "fim": "2026-04-20",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": true,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência",
+   "mudou": true,
+   "treino": {
+    "lucro": 15.345838318700066,
+    "acerto": 42.857142857142854,
+    "operacoes": 28
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 5.38,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.37,
+    "hold": 341.73,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-04-21",
+   "fim": "2026-05-20",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": true,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência",
+   "mudou": false,
+   "treino": {
+    "lucro": 15.345838318700066,
+    "acerto": 42.857142857142854,
+    "operacoes": 28
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": 0.07,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.37,
+    "hold": 341.97,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-05-21",
+   "fim": "2026-06-19",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": true,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência",
+   "mudou": false,
+   "treino": {
+    "lucro": 14.650416867153751,
+    "acerto": 45.83333333333333,
+    "operacoes": 24
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -18.01,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.37,
+    "hold": 280.38,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-06-20",
+   "fim": "2026-07-19",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.06,
+    "tendencia": true,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência",
+   "mudou": false,
+   "treino": {
+    "lucro": 15.495014938665477,
+    "acerto": 50,
+    "operacoes": 22
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -1.4,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.37,
+    "hold": 276.46,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-07-20",
+   "fim": "2026-08-18",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 35,
+    "rsiVenda": 50,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.05,
+    "movel": 0,
+    "tendencia": true,
+    "estrategia": "reversao"
+   },
+   "descricao": "Volta à média: compra quando o RSI volta acima de 35, vende acima de 50 · alvo 5% · só a favor da tendência",
+   "mudou": true,
+   "treino": {
+    "lucro": 9.41299632337399,
+    "acerto": 78.26086956521739,
+    "operacoes": 23
+   },
+   "teste": {
+    "lucro": 0,
+    "ganhas": 0,
+    "fechadas": 0
+   },
+   "hold": -1.34,
+   "fixa": 0,
+   "moedas": 6,
+   "curva": {
+    "bot": 196.37,
+    "hold": 272.76,
+    "fixa": 186.32
+   }
+  },
+  {
+   "inicio": "2026-08-19",
+   "fim": "2026-09-17",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.03,
+    "tendencia": true,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 3% · só a favor da tendência",
+   "mudou": true,
+   "treino": {
+    "lucro": 3.849272395451321,
+    "acerto": 50,
+    "operacoes": 12
+   },
+   "teste": {
+    "lucro": 4.92,
+    "ganhas": 4,
+    "fechadas": 8
+   },
+   "hold": 13.61,
+   "fixa": 5.82,
+   "moedas": 6,
+   "curva": {
+    "bot": 206.03,
+    "hold": 309.89,
+    "fixa": 197.16
+   }
+  },
+  {
+   "inicio": "2026-09-18",
+   "fim": "2026-10-17",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 40,
+    "stop": 0.02,
+    "alvo": 0,
+    "movel": 0.03,
+    "tendencia": false,
+    "estrategia": "rompimento"
+   },
+   "descricao": "Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 3%",
+   "mudou": true,
+   "treino": {
+    "lucro": 9.724094387903184,
+    "acerto": 46.15384615384615,
+    "operacoes": 26
+   },
+   "teste": {
+    "lucro": -2.17,
+    "ganhas": 0,
+    "fechadas": 6
+   },
+   "hold": -6.29,
+   "fixa": -2.43,
+   "moedas": 6,
+   "curva": {
+    "bot": 201.56,
+    "hold": 290.4,
+    "fixa": 192.37
+   }
+  },
+  {
+   "inicio": "2026-10-18",
+   "fim": "2026-11-16",
+   "config": {
+    "rapida": 9,
+    "lenta": 21,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.015,
+    "movel": 0,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "descricao": "Cruzamento de médias 9/21 · alvo 1,5%",
+   "mudou": true,
+   "treino": {
+    "lucro": 6.6635444244307465,
+    "acerto": 90.56603773584906,
+    "operacoes": 53
+   },
+   "teste": {
+    "lucro": 0.22,
+    "ganhas": 1,
+    "fechadas": 1
+   },
+   "hold": -24.62,
+   "fixa": -0.73,
+   "moedas": 6,
+   "curva": {
+    "bot": 201.99,
+    "hold": 218.91,
+    "fixa": 190.96
+   }
+  }
+ ],
+ "diario": [
+  {
+   "data": "2026-11-30",
+   "descricao": "Cruzamento de médias 5/20 · stop móvel 6% · alvo 5%",
+   "config": {
+    "rapida": 5,
+    "lenta": 20,
+    "rsiMax": 70,
+    "rsiCompra": 30,
+    "rsiVenda": 60,
+    "janela": 10,
+    "stop": 0,
+    "alvo": 0.05,
+    "movel": 0.06,
+    "tendencia": false,
+    "estrategia": "medias"
+   },
+   "mudou": false,
+   "lucroAno": 9.13,
+   "acertoAno": 54.5
+  }
+ ]
+}

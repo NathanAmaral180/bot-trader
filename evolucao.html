@@ -1,0 +1,306 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolução do Bot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0f1419;--painel:#171e26;--linha:#26313d;--texto:#e6ebf0;--suave:#8b98a6;--ouro:#e0a84a;--azul:#5b9bd5;--alta:#3fb68b;--baixa:#e5605a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--texto);font:14px/1.5 Inter,'Segoe UI',sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:var(--suave);text-decoration:none;padding:6px 12px;border:1px solid var(--linha);border-radius:6px;font-size:13px}
+nav a.at{color:var(--ouro);border-color:var(--ouro)}nav a:hover{color:var(--texto)}
+h1{font:700 24px Sora,sans-serif;margin:0}h2{font:600 16px Sora,sans-serif;margin:0 0 4px}
+.sub{color:var(--suave);margin:4px 0 0;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.nums{grid-template-columns:repeat(2,1fr)}}
+.n,.b{background:var(--painel);border:1px solid var(--linha);border-radius:8px;padding:14px 16px;min-width:0}
+.n.d{border-color:var(--ouro)}.n .r{font-size:12px;color:var(--suave)}.n .v{font:600 24px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.pos{color:var(--alta)}.neg{color:var(--baixa)}.mudo{color:var(--suave)}
+.vered{padding:14px 16px;border-radius:8px;background:var(--painel);border-left:4px solid var(--ouro);font-size:15px}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:12px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}}
+.cmp-col{border:1px solid var(--linha);border-radius:6px;padding:12px 14px}.cmp-col .rot{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.lin{display:flex;justify-content:space-between;gap:12px;font:14px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin-top:6px}
+.lin span:first-child{font-family:Inter,sans-serif;color:var(--suave)}
+.seta{font:600 22px Sora,sans-serif;color:var(--ouro)}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--suave);margin:6px 0 8px}.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+svg{width:100%;height:auto;display:block}.grade{stroke:#1f2933}.base{stroke:#3a4654;stroke-dasharray:3 3}.eixo{fill:var(--suave);font:11px 'IBM Plex Mono',monospace}
+.l-bot{fill:none;stroke:var(--ouro);stroke-width:2.2}.l-hold{fill:none;stroke:var(--suave);stroke-width:1.4;stroke-dasharray:4 3}.l-fixa{fill:none;stroke:var(--azul);stroke-width:1.4}.p-bot{fill:var(--ouro)}
+.t{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;font:13px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--painel);text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px 8px;border-bottom:1px solid var(--linha)}
+td{padding:7px 8px;border-bottom:1px solid var(--linha);white-space:nowrap;vertical-align:top}td.desc{white-space:normal;font-family:Inter,sans-serif;min-width:260px}
+.chip{font:600 10px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:4px}.chip.s{background:rgba(224,168,74,.15);color:var(--ouro)}
+.aviso{font-size:13px;color:var(--suave);border:1px dashed var(--linha);border-radius:8px;padding:12px 16px;margin:0}
+</style></head><body><div class="w">
+<nav><a href="./">Diário da Demo</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
+<header><h1>Evolução do Bot</h1>
+<p class="sub">Todo mês, o bot estuda o ano anterior, testa 1.224 combinações em 6 moedas, escolhe a melhor e opera o mês seguinte sem conhecer o futuro. Depois avança e reaprende. São 54 meses de estudo, de jun 2022 a out 2026. Atualizado em 2026-12-01.</p></header>
+
+<div class="nums">
+  <div class="n d"><div class="r">Bot aprendendo</div><div class="v pos">+102,0%</div><div class="mudo">maior queda: −9%</div></div>
+  <div class="n"><div class="r">Comprar e segurar</div><div class="v pos">+118,9%</div><div class="mudo">maior queda: −68%</div></div>
+  <div class="n"><div class="r">Estratégia fixa de 30/11</div><div class="v pos">+91,0%</div><div class="mudo">sem reaprender</div></div>
+  <div class="n"><div class="r">Meses com lucro</div><div class="v">21/54</div><div class="mudo">mudou de estratégia 27 vezes</div></div>
+</div>
+
+<div class="vered">Aprender todo mês não bastou: US$ 100 virou US$ 202, contra US$ 219 de comprar e segurar.</div>
+
+<section class="b"><h2>Quanto ele era e quanto evoluiu</h2>
+<p class="sub">Primeiros 12 meses de estudo comparados com os últimos 12. O resultado médio por mês melhorou 0,2 pontos.</p>
+<div class="cmp"><div class="cmp-col"><div class="rot">Início · jun 2022</div>
+    <div class="lin"><span>Resultado médio por mês</span><span class="neg">-0,3%</span></div>
+    <div class="lin"><span>Mercado no mesmo período</span><span class="pos">+3,2%</span></div>
+    <div class="lin"><span>Taxa de acerto</span><span>45%</span></div>
+    <div class="lin"><span>Meses com lucro</span><span>4 de 12</span></div></div><div class="seta">→</div><div class="cmp-col"><div class="rot">Agora · últimos 12 meses</div>
+    <div class="lin"><span>Resultado médio por mês</span><span class="neg">-0,0%</span></div>
+    <div class="lin"><span>Mercado no mesmo período</span><span class="neg">-5,2%</span></div>
+    <div class="lin"><span>Taxa de acerto</span><span>26%</span></div>
+    <div class="lin"><span>Meses com lucro</span><span>2 de 12</span></div></div></div></section>
+
+<section class="b"><h2>Quanto US$ 100 virariam</h2>
+<div class="leg"><span><i style="background:var(--ouro)"></i>Bot aprendendo</span><span><i style="background:var(--azul)"></i>Estratégia fixa</span><span><i style="background:var(--suave)"></i>Comprar e segurar</span></div>
+<svg viewBox="0 0 860 280" role="img" aria-label="Quanto US$ 100 virariam em cada caminho">
+  <line x1="52" x2="846" y1="232.91060380148193" y2="232.91060380148193" class="base"/><text x="46" y="236.91060380148193" text-anchor="end" class="eixo">100</text><line x1="52" x2="846" y1="156.28038630759806" y2="156.28038630759806" class="grade"/><text x="46" y="160.28038630759806" text-anchor="end" class="eixo">200</text><line x1="52" x2="846" y1="79.65016881371403" y2="79.65016881371403" class="grade"/><text x="46" y="83.65016881371403" text-anchor="end" class="eixo">400</text>
+  <text x="66.7037037037037" y="272" class="eixo">2022</text><text x="169.62962962962962" y="272" class="eixo">2023</text><text x="346.0740740740741" y="272" class="eixo">2024</text><text x="537.2222222222223" y="272" class="eixo">2025</text><text x="713.6666666666667" y="272" class="eixo">2026</text>
+  <path d="M52.0,232.9L66.7,246.3L81.4,219.6L96.1,238.0L110.8,238.6L125.5,221.2L140.2,235.3L154.9,245.6L169.6,212.2L184.3,221.3L199.0,200.9L213.7,201.1L228.4,207.6L243.1,211.9L257.9,200.1L272.6,216.6L287.3,211.1L302.0,187.6L316.7,167.3L331.4,144.4L346.1,154.9L360.8,115.6L375.5,86.9L390.2,110.1L404.9,93.7L419.6,107.7L434.3,97.9L449.0,116.3L463.7,103.9L478.4,103.1L493.1,46.5L507.8,46.3L522.5,28.2L537.2,58.5L551.9,64.9L566.6,66.9L581.3,47.7L596.0,59.5L610.7,28.4L625.4,20.4L640.1,19.4L654.9,30.8L669.6,64.2L684.3,63.0L699.0,64.4L713.7,103.1L728.4,102.8L743.1,97.1L757.8,97.0L772.5,118.9L787.2,120.5L801.9,122.0L816.6,107.9L831.3,115.1L846.0,146.3" class="l-hold"/><path d="M52.0,232.9L66.7,232.9L81.4,232.9L96.1,232.9L110.8,233.4L125.5,231.8L140.2,233.0L154.9,233.0L169.6,231.1L184.3,232.0L199.0,232.2L213.7,233.6L228.4,234.6L243.1,232.6L257.9,234.6L272.6,235.0L287.3,233.6L302.0,220.2L316.7,223.5L331.4,216.8L346.1,218.8L360.8,201.1L375.5,200.3L390.2,201.6L404.9,202.9L419.6,203.7L434.3,200.2L449.0,202.2L463.7,203.4L478.4,203.1L493.1,165.8L507.8,169.5L522.5,167.2L537.2,167.6L551.9,169.4L566.6,169.2L581.3,172.0L596.0,173.3L610.7,159.4L625.4,161.4L640.1,159.6L654.9,161.7L669.6,162.9L684.3,163.3L699.0,164.1L713.7,164.1L728.4,164.1L743.1,164.1L757.8,164.1L772.5,164.1L787.2,164.1L801.9,164.1L816.6,157.9L831.3,160.6L846.0,161.4" class="l-fixa"/><path d="M52.0,232.9L66.7,232.9L81.4,232.9L96.1,232.9L110.8,232.7L125.5,232.0L140.2,231.3L154.9,233.1L169.6,233.1L184.3,234.7L199.0,236.0L213.7,236.7L228.4,236.6L243.1,233.9L257.9,234.5L272.6,241.9L287.3,239.1L302.0,230.4L316.7,230.3L331.4,224.6L346.1,232.3L360.8,217.2L375.5,212.6L390.2,214.1L404.9,211.0L419.6,211.0L434.3,207.7L449.0,211.5L463.7,205.9L478.4,204.6L493.1,160.2L507.8,160.6L522.5,165.2L537.2,165.2L551.9,165.2L566.6,166.4L581.3,158.2L596.0,161.7L610.7,148.2L625.4,151.2L640.1,150.5L654.9,152.6L669.6,154.6L684.3,154.6L699.0,157.3L713.7,157.3L728.4,158.3L743.1,158.3L757.8,158.3L772.5,158.3L787.2,158.3L801.9,158.3L816.6,153.0L831.3,155.4L846.0,155.2" class="l-bot"/>
+  <circle cx="846" cy="155.18581019206866" r="4" class="p-bot"/></svg><p class="sub">Escala logarítmica: a mesma distância vertical significa a mesma porcentagem.</p></section>
+
+<section class="b"><h2>Ano a ano</h2>
+<p class="sub">O bot fica de fora quando o mercado cai. Por isso ganha menos nos anos de alta e perde bem menos nos de queda.</p>
+<div class="t"><table><thead><tr><th>Ano</th><th>Bot aprendendo</th><th>Mercado (média das 6)</th><th>Melhor</th></tr></thead><tbody><tr><td>2022 <span class="mudo">(7 meses)</span></td>
+    <td class="neg">-0,2%</td><td class="neg">-10,9%</td>
+    <td><span class="pos">bot</span></td></tr><tr><td>2023</td>
+    <td class="pos">+8,0%</td><td class="pos">+149,8%</td>
+    <td><span class="mudo">mercado</span></td></tr><tr><td>2024</td>
+    <td class="pos">+71,1%</td><td class="pos">+186,3%</td>
+    <td><span class="mudo">mercado</span></td></tr><tr><td>2025</td>
+    <td class="pos">+7,4%</td><td class="neg">-27,9%</td>
+    <td><span class="pos">bot</span></td></tr><tr><td>2026 <span class="mudo">(10 meses)</span></td>
+    <td class="pos">+2,0%</td><td class="neg">-52,4%</td>
+    <td><span class="pos">bot</span></td></tr></tbody></table></div></section>
+
+<section class="b"><h2>O que ele aprendeu, mês a mês</h2>
+<p class="sub">Estratégia que ele escolheu estudando o ano anterior, e o que aconteceu no mês seguinte.</p>
+<div class="t"><table><thead><tr><th>Mês</th><th>Estratégia escolhida</th><th>Bot</th><th>Mercado</th><th>Acerto</th></tr></thead><tbody><tr>
+    <td>out 2026</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 9/21 · alvo 1,5%</td>
+    <td class="pos">+0,2%</td><td class="neg">-24,6%</td>
+    <td>100%</td></tr><tr>
+    <td>set 2026</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 3%</td>
+    <td class="neg">-2,2%</td><td class="neg">-6,3%</td>
+    <td>0%</td></tr><tr>
+    <td>ago 2026</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 3% · só a favor da tendência</td>
+    <td class="pos">+4,9%</td><td class="pos">+13,6%</td>
+    <td>50%</td></tr><tr>
+    <td>jul 2026</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Volta à média: compra quando o RSI volta acima de 35, vende acima de 50 · alvo 5% · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="neg">-1,3%</td>
+    <td>—</td></tr><tr>
+    <td>jun 2026</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="neg">-1,4%</td>
+    <td>—</td></tr><tr>
+    <td>mai 2026</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="neg">-18,0%</td>
+    <td>—</td></tr><tr>
+    <td>abr 2026</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="pos">+0,1%</td>
+    <td>—</td></tr><tr>
+    <td>mar 2026</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · stop 2% · stop móvel 6% · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="pos">+5,4%</td>
+    <td>—</td></tr><tr>
+    <td>fev 2026</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%</td>
+    <td class="neg">-0,9%</td><td class="pos">+0,2%</td>
+    <td>0%</td></tr><tr>
+    <td>jan 2026</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%</td>
+    <td class="pos">+0,0%</td><td class="neg">-29,6%</td>
+    <td>—</td></tr><tr>
+    <td>dez 2025</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%</td>
+    <td class="neg">-2,4%</td><td class="neg">-1,2%</td>
+    <td>0%</td></tr><tr>
+    <td>nov 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · stop móvel 6%</td>
+    <td class="pos">+0,0%</td><td class="pos">+1,1%</td>
+    <td>—</td></tr><tr>
+    <td>out 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 10 dias · stop 2%</td>
+    <td class="neg">-1,8%</td><td class="neg">-26,1%</td>
+    <td>0%</td></tr><tr>
+    <td>set 2025</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="neg">-1,9%</td><td class="neg">-9,8%</td>
+    <td>—</td></tr><tr>
+    <td>ago 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="pos">+0,6%</td><td class="pos">+1,0%</td>
+    <td>—</td></tr><tr>
+    <td>jul 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 20 dias · sem proteção</td>
+    <td class="neg">-2,6%</td><td class="pos">+7,4%</td>
+    <td>0%</td></tr><tr>
+    <td>jun 2025</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="pos">+12,9%</td><td class="pos">+32,5%</td>
+    <td>—</td></tr><tr>
+    <td>mai 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="neg">-3,1%</td><td class="neg">-10,1%</td>
+    <td>0%</td></tr><tr>
+    <td>abr 2025</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 20 dias · stop 4%</td>
+    <td class="pos">+7,7%</td><td class="pos">+19,0%</td>
+    <td>0%</td></tr><tr>
+    <td>mar 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 20 dias · stop 4%</td>
+    <td class="neg">-1,0%</td><td class="neg">-1,8%</td>
+    <td>0%</td></tr><tr>
+    <td>fev 2025</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="pos">+0,0%</td><td class="neg">-5,7%</td>
+    <td>—</td></tr><tr>
+    <td>jan 2025</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="pos">+0,0%</td><td class="neg">-24,0%</td>
+    <td>—</td></tr><tr>
+    <td>dez 2024</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 10 dias · sem proteção</td>
+    <td class="neg">-4,1%</td><td class="pos">+17,9%</td>
+    <td>0%</td></tr><tr>
+    <td>nov 2024</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · sem proteção</td>
+    <td class="neg">-0,3%</td><td class="pos">+0,1%</td>
+    <td>0%</td></tr><tr>
+    <td>out 2024</td>
+    <td class="desc">Seguir tendência: compra ao romper a máxima de 10 dias · sem proteção</td>
+    <td class="pos">+49,5%</td><td class="pos">+66,9%</td>
+    <td>33%</td></tr><tr>
+    <td>set 2024</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 10 dias · sem proteção</td>
+    <td class="pos">+1,2%</td><td class="pos">+0,8%</td>
+    <td>20%</td></tr><tr>
+    <td>ago 2024</td>
+    <td class="desc">Cruzamento de médias 12/26 · sem proteção</td>
+    <td class="pos">+5,2%</td><td class="pos">+11,8%</td>
+    <td>—</td></tr><tr>
+    <td>jul 2024</td>
+    <td class="desc">Cruzamento de médias 12/26 · sem proteção</td>
+    <td class="neg">-3,4%</td><td class="neg">-15,3%</td>
+    <td>—</td></tr><tr>
+    <td>jun 2024</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 12/26 · sem proteção</td>
+    <td class="pos">+3,0%</td><td class="pos">+9,3%</td>
+    <td>100%</td></tr><tr>
+    <td>mai 2024</td>
+    <td class="desc">Cruzamento de médias 9/21 · sem proteção</td>
+    <td class="pos">+0,0%</td><td class="neg">-11,9%</td>
+    <td>—</td></tr><tr>
+    <td>mai 2024</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 9/21 · sem proteção</td>
+    <td class="pos">+2,8%</td><td class="pos">+16,0%</td>
+    <td>33%</td></tr><tr>
+    <td>abr 2024</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 12/26 · stop 4%</td>
+    <td class="neg">-1,4%</td><td class="neg">-18,9%</td>
+    <td>0%</td></tr><tr>
+    <td>mar 2024</td>
+    <td class="desc">Cruzamento de médias 5/20 · sem proteção</td>
+    <td class="pos">+4,3%</td><td class="pos">+29,6%</td>
+    <td>—</td></tr><tr>
+    <td>fev 2024</td>
+    <td class="desc">Cruzamento de médias 5/20 · sem proteção</td>
+    <td class="pos">+14,6%</td><td class="pos">+42,7%</td>
+    <td>—</td></tr><tr>
+    <td>jan 2024</td>
+    <td class="desc">Cruzamento de médias 5/20 · sem proteção</td>
+    <td class="neg">-6,7%</td><td class="neg">-9,0%</td>
+    <td>0%</td></tr><tr>
+    <td>dez 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 5/20 · sem proteção</td>
+    <td class="pos">+5,3%</td><td class="pos">+23,0%</td>
+    <td>0%</td></tr><tr>
+    <td>nov 2023</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção</td>
+    <td class="pos">+0,0%</td><td class="pos">+20,1%</td>
+    <td>—</td></tr><tr>
+    <td>out 2023</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção</td>
+    <td class="pos">+8,2%</td><td class="pos">+23,7%</td>
+    <td>100%</td></tr><tr>
+    <td>set 2023</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção</td>
+    <td class="pos">+2,5%</td><td class="pos">+5,2%</td>
+    <td>100%</td></tr><tr>
+    <td>ago 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · sem proteção</td>
+    <td class="neg">-6,5%</td><td class="neg">-13,9%</td>
+    <td>67%</td></tr><tr>
+    <td>jul 2023</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 25, vende acima de 70 · sem proteção</td>
+    <td class="neg">-0,6%</td><td class="pos">+11,3%</td>
+    <td>—</td></tr><tr>
+    <td>jun 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Volta à média: compra quando o RSI volta acima de 25, vende acima de 70 · sem proteção</td>
+    <td class="pos">+2,5%</td><td class="neg">-3,8%</td>
+    <td>100%</td></tr><tr>
+    <td>mai 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Volta à média: compra quando o RSI volta acima de 35, vende acima de 60 · stop 4% · só a favor da tendência</td>
+    <td class="pos">+0,1%</td><td class="neg">-5,7%</td>
+    <td>38%</td></tr><tr>
+    <td>abr 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 5/20 · stop móvel 3%</td>
+    <td class="neg">-0,6%</td><td class="neg">-0,2%</td>
+    <td>25%</td></tr><tr>
+    <td>mar 2023</td>
+    <td class="desc">Cruzamento de médias 9/21 · stop 2% · stop móvel 6%</td>
+    <td class="neg">-1,1%</td><td class="pos">+20,3%</td>
+    <td>0%</td></tr><tr>
+    <td>fev 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Cruzamento de médias 9/21 · stop 2% · stop móvel 6%</td>
+    <td class="neg">-1,5%</td><td class="neg">-7,9%</td>
+    <td>0%</td></tr><tr>
+    <td>jan 2023</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Volta à média: compra quando o RSI volta acima de 25, vende acima de 70 · alvo 1,5%</td>
+    <td class="pos">+0,0%</td><td class="pos">+35,3%</td>
+    <td>—</td></tr><tr>
+    <td>dez 2022</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%</td>
+    <td class="neg">-1,6%</td><td class="neg">-8,9%</td>
+    <td>50%</td></tr><tr>
+    <td>nov 2022</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%</td>
+    <td class="pos">+0,6%</td><td class="neg">-12,0%</td>
+    <td>83%</td></tr><tr>
+    <td>out 2022</td>
+    <td class="desc">Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%</td>
+    <td class="pos">+0,7%</td><td class="pos">+17,0%</td>
+    <td>100%</td></tr><tr>
+    <td>set 2022</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Volta à média: compra quando o RSI volta acima de 25, vende acima de 60 · alvo 1,5%</td>
+    <td class="pos">+0,2%</td><td class="neg">-0,5%</td>
+    <td>100%</td></tr><tr>
+    <td>ago 2022</td>
+    <td class="desc"><span class="chip s">MUDOU</span> Seguir tendência: compra ao romper a máxima de 40 dias · stop 4% · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="neg">-15,4%</td>
+    <td>—</td></tr><tr>
+    <td>jul 2022</td>
+    <td class="desc">Cruzamento de médias 5/20 · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="pos">+27,3%</td>
+    <td>—</td></tr><tr>
+    <td>jun 2022</td>
+    <td class="desc">Cruzamento de médias 5/20 · só a favor da tendência</td>
+    <td class="pos">+0,0%</td><td class="neg">-11,4%</td>
+    <td>—</td></tr></tbody></table></div></section>
+
+<section class="b"><h2>Estudo diário</h2>
+<p class="sub">Todo dia ele reestuda o último ano. Esta é a estratégia que a demo usa agora: <strong>Cruzamento de médias 5/20 · stop móvel 6% · alvo 5%</strong>.</p>
+<div class="t"><table><thead><tr><th>Dia</th><th>Estratégia aprendida</th><th>Lucro no último ano</th><th>Acerto</th></tr></thead><tbody><tr><td>2026-11-30</td>
+    <td class="desc">Cruzamento de médias 5/20 · stop móvel 6% · alvo 5%</td>
+    <td class="pos">+9,1%</td><td>55%</td></tr></tbody></table></div></section>
+
+<p class="aviso">Isto é uma simulação com dinheiro fictício, usando taxas de 0,1% por operação. Resultado passado não garante resultado futuro. "Aprender" aqui significa escolher a melhor regra dentre 1.224 com base no ano anterior; o bot não prevê o futuro.</p>
+</div></body></html>
