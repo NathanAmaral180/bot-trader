@@ -1,0 +1,55 @@
+{
+  "inicio": "2026-11-30",
+  "moedas": {
+    "BTCUSDT": {
+      "usdt": 1000,
+      "moeda": 0,
+      "entrada": 0,
+      "precoInicial": 59612.76,
+      "ultimaVela": 1795996800000
+    },
+    "ETHUSDT": {
+      "usdt": 1000,
+      "moeda": 0,
+      "entrada": 0,
+      "precoInicial": 1665.49,
+      "ultimaVela": 1795996800000
+    },
+    "SOLUSDT": {
+      "usdt": 1000,
+      "moeda": 0,
+      "entrada": 0,
+      "precoInicial": 72.57,
+      "ultimaVela": 1795996800000
+    },
+    "BNBUSDT": {
+      "usdt": 1000,
+      "moeda": 0,
+      "entrada": 0,
+      "precoInicial": 554.72,
+      "ultimaVela": 1795996800000
+    },
+    "XRPUSDT": {
+      "usdt": 1000,
+      "moeda": 0,
+      "entrada": 0,
+      "precoInicial": 0.943,
+      "ultimaVela": 1795996800000
+    },
+    "DOGEUSDT": {
+      "usdt": 1000,
+      "moeda": 0,
+      "entrada": 0,
+      "precoInicial": 0.05933,
+      "ultimaVela": 1795996800000
+    }
+  },
+  "operacoes": [],
+  "historico": [
+    {
+      "data": "2026-11-30",
+      "bot": 6000,
+      "hold": 5994
+    }
+  ]
+}

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de Treino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+/* Layout: barra de controles à esquerda, gráficos e números à direita; vira uma coluna no celular */
+:root {
+  --bg: #0f1419;
+  --painel: #171e26;
+  --linha: #26313d;
+  --texto: #e6ebf0;
+  --suave: #8b98a6;
+  --ouro: #e0a84a;      /* destaque */
+  --azul: #5b9bd5;
+  --alta: #3fb68b;
+  --baixa: #e5605a;
+  --display: 'Sora', 'Segoe UI', sans-serif;
+  --corpo: 'Inter', 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--texto); font: 14px/1.5 var(--corpo); }
+.app { display: grid; grid-template-columns: 270px 1fr; gap: 20px; max-width: 1400px; margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } }
+
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+h1 { font: 700 22px var(--display); margin: 0; letter-spacing: -0.01em; }
+.selo { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ouro);
+  border: 1px solid var(--ouro); padding: 2px 8px; border-radius: 4px; }
+.sub { color: var(--suave); }
+
+aside { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 18px;
+  display: flex; flex-direction: column; gap: 14px; align-self: start; }
+aside h2 { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); margin: 0; }
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-size: 12px; color: var(--suave); }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+select, input { width: 100%; background: var(--bg); color: var(--texto); border: 1px solid var(--linha);
+  border-radius: 6px; padding: 8px 10px; font: 14px var(--mono); }
+select:focus, input:focus, button:focus-visible { outline: 2px solid var(--ouro); outline-offset: 1px; }
+button { font: 600 14px var(--corpo); border-radius: 6px; padding: 10px 12px; cursor: pointer; border: 1px solid transparent; }
+.primario { background: var(--ouro); color: #1a1205; }
+.primario:hover { filter: brightness(1.08); }
+.secundario { background: transparent; color: var(--texto); border-color: var(--linha); }
+.secundario:hover { border-color: var(--suave); }
+.secundario.ativo { border-color: var(--alta); color: var(--alta); }
+.dica { font-size: 12px; color: var(--suave); margin: 0; }
+
+main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 1100px) and (min-width: 861px), (max-width: 620px) { .numeros { grid-template-columns: repeat(2, 1fr); } }
+.num { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; }
+.num .rot { font-size: 12px; color: var(--suave); }
+.num .val { font: 600 22px var(--mono); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.num .det { font: 12px var(--mono); color: var(--suave); }
+.num.destaque { border-color: var(--ouro); }
+.pos { color: var(--alta); } .neg { color: var(--baixa); }
+
+.veredito { padding: 12px 16px; border-radius: 8px; border-left: 4px solid var(--suave); background: var(--painel); }
+.veredito.ruim { border-left-color: var(--baixa); }
+.veredito.bom { border-left-color: var(--alta); }
+
+.bloco { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.bloco-topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
+.bloco h3 { font: 600 15px var(--display); margin: 0; }
+.legenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--suave); }
+.legenda i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+#grafPreco { height: 380px; } #grafSaldo { height: 220px; }
+
+.tabela { overflow: auto; max-height: 380px; }
+th { position: sticky; top: 0; background: var(--painel); }
+table { width: 100%; border-collapse: collapse; font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+th { text-align: left; font: 500 12px var(--corpo); color: var(--suave); padding: 6px 8px; border-bottom: 1px solid var(--linha); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.chip { font: 600 11px var(--mono); padding: 2px 7px; border-radius: 4px; }
+.chip.c { background: rgba(63,182,139,.15); color: var(--alta); }
+.chip.v { background: rgba(229,96,90,.15); color: var(--baixa); }
+.chip.s { background: rgba(224,168,74,.15); color: var(--ouro); }
+
+#log { font: 12px var(--mono); max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.ao-vivo { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); color: var(--alta); }
+.ao-vivo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--alta); animation: pulsa 1.4s infinite; }
+@keyframes pulsa { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .ao-vivo::before { animation: none; } }
+#erro { color: var(--baixa); }
+.marcar { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--texto); cursor: pointer; }
+.marcar input { width: auto; margin-top: 2px; accent-color: var(--ouro); }
+.otim-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 620px) { .otim-grade { grid-template-columns: 1fr; } }
+.otim-col { border: 1px solid var(--linha); border-radius: 6px; padding: 12px 14px; }
+.otim-col .rot { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.otim-col .lin { display: flex; justify-content: space-between; font: 14px var(--mono); font-variant-numeric: tabular-nums; margin-top: 6px; }
+.otim-texto { margin: 12px 0 0; color: var(--suave); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Mesa de Treino</h1>
+    <span class="selo">Dinheiro fictício</span>
+    <span class="sub">Teste estratégias com preços reais da Binance, sem arriscar nada.</span>
+  </header>
+
+  <aside>
+    <h2>Mercado</h2>
+    <div class="dupla">
+      <div class="campo"><label for="par">Moeda</label>
+        <select id="par">
+          <option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option>
+          <option>BNBUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option>
+        </select></div>
+      <div class="campo"><label for="tempo">Vela</label>
+        <select id="tempo">
+          <option value="15m">15 min</option><option value="1h">1 hora</option>
+          <option value="4h">4 horas</option><option value="1d" selected>1 dia</option>
+        </select></div>
+    </div>
+
+    <h2>Estratégia</h2>
+    <div class="campo"><label for="estrategia">Tipo</label>
+      <select id="estrategia">
+        <option value="medias">Cruzamento de médias</option>
+        <option value="reversao">Volta à média (RSI)</option>
+        <option value="rompimento" selected>Seguir tendência (rompimento)</option>
+      </select></div>
+    <div class="campo so-rompimento"><label for="janela">Compra se romper a máxima de quantas velas</label><input id="janela" type="number" value="10" min="3"></div>
+    <div class="dupla so-medias" hidden>
+      <div class="campo"><label for="rapida">Média rápida</label><input id="rapida" type="number" value="9" min="2"></div>
+      <div class="campo"><label for="lenta">Média lenta</label><input id="lenta" type="number" value="21" min="3"></div>
+    </div>
+    <div class="campo so-medias" hidden><label for="rsiMax">RSI máx. p/ comprar</label><input id="rsiMax" type="number" value="70" min="1" max="100"></div>
+    <div class="dupla so-reversao" hidden>
+      <div class="campo"><label for="rsiCompra">Compra se RSI volta acima de</label><input id="rsiCompra" type="number" value="30" min="1" max="100"></div>
+      <div class="campo"><label for="rsiVenda">Vende se RSI passa de</label><input id="rsiVenda" type="number" value="60" min="1" max="100"></div>
+    </div>
+
+    <h2>Proteção</h2>
+    <div class="dupla">
+      <div class="campo"><label for="stop">Stop loss (%)</label><input id="stop" type="number" value="2" min="0" step="0.5"></div>
+      <div class="campo"><label for="alvo">Alvo de lucro (%)</label><input id="alvo" type="number" value="0" min="0" step="0.5"></div>
+    </div>
+    <div class="campo"><label for="movel">Stop móvel (%) — segue o preço quando ele sobe</label><input id="movel" type="number" value="0" min="0" step="0.5"></div>
+    <label class="marcar"><input id="tendencia" type="checkbox" checked> Só comprar a favor da tendência (preço acima da média de 200)</label>
+    <div class="campo"><label for="saldo">Saldo inicial (US$)</label><input id="saldo" type="number" value="1000" min="1"></div>
+    <p class="dica">0 = desligado. Taxa de 0,1% por operação, já descontada do acerto.</p>
+
+    <button id="rodar" class="primario">Rodar backtest</button>
+    <div class="campo"><label for="objetivo">O otimizador deve buscar</label>
+      <select id="objetivo"><option value="lucro">Mais lucro</option><option value="acerto">Mais acerto</option></select></div>
+    <button id="otimizar" class="secundario">Procurar melhor combinação</button>
+    <button id="todas" class="secundario">Testar em todas as moedas</button>
+    <button id="demo" class="secundario">Iniciar demo ao vivo</button>
+    <p id="erro" class="dica" hidden></p>
+  </aside>
+
+  <main>
+    <div class="numeros">
+      <div class="num destaque"><div class="rot">Resultado do bot</div><div class="val" id="nBot">—</div><div class="det" id="nBotUs"></div></div>
+      <div class="num"><div class="rot">Comprar e segurar</div><div class="val" id="nHold">—</div><div class="det" id="nHoldUs"></div></div>
+      <div class="num"><div class="rot">Maior queda</div><div class="val" id="nQueda">—</div><div class="det">do pico ao fundo</div></div>
+      <div class="num"><div class="rot">Taxa de acerto</div><div class="val" id="nAcerto">—</div><div class="det" id="nOps"></div></div>
+    </div>
+
+    <div class="veredito" id="veredito">Carregando dados…</div>
+
+    <section class="bloco" id="blocoOtim" hidden>
+      <div class="bloco-topo"><h3>Resultado do otimizador</h3><span class="legenda" id="otimInfo"></span></div>
+      <div class="otim-grade">
+        <div class="otim-col"><div class="rot">Treino (70% iniciais)</div>
+          <div class="lin"><span>Acerto</span><span id="oTA"></span></div>
+          <div class="lin"><span>Lucro</span><span id="oTL"></span></div>
+          <div class="lin"><span>Operações</span><span id="oTO"></span></div></div>
+        <div class="otim-col"><div class="rot">Prova real (30% que ele não viu)</div>
+          <div class="lin"><span>Acerto</span><span id="oPA"></span></div>
+          <div class="lin"><span>Lucro</span><span id="oPL"></span></div>
+          <div class="lin"><span>Operações</span><span id="oPO"></span></div></div>
+      </div>
+      <p class="otim-texto" id="otimTexto"></p>
+    </section>
+
+    <section class="bloco" id="blocoTodas" hidden>
+      <div class="bloco-topo"><h3>Mesma estratégia em todas as moedas</h3><span class="legenda" id="todasInfo"></span></div>
+      <div class="tabela" style="max-height:none">
+        <table>
+          <thead><tr><th>Moeda</th><th>Bot</th><th>Comprar e segurar</th><th>Maior queda</th><th>Acerto</th><th>Operações</th></tr></thead>
+          <tbody id="todasCorpo"></tbody>
+        </table>
+      </div>
+      <p class="otim-texto" id="todasTexto"></p>
+    </section>
+
+    <section class="bloco">
+      <div class="bloco-topo">
+        <h3 id="tituloPreco">Preço</h3>
+        <div class="legenda">
+          <span><i style="background:var(--ouro)"></i>Média rápida</span>
+          <span><i style="background:var(--azul)"></i>Média lenta</span>
+          <span><i style="background:#b48ead"></i>Tendência (200)</span>
+          <span><span class="chip c">▲</span> compra</span>
+          <span><span class="chip v">▼</span> venda</span>
+        </div>
+      </div>
+      <div id="grafPreco"></div>
+    </section>
+
+    <section class="bloco">
+      <div class="bloco-topo">
+        <h3>Evolução do saldo</h3>
+        <div class="legenda">
+          <span><i style="background:var(--ouro)"></i>Bot</span>
+          <span><i style="background:var(--suave)"></i>Comprar e segurar</span>
+        </div>
+      </div>
+      <div id="grafSaldo"></div>
+    </section>
+
+    <section class="bloco" id="blocoDemo" hidden>
+      <div class="bloco-topo"><h3>Demo ao vivo</h3><span class="ao-vivo" id="statusDemo">ATUALIZANDO</span></div>
+      <div id="log"></div>
+    </section>
+
+    <section class="bloco">
+      <div class="bloco-topo"><h3>Operações</h3><span class="legenda" id="contaOps"></span></div>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Data</th><th>Tipo</th><th>Preço</th><th>Resultado</th></tr></thead>
+          <tbody id="ops"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const API = 'https://data-api.binance.vision/api/v3/klines';
+const TAXA = 0.001;
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 2) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (n) => (n >= 0 ? '+' : '') + fmt(n) + '%';
+const dataBR = (s) => new Date(s * 1000).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+const fmtPreco = (p) => fmt(p, p < 1 ? 5 : p < 100 ? 3 : 2);
+
+function cfg() {
+  return {
+    par: $('par').value, tempo: $('tempo').value,
+    rapida: +$('rapida').value, lenta: +$('lenta').value,
+    rsiMax: +$('rsiMax').value, stop: +$('stop').value / 100, saldo: +$('saldo').value,
+    estrategia: $('estrategia').value, alvo: +$('alvo').value / 100, tendencia: $('tendencia').checked,
+    rsiCompra: +$('rsiCompra').value, rsiVenda: +$('rsiVenda').value,
+    janela: +$('janela').value, movel: +$('movel').value / 100,
+  };
+}
+function aplicarCfg(c) {
+  for (const k of ['rapida', 'lenta', 'rsiMax', 'rsiCompra', 'rsiVenda', 'janela']) $(k).value = c[k];
+  for (const k of ['stop', 'alvo', 'movel']) $(k).value = +(c[k] * 100).toFixed(2);
+  $('estrategia').value = c.estrategia; $('tendencia').checked = c.tendencia; mostrarCampos();
+}
+function mostrarCampos() {
+  const e = $('estrategia').value;
+  for (const tipo of ['medias', 'reversao', 'rompimento'])
+    document.querySelectorAll('.so-' + tipo).forEach((el) => el.hidden = tipo !== e);
+}
+
+async function buscarVelas(c, limit = 1000) {
+  const r = await fetch(`${API}?symbol=${c.par}&interval=${c.tempo}&limit=${limit}`);
+  if (!r.ok) throw new Error('Não consegui buscar os preços (' + r.status + '). Verifique a internet.');
+  const agora = Date.now();
+  return (await r.json()).map((k) => ({
+    time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], fechada: k[6] < agora,
+  }));
+}
+
+// ---------- Indicadores ----------
+function mediaMovel(v, p) {
+  const out = Array(v.length).fill(null); let s = 0;
+  for (let i = 0; i < v.length; i++) { s += v[i]; if (i >= p) s -= v[i - p]; if (i >= p - 1) out[i] = s / p; }
+  return out;
+}
+function rsi(v, p = 14) {
+  const out = Array(v.length).fill(null);
+  for (let i = p; i < v.length; i++) {
+    let g = 0, l = 0;
+    for (let j = i - p + 1; j <= i; j++) { const d = v[j] - v[j - 1]; d > 0 ? g += d : l -= d; }
+    out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+  }
+  return out;
+}
+
+// ---------- Simulação ----------
+// Indicadores ficam em cache por período, para o otimizador não recalcular milhares de vezes
+function indicadores(velas) {
+  if (velas._ind) return velas._ind;
+  const precos = velas.map((v) => v.close);
+  const cache = {}, cMax = {}, cMin = {};
+  // máxima / mínima das N velas ANTERIORES (sem contar a atual)
+  const extremo = (n, campo, fn) => velas.map((_, i) => {
+    if (i < n) return null;
+    let x = velas[i - n][campo];
+    for (let j = i - n + 1; j < i; j++) x = fn(x, velas[j][campo]);
+    return x;
+  });
+  velas._ind = { precos, rsi: rsi(precos), m200: mediaMovel(precos, 200),
+    media: (p) => cache[p] || (cache[p] = mediaMovel(precos, p)),
+    maxima: (n) => cMax[n] || (cMax[n] = extremo(n, 'high', Math.max)),
+    minima: (n) => cMin[n] || (cMin[n] = extremo(n, 'low', Math.min)) };
+  return velas._ind;
+}
+
+// de/ate: só opera entre esses índices (os indicadores usam todo o histórico antes)
+function simular(velas, c, de = 1, ate = velas.length) {
+  const ind = indicadores(velas), precos = ind.precos, r = ind.rsi, m200 = ind.m200;
+  const mr = ind.media(c.rapida), ml = ind.media(c.lenta);
+  const romp = c.estrategia === 'rompimento';
+  const maxN = romp ? ind.maxima(c.janela) : null, minN = romp ? ind.minima(Math.max(2, Math.floor(c.janela / 2))) : null;
+  let usdt = c.saldo, moeda = 0, entrada = 0, topo = 0, pico = c.saldo, queda = 0;
+  const ops = [], saldo = [], hold = [];
+  const qtdHold = c.saldo * (1 - TAXA) / precos[de - 1];
+  const resultado = (saida) => ((saida / entrada) * (1 - TAXA) ** 2 - 1) * 100; // já com as taxas
+  const vender = (v, preco, tipo) => {
+    usdt = moeda * preco * (1 - TAXA); moeda = 0;
+    ops.push({ time: v.time, tipo, preco, res: resultado(preco) });
+  };
+
+  for (let i = Math.max(de, 1); i < ate; i++) {
+    const v = velas[i], p = v.close;
+    if (moeda > 0) {
+      const nivelMovel = topo * (1 - c.movel);   // usa o topo até a vela anterior
+      if (c.stop > 0 && v.low <= entrada * (1 - c.stop)) vender(v, Math.min(v.open, entrada * (1 - c.stop)), 'STOP');
+      else if (c.movel > 0 && v.low <= nivelMovel) vender(v, Math.min(v.open, nivelMovel), 'STOP');
+      else if (c.alvo > 0 && v.high >= entrada * (1 + c.alvo)) vender(v, Math.max(v.open, entrada * (1 + c.alvo)), 'ALVO');
+      else if (c.estrategia === 'medias' && mr[i - 1] != null && mr[i - 1] >= ml[i - 1] && mr[i] < ml[i]) vender(v, p, 'VENDA');
+      else if (c.estrategia === 'reversao' && r[i] != null && r[i] > c.rsiVenda) vender(v, p, 'VENDA');
+      else if (romp && minN[i] != null && p < minN[i]) vender(v, p, 'VENDA');
+      topo = Math.max(topo, v.high);
+    } else {
+      const aFavor = !c.tendencia || (m200[i] != null && p > m200[i]);
+      let entrar = false;
+      if (c.estrategia === 'medias') entrar = mr[i - 1] != null && ml[i - 1] != null
+        && mr[i - 1] <= ml[i - 1] && mr[i] > ml[i] && r[i] != null && r[i] < c.rsiMax;
+      else if (romp) entrar = maxN[i] != null && p > maxN[i];
+      else entrar = r[i - 1] != null && r[i - 1] < c.rsiCompra && r[i] >= c.rsiCompra;
+      if (entrar && aFavor) {
+        moeda = usdt * (1 - TAXA) / p; entrada = p; topo = p; usdt = 0;
+        ops.push({ time: v.time, tipo: 'COMPRA', preco: p });
+      }
+    }
+    const total = usdt + moeda * p;
+    pico = Math.max(pico, total); queda = Math.max(queda, (pico - total) / pico);
+    saldo.push({ time: v.time, value: total });
+    hold.push({ time: v.time, value: qtdHold * p });
+  }
+  const fech = ops.filter((o) => o.res != null);
+  const ganhas = fech.filter((o) => o.res > 0).length;
+  const final = saldo.at(-1).value;
+  return { mr, ml, m200, ops, saldo, hold, queda, final, holdFinal: hold.at(-1).value,
+    fechadas: fech.length, ganhas, acerto: fech.length ? ganhas / fech.length * 100 : 0,
+    lucro: (final / c.saldo - 1) * 100 };
+}
+
+// ---------- Otimizador ----------
+// Testa centenas de combinações nos 70% iniciais e depois confere a melhor nos 30% finais.
+function combinacoes(base) {
+  const lista = [];
+  const protecoes = [];
+  for (const stop of [0, 0.02, 0.04]) for (const alvo of [0, 0.015, 0.03, 0.05])
+    for (const movel of [0, 0.03, 0.06]) for (const tendencia of [false, true])
+      protecoes.push({ stop, alvo, movel, tendencia });
+  for (const [rapida, lenta] of [[5, 20], [9, 21], [12, 26], [20, 50]]) for (const p of protecoes)
+    lista.push({ ...base, ...p, estrategia: 'medias', rapida, lenta, rsiMax: 70 });
+  for (const rsiCompra of [25, 30, 35]) for (const rsiVenda of [50, 60, 70]) for (const p of protecoes)
+    lista.push({ ...base, ...p, estrategia: 'reversao', rsiCompra, rsiVenda });
+  for (const janela of [10, 20, 40, 55]) for (const p of protecoes)
+    lista.push({ ...base, ...p, estrategia: 'rompimento', janela });
+  return lista;
+}
+
+function nota(s, objetivo) {
+  if (objetivo === 'acerto') return (s.lucro > 0 ? 1000 : 0) + s.acerto + s.lucro / 100;
+  return s.lucro - s.queda * 100 * 0.5;   // lucro, penalizando quedas grandes
+}
+
+const MOEDAS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT'];
+async function testarTodas() {
+  const base = cfg();
+  $('todas').disabled = true; $('todas').textContent = 'Testando moedas…';
+  try {
+    const linhas = await Promise.all(MOEDAS.map(async (par) => {
+      const velas = (await buscarVelas({ ...base, par })).filter((v) => v.fechada);
+      return { par, s: simular(velas, { ...base, par }) };
+    }));
+    const cor = (n) => `<span class="${n >= 0 ? 'pos' : 'neg'}">${pct(n)}</span>`;
+    $('todasCorpo').innerHTML = linhas.map(({ par, s }) => `<tr><td>${par.replace('USDT', '')}</td><td>${cor(s.lucro)}</td>
+      <td>${cor((s.holdFinal / base.saldo - 1) * 100)}</td><td class="neg">−${fmt(s.queda * 100)}%</td>
+      <td>${s.fechadas ? fmt(s.acerto, 0) + '%' : '—'}</td><td>${s.fechadas}</td></tr>`).join('');
+    const lucram = linhas.filter((l) => l.s.lucro > 0).length;
+    const batem = linhas.filter((l) => l.s.final > l.s.holdFinal).length;
+    $('todasInfo').textContent = `velas de ${$('tempo').selectedOptions[0].text}`;
+    $('todasTexto').textContent = `Deu lucro em ${lucram} de ${MOEDAS.length} moedas e foi melhor que comprar e segurar em ${batem}. `
+      + (lucram >= 5 ? 'Resultado consistente entre moedas, o que é raro. Ainda assim, teste em outros tamanhos de vela.'
+        : lucram >= 3 ? 'Resultado misto: funciona em algumas moedas e não em outras.'
+        : 'Na maioria das moedas não deu lucro. O resultado de uma moeda só provavelmente foi sorte.');
+    $('blocoTodas').hidden = false;
+  } catch (e) { erro(e.message); }
+  $('todas').disabled = false; $('todas').textContent = 'Testar em todas as moedas';
+}
+
+async function otimizar() {
+  const base = cfg();
+  $('otimizar').disabled = true; $('otimizar').textContent = 'Testando combinações…';
+  try {
+    const velas = (await buscarVelas(base)).filter((v) => v.fechada);
+    const corte = Math.floor(velas.length * 0.7);
+    const lista = combinacoes(base);
+    let melhor = null, melhorRes = null;
+    for (const c of lista) {
+      const s = simular(velas, c, 1, corte);
+      if (s.fechadas < 5) continue;                // poucas operações = sorte
+      const n = nota(s, $('objetivo').value);
+      if (!melhorRes || n > melhorRes.nota) { melhor = c; melhorRes = { ...s, nota: n }; }
+    }
+    if (!melhor) throw new Error('Nenhuma combinação fez operações suficientes neste período.');
+    const prova = simular(velas, melhor, corte, velas.length);
+
+    aplicarCfg(melhor);
+    const cor = (n) => `<span class="${n >= 0 ? 'pos' : 'neg'}">${pct(n)}</span>`;
+    $('oTA').textContent = fmt(melhorRes.acerto, 0) + '%'; $('oTL').innerHTML = cor(melhorRes.lucro); $('oTO').textContent = melhorRes.fechadas;
+    $('oPA').textContent = prova.fechadas ? fmt(prova.acerto, 0) + '%' : '—'; $('oPL').innerHTML = cor(prova.lucro); $('oPO').textContent = prova.fechadas;
+    $('otimInfo').textContent = `${lista.length} combinações testadas`;
+    const caiu = prova.fechadas && prova.acerto < melhorRes.acerto - 10;
+    $('otimTexto').textContent = (prova.lucro < 0
+      ? 'Na prova real ele perdeu dinheiro. A combinação funcionou no passado que ela "decorou", mas não no período novo. Isso é overfitting.'
+      : caiu ? 'Na prova real o acerto caiu bastante. Parte da melhora era só ajuste ao passado.'
+      : 'Na prova real ele se manteve. É um bom sinal, mas confira em outras moedas e velas antes de confiar.')
+      + ' Os campos ao lado foram preenchidos com essa combinação.';
+    $('blocoOtim').hidden = false;
+    desenhar(velas, melhor, simular(velas, melhor));
+  } catch (e) { erro(e.message); }
+  $('otimizar').disabled = false; $('otimizar').textContent = 'Procurar melhor combinação';
+}
+
+// ---------- Gráficos ----------
+const corTexto = '#8b98a6', corGrade = '#1f2933';
+const base = {
+  layout: { background: { color: 'transparent' }, textColor: corTexto, fontFamily: 'IBM Plex Mono, monospace' },
+  grid: { vertLines: { color: corGrade }, horzLines: { color: corGrade } },
+  rightPriceScale: { borderColor: '#26313d' }, timeScale: { borderColor: '#26313d', timeVisible: true },
+  crosshair: { mode: 0 }, autoSize: true,
+  localization: { locale: 'pt-BR' },
+};
+const gP = LightweightCharts.createChart($('grafPreco'), base);
+const velasS = gP.addCandlestickSeries({ upColor: '#3fb68b', downColor: '#e5605a', borderVisible: false, wickUpColor: '#3fb68b', wickDownColor: '#e5605a' });
+const rapS = gP.addLineSeries({ color: '#e0a84a', lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
+const lenS = gP.addLineSeries({ color: '#5b9bd5', lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
+const m200S = gP.addLineSeries({ color: '#b48ead', lineWidth: 2, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
+
+const gS = LightweightCharts.createChart($('grafSaldo'), base);
+const botS = gS.addAreaSeries({ lineColor: '#e0a84a', topColor: 'rgba(224,168,74,.25)', bottomColor: 'rgba(224,168,74,0)', lineWidth: 2 });
+const holdS = gS.addLineSeries({ color: '#8b98a6', lineWidth: 1, lineStyle: 2 });
+
+// sincroniza o zoom dos dois gráficos
+let sinc = false;
+const espelhar = (de, para) => de.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+  if (sinc || !r) return; sinc = true; para.timeScale().setVisibleLogicalRange(r); sinc = false;
+});
+espelhar(gP, gS); espelhar(gS, gP);
+
+function desenhar(velas, c, s) {
+  const linha = (arr) => velas.map((v, i) => arr[i] == null ? null : { time: v.time, value: arr[i] }).filter(Boolean);
+  velasS.setData(velas);
+  const medias = c.estrategia === 'medias';
+  rapS.setData(medias ? linha(s.mr) : []); lenS.setData(medias ? linha(s.ml) : []);
+  m200S.setData(c.tendencia ? linha(s.m200) : []);
+  const corSaida = { STOP: '#e0a84a', ALVO: '#3fb68b', VENDA: '#e5605a' };
+  velasS.setMarkers(s.ops.map((o) => o.tipo === 'COMPRA'
+    ? { time: o.time, position: 'belowBar', color: '#3fb68b', shape: 'arrowUp', text: 'C' }
+    : { time: o.time, position: 'aboveBar', color: corSaida[o.tipo], shape: 'arrowDown', text: o.tipo[0] }));
+  botS.setData(s.saldo); holdS.setData(s.hold);
+  gP.timeScale().fitContent(); gS.timeScale().fitContent();
+
+  const rBot = (s.final / c.saldo - 1) * 100, rHold = (s.holdFinal / c.saldo - 1) * 100;
+  const fech = s.ops.filter((o) => o.res != null), ganhas = fech.filter((o) => o.res > 0).length;
+  $('nBot').textContent = pct(rBot); $('nBot').className = 'val ' + (rBot >= 0 ? 'pos' : 'neg');
+  $('nBotUs').textContent = 'US$ ' + fmt(s.final);
+  $('nHold').textContent = pct(rHold); $('nHold').className = 'val ' + (rHold >= 0 ? 'pos' : 'neg');
+  $('nHoldUs').textContent = 'US$ ' + fmt(s.holdFinal);
+  $('nQueda').textContent = '−' + fmt(s.queda * 100) + '%'; $('nQueda').className = 'val neg';
+  $('nAcerto').textContent = fech.length ? fmt(ganhas / fech.length * 100, 0) + '%' : '—';
+  $('nOps').textContent = `${ganhas} de ${fech.length} operações`;
+  $('tituloPreco').textContent = `${c.par} · velas de ${$('tempo').selectedOptions[0].text}`;
+
+  const periodo = `de ${dataBR(velas[0].time)} a ${dataBR(velas.at(-1).time)}`;
+  const v = $('veredito');
+  if (rBot < 0 && rBot <= rHold) { v.className = 'veredito ruim'; v.textContent = `O bot perdeu ${fmt(-rBot)}% ${periodo} e ainda foi pior que só comprar e segurar.`; }
+  else if (rBot < 0) { v.className = 'veredito ruim'; v.textContent = `O bot perdeu ${fmt(-rBot)}% ${periodo}. Perdeu menos que comprar e segurar, mas perdeu.`; }
+  else if (rBot > rHold) { v.className = 'veredito bom'; v.textContent = `O bot ganhou ${fmt(rBot)}% ${periodo} e superou comprar e segurar. Teste outras moedas e períodos antes de confiar.`; }
+  else { v.className = 'veredito'; v.textContent = `O bot ganhou ${fmt(rBot)}% ${periodo}, mas só comprar e segurar teria ganhado mais.`; }
+
+  $('contaOps').textContent = s.ops.length + ' no total';
+  $('ops').innerHTML = s.ops.slice().reverse().map((o) => {
+    const cls = { COMPRA: 'c', ALVO: 'c', STOP: 's', VENDA: 'v' }[o.tipo];
+    const res = o.res == null ? '' : `<span class="${o.res >= 0 ? 'pos' : 'neg'}">${pct(o.res)}</span>`;
+    return `<tr><td>${dataBR(o.time)}</td><td><span class="chip ${cls}">${o.tipo}</span></td><td>${fmtPreco(o.preco)}</td><td>${res}</td></tr>`;
+  }).join('');
+}
+
+function erro(msg) { $('erro').hidden = !msg; $('erro').textContent = msg || ''; }
+
+async function rodar() {
+  const c = cfg();
+  if (c.estrategia === 'medias' && c.rapida >= c.lenta) return erro('A média rápida precisa ser menor que a lenta.');
+  erro(''); $('rodar').disabled = true; $('rodar').textContent = 'Calculando…';
+  try {
+    const velas = (await buscarVelas(c)).filter((v) => v.fechada);
+    desenhar(velas, c, simular(velas, c));
+  } catch (e) { erro(e.message); $('veredito').textContent = e.message; }
+  $('rodar').disabled = false; $('rodar').textContent = 'Rodar backtest';
+}
+
+// ---------- Demo ao vivo ----------
+let timer = null, demoEstado = null;
+function logar(txt, cls = '') {
+  const d = document.createElement('div'); d.className = cls;
+  d.textContent = new Date().toLocaleTimeString('pt-BR') + '  ' + txt;
+  $('log').prepend(d);
+}
+async function passoDemo() {
+  const c = cfg();
+  try {
+    const velas = await buscarVelas(c, 300);
+    const fechadas = velas.filter((v) => v.fechada), atual = velas.at(-1);
+    const s = simular(fechadas, c);
+    velasS.setData(velas);   // mostra a vela que está se formando agora
+    // ações novas desde que a demo começou
+    const novas = s.ops.filter((o) => o.time > demoEstado.inicio && !demoEstado.vistas.has(o.time + o.tipo));
+    novas.forEach((o) => { demoEstado.vistas.add(o.time + o.tipo); logar(`${o.tipo} a ${fmtPreco(o.preco)}`, o.res == null || o.res > 0 ? 'pos' : 'neg'); });
+    $('statusDemo').textContent = `${c.par} ${fmtPreco(atual.close)}`;
+    if (!demoEstado.ultimo || demoEstado.ultimo !== atual.close) logar(`preço ${fmtPreco(atual.close)} · sem novo sinal`);
+    demoEstado.ultimo = atual.close;
+  } catch (e) { logar('falha ao buscar preço, tentando de novo', 'neg'); }
+}
+function alternarDemo() {
+  const b = $('demo');
+  if (timer) {
+    clearInterval(timer); timer = null;
+    b.textContent = 'Iniciar demo ao vivo'; b.classList.remove('ativo');
+    logar('demo pausada'); return;
+  }
+  $('blocoDemo').hidden = false;
+  demoEstado = { inicio: Date.now() / 1000, vistas: new Set(), ultimo: null };
+  b.textContent = 'Parar demo'; b.classList.add('ativo');
+  logar('demo iniciada: acompanhando o preço a cada 10 segundos');
+  passoDemo(); timer = setInterval(passoDemo, 10000);
+}
+
+$('rodar').addEventListener('click', rodar);
+$('demo').addEventListener('click', alternarDemo);
+$('otimizar').addEventListener('click', otimizar);
+$('todas').addEventListener('click', testarTodas);
+$('estrategia').addEventListener('change', () => { mostrarCampos(); rodar(); });
+['par', 'tempo'].forEach((id) => $(id).addEventListener('change', rodar));
+rodar();
+</script>
+</body>
+</html>

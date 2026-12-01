@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diário da Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#0f1419;--painel:#171e26;--linha:#26313d;--texto:#e6ebf0;--suave:#8b98a6;--ouro:#e0a84a;--alta:#3fb68b;--baixa:#e5605a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--texto);font:14px/1.5 Inter,'Segoe UI',sans-serif}
+.w{max-width:960px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+h1{font:700 22px Sora,sans-serif;margin:0} h2{font:600 15px Sora,sans-serif;margin:0 0 10px}
+.sub{color:var(--suave);margin:4px 0 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} @media(max-width:620px){.nums{grid-template-columns:1fr}}
+.n,.b{background:var(--painel);border:1px solid var(--linha);border-radius:8px;padding:14px 16px;min-width:0}
+.n.d{border-color:var(--ouro)} .n .r{font-size:12px;color:var(--suave)} .n .v{font:600 24px 'IBM Plex Mono',monospace}
+.pos{color:var(--alta)} .neg{color:var(--baixa)} .mudo{color:var(--suave)}
+.t{overflow-x:auto} table{width:100%;border-collapse:collapse;font:13px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px 8px;border-bottom:1px solid var(--linha)}
+td{padding:7px 8px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.chip{font:600 11px 'IBM Plex Mono',monospace;padding:2px 7px;border-radius:4px;background:rgba(139,152,166,.15);color:var(--suave)}
+.chip.c{background:rgba(63,182,139,.15);color:var(--alta)} .chip.v{background:rgba(229,96,90,.15);color:var(--baixa)} .chip.s{background:rgba(224,168,74,.15);color:var(--ouro)}
+svg{width:100%;height:auto;display:block} .grade{stroke:#1f2933} .eixo{fill:var(--suave);font:11px 'IBM Plex Mono',monospace}
+.l-bot{fill:none;stroke:var(--ouro);stroke-width:2} .l-hold{fill:none;stroke:var(--suave);stroke-width:1.5;stroke-dasharray:4 3}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--suave);margin-bottom:8px} .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.vazio{color:var(--suave);margin:0}
+</style></head><body><div class="w">
+<header><h1>Diário da Demo</h1><p class="sub">Dinheiro fictício: US$ 1.000 em cada uma das 6 moedas. Estratégia de rompimento de 10 dias, stop de 2%, só a favor da tendência. Acompanhando desde 2026-11-30, última vela em 2026-11-30.</p><p class="sub"><a href="painel.html" style="color:var(--ouro)">Abrir a Mesa de Treino (backtest e otimizador)</a></p></header>
+<div class="nums">
+  <div class="n d"><div class="r">Bot (total)</div><div class="v pos">+0,00%</div><div class="mudo">US$ 6.000,00</div></div>
+  <div class="n"><div class="r">Comprar e segurar</div><div class="v neg">-0,10%</div><div class="mudo">US$ 5.994,00</div></div>
+  <div class="n"><div class="r">Dias acompanhados</div><div class="v">1</div><div class="mudo">0 operações</div></div>
+</div>
+<section class="b"><h2>Patrimônio total</h2><div class="leg"><span><i style="background:var(--ouro)"></i>Bot</span><span><i style="background:var(--suave)"></i>Comprar e segurar</span></div><p class="vazio">O gráfico aparece a partir do segundo dia de acompanhamento.</p></section>
+<section class="b"><h2>Por moeda</h2><div class="t"><table><thead><tr><th>Moeda</th><th>Agora</th><th>Saldo</th><th>Bot</th><th>Comprar e segurar</th><th>Vendas</th><th>Previsto no backtest*</th></tr></thead><tbody><tr><td>BTC</td>
+      <td><span class="chip">FORA</span></td>
+      <td>US$ 1.000,00</td><td class="pos">+0,00%</td><td class="neg">-0,10%</td>
+      <td>0</td><td class="mudo">+13,30%</td></tr><tr><td>ETH</td>
+      <td><span class="chip">FORA</span></td>
+      <td>US$ 1.000,00</td><td class="pos">+0,00%</td><td class="neg">-0,10%</td>
+      <td>0</td><td class="mudo">+3,30%</td></tr><tr><td>SOL</td>
+      <td><span class="chip">FORA</span></td>
+      <td>US$ 1.000,00</td><td class="pos">+0,00%</td><td class="neg">-0,10%</td>
+      <td>0</td><td class="mudo">+9,40%</td></tr><tr><td>BNB</td>
+      <td><span class="chip">FORA</span></td>
+      <td>US$ 1.000,00</td><td class="pos">+0,00%</td><td class="neg">-0,10%</td>
+      <td>0</td><td class="mudo">-2,50%</td></tr><tr><td>XRP</td>
+      <td><span class="chip">FORA</span></td>
+      <td>US$ 1.000,00</td><td class="pos">+0,00%</td><td class="neg">-0,10%</td>
+      <td>0</td><td class="mudo">-4,30%</td></tr><tr><td>DOGE</td>
+      <td><span class="chip">FORA</span></td>
+      <td>US$ 1.000,00</td><td class="pos">+0,00%</td><td class="neg">-0,10%</td>
+      <td>0</td><td class="mudo">-4,30%</td></tr></tbody></table></div>
+<p class="sub">* Resultado da prova real do backtest (fev–nov/2026, cerca de 10 meses). Compare depois de alguns meses de demo.</p></section>
+<section class="b"><h2>Operações</h2><div class="t"><table><thead><tr><th>Data</th><th>Moeda</th><th>Tipo</th><th>Preço</th><th>Resultado</th></tr></thead><tbody><tr><td colspan="5" class="mudo">Nenhuma operação ainda. A estratégia só entra quando o preço rompe a máxima de 10 dias acima da média de 200, o que pode levar semanas.</td></tr></tbody></table></div></section>
+</div></body></html>
