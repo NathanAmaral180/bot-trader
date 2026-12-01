@@ -564,6 +564,7 @@ $('demo').addEventListener('click', alternarDemo);
 $('otimizar').addEventListener('click', otimizar);
 $('todas').addEventListener('click', testarTodas);
 $('estrategia').addEventListener('change', () => { mostrarCampos(); rodar(); });
+mostrarCampos();
 ['par', 'tempo'].forEach((id) => $(id).addEventListener('change', rodar));
 rodar();
 </script>
