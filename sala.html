@@ -3,484 +3,718 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sala dos Bots</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<title>Escritório dos Bots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: cena em pixel art no topo, controles, cartões dos 3 bots e o diário embaixo */
+/* Layout: prédio em corte (palco) no topo, controles, cartões dos 3 bots, depois pensamentos + legenda das salas */
 :root {
-  --bg: #0f1419; --painel: #171e26; --linha: #26313d; --texto: #e6ebf0; --suave: #8b98a6;
-  --ouro: #e0a84a; --alta: #3fb68b; --baixa: #e5605a;
-  --pixel: 'Pixelify Sans', 'Courier New', monospace; --corpo: 'Inter', 'Segoe UI', sans-serif; --mono: 'IBM Plex Mono', Consolas, monospace;
+  --noite: #0b1222; --painel: #131b2c; --painel2: #182236; --linha: #24304a; --texto: #e9eef7; --suave: #93a1b8;
+  --lampada: #ffc857; --alta: #4fd1a1; --baixa: #ff6b6b;
+  --surfista: #ff8a4c; --cruzador: #4cc3ff; --pechincheiro: #b78cff;
+  --titulo: 'Bricolage Grotesque', 'Segoe UI', sans-serif; --corpo: 'Figtree', 'Segoe UI', sans-serif; --mono: 'JetBrains Mono', Consolas, monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--texto); font: 15px/1.5 var(--corpo); }
-* { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
-.w { max-width: 1040px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 18px; }
+body { margin: 0; background: var(--noite); color: var(--texto); font: 15px/1.55 var(--corpo); }
+.w { max-width: 1240px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 18px; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
-nav a { color: var(--suave); text-decoration: none; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 6px; font-size: 13px; }
-nav a.at { color: var(--ouro); border-color: var(--ouro); } nav a:hover { color: var(--texto); }
-h1 { font: 700 30px var(--pixel); margin: 0; letter-spacing: .01em; }
-h2 { font: 700 20px var(--pixel); margin: 0; }
-.sub { color: var(--suave); margin: 4px 0 0; max-width: 70ch; }
+nav a { color: var(--suave); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 13px; border: 1px solid var(--linha); }
+nav a.at { color: var(--noite); background: var(--lampada); border-color: var(--lampada); font-weight: 600; } nav a:hover { color: var(--texto); }
+nav a.at:hover { color: var(--noite); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; }
+h1 { font: 800 clamp(28px, 4vw, 44px)/1 var(--titulo); margin: 0; letter-spacing: -.02em; }
+h1 span { color: var(--lampada); }
+h2 { font: 800 20px var(--titulo); margin: 0; letter-spacing: -.01em; }
+.sub { color: var(--suave); margin: 6px 0 0; max-width: 62ch; }
+.mes { font: 700 14px var(--mono); color: var(--lampada); background: var(--painel); border: 1px solid var(--linha); padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
 
-.palco { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--linha); background: #111820; }
-canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-.balao { position: absolute; transform: translate(-50%, -100%); background: #f4f1e8; color: #1a1f26; font: 600 clamp(9px, 1.35vw, 13px)/1.25 var(--pixel);
-  padding: .35em .6em; border-radius: 6px; white-space: nowrap; max-width: 30%; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 0 rgba(0,0,0,.35); pointer-events: none; transition: opacity .2s; }
-.balao::after { content: ''; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: #f4f1e8; }
-.balao.pos { background: #c9f2df; } .balao.neg { background: #f8d3d0; }
-.rotulo { position: absolute; transform: translate(-50%, 0); font: 700 clamp(9px, 1.3vw, 13px) var(--pixel); text-align: center; pointer-events: none; text-shadow: 0 1px 0 #000; white-space: nowrap; }
-.rotulo small { display: block; font: 500 clamp(8px, 1.1vw, 12px) var(--mono); color: #e6ebf0; }
-.placar { position: absolute; font: 700 clamp(7px, 1.05vw, 11px) var(--pixel); color: #26313d; pointer-events: none; }
-.mesbig { position: absolute; left: 50%; top: 3%; transform: translateX(-50%); font: 700 clamp(10px, 1.6vw, 16px) var(--pixel); color: #f4f1e8;
-  background: rgba(15,20,25,.75); padding: .15em .7em; border-radius: 4px; pointer-events: none; }
+.palco { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--noite); border: 1px solid var(--linha); }
+.palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pensa { position: absolute; transform: translate(-50%, -100%); max-width: min(34%, 300px); width: max-content; background: #fbf7ee; color: #1c2333;
+  font: 500 clamp(10px, 1.15vw, 14px)/1.35 var(--corpo); padding: .6em .85em; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  pointer-events: none; transition: opacity .25s, left .15s linear, top .15s linear; border: 2px solid var(--c); }
+.pensa b { color: var(--cEsc); font-weight: 600; }
+.pensa::before, .pensa::after { content: ''; position: absolute; background: #fbf7ee; border: 2px solid var(--c); border-radius: 50%; }
+.pensa::before { width: 12px; height: 12px; left: 50%; bottom: -16px; margin-left: -10px; }
+.pensa::after { width: 7px; height: 7px; left: 50%; bottom: -26px; margin-left: -2px; }
+.pensa.mini { padding: .1em .6em; font-weight: 700; letter-spacing: .1em; }
+.pensa.mini::before, .pensa.mini::after { display: none; }
 
 .controles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-button { font: 600 14px var(--corpo); border-radius: 6px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--linha); background: var(--painel); color: var(--texto); }
-button:hover { border-color: var(--suave); } button:focus-visible, input:focus-visible { outline: 2px solid var(--ouro); outline-offset: 1px; }
-button.at { border-color: var(--ouro); color: var(--ouro); }
-.grupo { display: flex; gap: 4px; }
-.linha-tempo { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-width: 0; }
-.linha-tempo input { flex: 1; accent-color: var(--ouro); min-width: 0; }
-.linha-tempo span { font: 600 13px var(--mono); color: var(--suave); white-space: nowrap; }
+button { font: 600 14px var(--corpo); border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--linha); background: var(--painel); color: var(--texto); }
+button:hover { border-color: var(--suave); } button:focus-visible, input:focus-visible { outline: 2px solid var(--lampada); outline-offset: 2px; }
+button.at { background: var(--lampada); color: var(--noite); border-color: var(--lampada); }
+.grupo { display: flex; gap: 4px; padding: 3px; background: var(--painel); border: 1px solid var(--linha); border-radius: 999px; }
+.grupo button { border: 0; padding: 6px 14px; }
+.linha-tempo { flex: 1 1 280px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.linha-tempo input { flex: 1; accent-color: var(--lampada); min-width: 0; }
+.linha-tempo span { font: 500 12px var(--mono); color: var(--suave); white-space: nowrap; }
 
-.cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 820px) { .cartoes { grid-template-columns: 1fr; } }
-.cartao { background: var(--painel); border: 1px solid var(--linha); border-top: 4px solid var(--c); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.cartao .topo { display: flex; align-items: baseline; gap: 8px; }
-.cartao h3 { font: 700 18px var(--pixel); margin: 0; color: var(--c); }
-.cartao .peso { margin-left: auto; font: 600 12px var(--mono); color: var(--suave); }
-.cartao .din { font: 600 20px var(--mono); font-variant-numeric: tabular-nums; }
-.rot { font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
-.agora { font-size: 14px; min-height: 2.9em; }
-.barra { height: 6px; background: #0f1419; border-radius: 3px; overflow: hidden; } .barra i { display: block; height: 100%; background: var(--c); width: 0; }
-.regra { font-size: 13px; color: var(--suave); border-top: 1px solid var(--linha); padding-top: 8px; margin: 0; min-height: 4.2em; }
+.cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .cartoes { grid-template-columns: 1fr; } }
+.cartao { background: var(--painel); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; }
+.cartao::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c); }
+.cartao .topo { display: flex; align-items: center; gap: 10px; }
+.cartao h3 { font: 800 20px var(--titulo); margin: 0; color: var(--c); }
+.cartao .onde { margin-left: auto; font: 600 11px var(--corpo); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); background: var(--painel2); padding: 4px 8px; border-radius: 6px; }
+.cartao .din { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.cartao .din strong { font: 700 24px var(--mono); }
+.cartao .din span { font: 500 12px var(--mono); color: var(--suave); }
+.cartao .pensando { font-size: 14px; background: var(--painel2); border-radius: 10px; padding: 10px 12px; min-height: 5.2em; }
+.cartao .pensando::before { content: 'pensando'; display: block; font: 600 10px var(--corpo); letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin-bottom: 2px; }
+.cartao .regra { font-size: 13px; color: var(--suave); margin: 0; }
 .pos { color: var(--alta); } .neg { color: var(--baixa); }
 
-.diario { background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 16px 18px; }
-.diario ol { list-style: none; margin: 10px 0 0; padding: 0; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-.diario li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--linha); }
-.diario li b { font: 600 12px var(--mono); color: var(--suave); padding-top: 2px; }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
-.aviso { font-size: 13px; color: var(--suave); border: 1px dashed var(--linha); border-radius: 8px; padding: 12px 16px; margin: 0; }
-@media (max-width: 620px) { .balao { display: none; } }
+.baixo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 900px) { .baixo { grid-template-columns: 1fr; } }
+.bloco { background: var(--painel); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.feed { list-style: none; margin: 12px 0 0; padding: 0; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.feed li { display: grid; grid-template-columns: 10px 1fr; gap: 10px; font-size: 14px; }
+.feed li i { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; background: var(--c); }
+.feed li small { display: block; font: 500 11px var(--mono); color: var(--suave); }
+.salas { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.salas b { display: block; font: 700 14px var(--titulo); color: var(--lampada); }
+.salas span { color: var(--suave); }
+.aviso { font-size: 13px; color: var(--suave); margin: 0; }
+@media (max-width: 640px) { .pensa { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pensa { transition: none; } }
 </style>
 </head>
 <body>
 <div class="w">
-  <nav><a href="./">Diário da Demo</a><a class="at" href="sala.html">Sala dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
+  <nav><a href="./">Diário da Demo</a><a class="at" href="sala.html">Escritório dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
   <header>
-    <h1>Sala dos Bots</h1>
-    <p class="sub" id="explica">Veja em câmera lenta como os 3 bots estudaram e operaram mês a mês. Tudo o que aparece aqui são os números reais do estudo.</p>
+    <div>
+      <h1>Escritório <span>dos Bots</span></h1>
+      <p class="sub" id="explica">Acompanhe os 3 robôs indo de sala em sala para estudar, escolher uma regra e operar cada mês. Tudo o que eles leem e pensam vem dos dados reais do estudo.</p>
+    </div>
+    <div class="mes" id="mesTxt">carregando…</div>
   </header>
 
-  <div class="palco" id="palco">
-    <canvas id="cena" width="320" height="180" aria-label="Sala com os três robôs estudando"></canvas>
-    <div class="mesbig" id="mesbig">carregando…</div>
-  </div>
+  <div class="palco" id="palco"><canvas id="cena" aria-label="Prédio em corte com seis salas e três robôs trabalhando"></canvas></div>
 
   <div class="controles">
-    <div class="grupo">
-      <button id="modoReplay" class="at">Replay do estudo</button>
-      <button id="modoVivo">Ao vivo agora</button>
-    </div>
-    <button id="play" aria-label="Pausar">⏸ Pausar</button>
-    <div class="grupo" id="vels">
-      <button data-v="1" class="at">1x</button><button data-v="2">2x</button><button data-v="5">5x</button>
-    </div>
+    <div class="grupo"><button id="modoReplay" class="at">Replay do estudo</button><button id="modoVivo">Ao vivo agora</button></div>
+    <button id="play">⏸ Pausar</button>
+    <div class="grupo" id="vels"><button data-v="1" class="at">1x</button><button data-v="3">3x</button><button data-v="10">10x</button></div>
     <label class="linha-tempo" id="ltWrap"><span id="ltIni">—</span><input id="lt" type="range" min="0" max="0" value="0" aria-label="Escolher mês"><span id="ltFim">—</span></label>
   </div>
 
   <section class="cartoes" id="cartoes"></section>
 
-  <section class="diario">
-    <h2>O que aconteceu</h2>
-    <ol id="diario"></ol>
-  </section>
-
-  <p class="aviso" id="avisoTxt">O replay mostra devagar o que o computador fez em segundos: cada bot estudou o ano anterior, testou todas as regras do seu caminho, escolheu a melhor e operou o mês seguinte sem conhecer o futuro. Regras, resultados e dinheiro são os números reais do estudo. Dinheiro de mentira.</p>
+  <div class="baixo">
+    <section class="bloco"><h2>O que eles pensaram</h2><ol class="feed" id="feed"></ol></section>
+    <section class="bloco">
+      <h2>As salas do escritório</h2>
+      <ul class="salas">
+        <li><b>Arquivo de preços</b><span>Leem o último ano de preços reais das 6 moedas. O gráfico na parede é o de verdade.</span></li>
+        <li><b>Biblioteca</b><span>Cada regra veio de um trader ou autor real. A dos bots é uma variação desse método clássico.</span></li>
+        <li><b>Laboratório</b><span>Testam centenas de variações no passado. O gráfico mostra quantas dariam lucro e qual venceu.</span></li>
+        <li><b>Mural dos erros</b><span>As piores operações que a regra escolhida teria feito no último ano.</span></li>
+        <li><b>Sala de reunião</b><span>Comparam os resultados dos últimos 3 meses e decidem quem fica com mais dinheiro.</span></li>
+        <li><b>Mesa de operações</b><span>Usam a regra no mês seguinte, sem conhecer o futuro, e veem o resultado.</span></li>
+      </ul>
+      <p class="aviso" style="margin-top:14px">Os bots não leem notícias nem estudam pessoas: eles só usam preços e regras. Dinheiro de mentira.</p>
+    </section>
+  </div>
 </div>
 
 <script>
-// ===================== Dados e textos =====================
+// =====================================================================
+// Dados fixos
+// =====================================================================
 const BOTS = [
-  { id: 'surfista', nome: 'Surfista', cor: '#e0a84a', corEsc: '#9c6f24', familia: 'rompimento', x: 70 },
-  { id: 'cruzador', nome: 'Cruzador', cor: '#5b9bd5', corEsc: '#2f6496', familia: 'medias', x: 160 },
-  { id: 'pechincheiro', nome: 'Pechincheiro', cor: '#c792ea', corEsc: '#7d4fa3', familia: 'reversao', x: 250 },
+  { id: 'surfista', nome: 'Surfista', cor: '#ff8a4c', esc: '#b4501d', claro: '#ffd2b8', familia: 'rompimento' },
+  { id: 'cruzador', nome: 'Cruzador', cor: '#4cc3ff', esc: '#1b77a8', claro: '#c4ecff', familia: 'medias' },
+  { id: 'pechincheiro', nome: 'Pechincheiro', cor: '#b78cff', esc: '#6b3fc0', claro: '#e6d8ff', familia: 'reversao' },
 ];
-const MOEDAS = [
-  { s: 'BTC', cor: '#f7931a' }, { s: 'ETH', cor: '#8c8cf0' }, { s: 'SOL', cor: '#14c98a' },
-  { s: 'BNB', cor: '#f3ba2f' }, { s: 'XRP', cor: '#c0c7cf' }, { s: 'DOGE', cor: '#c2a633' },
-];
+const MOEDAS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE'];
+const CLASSICO = {
+  rompimento: { livro: 'Regra das Tartarugas', autor: 'Richard Dennis, 1983', ideia: 'comprar quando o preço rompe a máxima dos últimos dias e seguir a onda' },
+  medias: { livro: 'Cruzamento de médias', autor: 'um dos métodos mais antigos da análise técnica', ideia: 'comprar quando a média curta do preço passa por cima da longa' },
+  reversao: { livro: 'Índice de Força Relativa (RSI)', autor: 'J. Welles Wilder, 1978', ideia: 'medir se uma queda foi forte demais e comprar na volta' },
+};
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const mes = (d) => `${MESES[+d.slice(5, 7) - 1]}/${d.slice(2, 4)}`;
 const us = (n) => 'US$ ' + Math.round(n).toLocaleString('pt-BR');
+const preco = (v) => 'US$ ' + v.toLocaleString('pt-BR', { maximumFractionDigits: v < 1 ? 4 : v < 100 ? 2 : 0 });
 const pct = (n) => (n >= 0 ? '+' : '−') + Math.abs(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
 const $ = (id) => document.getElementById(id);
+const curta = (d) => (d || '').split(';')[0].replace(/\.$/, '');
 
-// Mesmas regras do estudo (estrategia.mjs), para mostrar o que cada bot está testando
-const pctTxt = (x) => String(+(x * 100).toFixed(1)).replace('.', ',') + '%';
-function descrever(c) {
-  const regra = c.estrategia === 'rompimento' ? `Compra quando o preço passa da máxima dos últimos ${c.janela} dias`
-    : c.estrategia === 'medias' ? `Compra quando a média de ${c.rapida} dias passa por cima da de ${c.lenta} dias`
-    : `Compra quando o preço para de cair (RSI acima de ${c.rsiCompra}) e vende na recuperação (RSI acima de ${c.rsiVenda})`;
-  const p = [];
-  if (c.tendencia) p.push('só se a moeda estiver subindo no longo prazo');
-  if (c.stop) p.push(`vende se cair ${pctTxt(c.stop)}`);
-  if (c.movel) p.push(`vende se cair ${pctTxt(c.movel)} do topo`);
-  if (c.alvo) p.push(`embolsa lucro em +${pctTxt(c.alvo)}`);
-  return regra + (p.length ? '; ' + p.join('; ') : '') + '.';
-}
-function regrasDe(familia) {
-  const prot = [];
-  for (const stop of [0, .02, .04]) for (const alvo of [0, .015, .03, .05]) for (const movel of [0, .03, .06]) for (const tendencia of [false, true]) prot.push({ stop, alvo, movel, tendencia });
-  const out = [];
-  if (familia === 'rompimento') for (const janela of [10, 20, 40, 55]) for (const p of prot) out.push({ ...p, estrategia: familia, janela });
-  if (familia === 'medias') for (const [rapida, lenta] of [[5, 20], [9, 21], [12, 26], [20, 50]]) for (const p of prot) out.push({ ...p, estrategia: familia, rapida, lenta });
-  if (familia === 'reversao') for (const rsiCompra of [25, 30, 35]) for (const rsiVenda of [50, 60, 70]) for (const p of prot) out.push({ ...p, estrategia: familia, rsiCompra, rsiVenda });
-  return out;
-}
-const REGRAS = Object.fromEntries(BOTS.map((b) => [b.id, regrasDe(b.familia)]));
+// =====================================================================
+// Geometria do prédio (coordenadas lógicas 1280 x 720)
+// =====================================================================
+const W = 1280, H = 720;
+const C = [140, 473.3, 806.6], CW = 333.3;            // colunas das salas
+const TOPO = { y0: 72, y1: 360, pe: 350 }, BAIXO = { y0: 378, y1: 680, pe: 668 };
+const POCO_E = 40, POCO_D = 1140, POCO_W = 100;
+const SALAS = {
+  arquivo: { col: 0, andar: TOPO, nome: 'Arquivo de preços', parede: '#26385c' },
+  biblioteca: { col: 1, andar: TOPO, nome: 'Biblioteca', parede: '#4f3426' },
+  lab: { col: 2, andar: TOPO, nome: 'Laboratório', parede: '#1f4848' },
+  operacoes: { col: 0, andar: BAIXO, nome: 'Mesa de operações', parede: '#22344c' },
+  reuniao: { col: 1, andar: BAIXO, nome: 'Sala de reunião', parede: '#363a5e' },
+  erros: { col: 2, andar: BAIXO, nome: 'Mural dos erros', parede: '#4e2a37' },
+};
+const vagas = (sala, xs) => xs.map((dx) => ({ x: C[SALAS[sala].col] + dx, y: SALAS[sala].andar.pe }));
+const POS = {
+  arquivo: vagas('arquivo', [70, 166, 262]),
+  biblioteca: vagas('biblioteca', [88, 166, 244]),
+  lab: vagas('lab', [76, 166, 256]),
+  erros: vagas('erros', [76, 166, 256]),
+  reuniao: vagas('reuniao', [96, 166, 236]).map((p) => ({ ...p, y: p.y - 22 })),
+  operacoes: vagas('operacoes', [70, 166, 262]),
+};
+const ELEV_E = [64, 90, 116], ELEV_D = [1164, 1190, 1216];
 
-// ===================== Cena (pixel art desenhada em código) =====================
-const cv = $('cena'), ctx = cv.getContext('2d');
-ctx.imageSmoothingEnabled = false;
-const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
-const MESA_Y = 112, PE_Y = 116;
-const ESTANTE = { x: 10, y: 16, w: 86, h: 52 };
-const QUADRO = { x: 118, y: 12, w: 96, h: 44 };
-const estrelas = Array.from({ length: 14 }, (_, i) => ({ x: 248 + (i * 37) % 52, y: 12 + (i * 23) % 30, f: i * 0.7 }));
-
-function cenario(t) {
-  // parede e chão
-  R(0, 0, 320, 74, '#1c2633'); R(0, 70, 320, 4, '#273444');
-  for (let y = 74; y < 180; y += 9) { R(0, y, 320, 9, ((y / 9) | 0) % 2 ? '#2e241b' : '#33281e'); R(0, y, 320, 1, '#261d16'); }
-  for (let y = 74, k = 0; y < 180; y += 9, k++) for (let x = (k % 2) * 23; x < 320; x += 46) R(x, y, 1, 9, '#261d16');
-  // janela com noite
-  R(244, 8, 60, 42, '#3a4654'); R(247, 11, 54, 36, '#0e1a2b');
-  for (const e of estrelas) if (Math.sin(t * 2 + e.f) > -0.3) R(e.x, e.y, 1, 1, '#cfd8e3');
-  R(288, 16, 5, 5, '#e8e2c8'); R(290, 15, 3, 1, '#e8e2c8'); R(273, 11, 2, 36, '#3a4654'); R(247, 28, 54, 2, '#3a4654');
-  // estante de "livros" das moedas
-  R(ESTANTE.x, ESTANTE.y, ESTANTE.w, ESTANTE.h, '#4a3628'); R(ESTANTE.x + 3, ESTANTE.y + 3, ESTANTE.w - 6, ESTANTE.h - 6, '#2b1f17');
-  R(ESTANTE.x + 3, ESTANTE.y + 25, ESTANTE.w - 6, 3, '#4a3628');
-  MOEDAS.forEach((m, i) => {
-    const bx = ESTANTE.x + 6 + i * 13;
-    R(bx, ESTANTE.y + 8, 10, 17, m.cor); R(bx + 2, ESTANTE.y + 11, 6, 1, '#1a1f26'); R(bx, ESTANTE.y + 8, 1, 17, 'rgba(0,0,0,.25)');
-    R(bx + 1, ESTANTE.y + 31, 9, 15, i % 2 ? '#6b5a4a' : '#57493c');
-  });
-  // vaso de planta
-  R(100, 58, 10, 12, '#8a5a3c'); R(98, 50, 14, 9, '#2f7a4f'); R(102, 45, 6, 7, '#3b9562');
-}
-
-function quadro(dinheiro, lider) {
-  R(QUADRO.x - 2, QUADRO.y - 2, QUADRO.w + 4, QUADRO.h + 4, '#8b98a6'); R(QUADRO.x, QUADRO.y, QUADRO.w, QUADRO.h, '#e9eef2');
-  const max = Math.max(...BOTS.map((b) => dinheiro[b.id]), 1000) * 1.08;
-  BOTS.forEach((b, i) => {
-    const y = QUADRO.y + 9 + i * 11, larg = Math.max(2, (dinheiro[b.id] / max) * 58);
-    R(QUADRO.x + 30, y, larg, 6, b.cor);
-    if (lider === b.id) coroa(QUADRO.x + 31 + larg, y - 1);
-  });
-  const x1000 = QUADRO.x + 30 + (1000 / max) * 58;
-  for (let y = QUADRO.y + 6; y < QUADRO.y + QUADRO.h - 4; y += 3) R(x1000, y, 1, 1, '#8b98a6');
-}
-
-function coroa(x, y) { R(x, y + 2, 7, 3, '#f5c542'); R(x, y, 1, 2, '#f5c542'); R(x + 3, y - 1, 1, 3, '#f5c542'); R(x + 6, y, 1, 2, '#f5c542'); R(x + 3, y + 3, 1, 1, '#e5605a'); }
-
-function mesa(b, tela) {
-  const x = b.x;
-  // tela holográfica
-  if (tela) {
-    const hx = x + 6, hy = 80;
-    ctx.globalAlpha = 0.85; R(hx, hy, 30, 20, b.corEsc); ctx.globalAlpha = 1;
-    R(hx, hy, 30, 1, b.cor); R(hx, hy + 19, 30, 1, b.cor); R(hx, hy, 1, 20, b.cor); R(hx + 29, hy, 1, 20, b.cor);
-    tela(hx, hy);
-    R(hx + 13, hy + 20, 4, 6, '#3a4654');
-  }
-  // mesa
-  R(x - 30, MESA_Y, 60, 5, '#7a5a40'); R(x - 30, MESA_Y + 5, 60, 14, '#5e4330'); R(x - 28, MESA_Y + 19, 3, 6, '#4a3628'); R(x + 25, MESA_Y + 19, 3, 6, '#4a3628');
-  R(x - 30, MESA_Y + 5, 60, 1, '#4a3628');
-}
-
-function moedas(b, valor) {
-  // pilha de moedas em frente à mesa: cada moeda = US$ 100
-  const n = Math.min(34, Math.max(0, Math.round(valor / 100)));
-  // pilhas à direita do nome do bot
-  const x0 = b.x + 22;
-  for (let i = 0; i < n; i++) {
-    const col = (i / 12) | 0, alt = i % 12;
-    const x = x0 + col * 11, y = 170 - alt * 2;
-    R(x, y, 9, 2, alt % 2 ? '#e6b53a' : '#f5c542'); R(x, y + 1, 9, 1, '#a87d1f');
-  }
-}
-
-// Robô: estado = parado | digitando | andando | lendo | pulando | feliz | triste
-function robo(b, x, y, estado, t, extra = {}) {
-  let dy = 0;
-  if (estado === 'pulando' || estado === 'feliz') dy = -Math.abs(Math.sin(t * 9)) * 6;
-  else if (estado === 'parado' || estado === 'digitando') dy = Math.sin(t * 2.4 + b.x) > 0.6 ? -1 : 0;
-  y += dy;
-  // sombra
-  ctx.globalAlpha = 0.3; R(x - 6, y + 1 - dy, 12, 2, '#000'); ctx.globalAlpha = 1;
-  // pernas
-  const passo = estado === 'andando' ? (Math.sin(t * 14) > 0 ? 1 : -1) : 0;
-  R(x - 4, y - 6 - Math.max(0, passo), 3, 6 + Math.max(0, passo) * 0, '#5b6673'); R(x + 1, y - 6 - Math.max(0, -passo), 3, 6, '#5b6673');
-  R(x - 5, y - 1 - Math.max(0, passo), 4, 1, '#3a4654'); R(x + 1, y - 1 - Math.max(0, -passo), 4, 1, '#3a4654');
-  // corpo
-  R(x - 6, y - 15, 12, 9, b.cor); R(x - 6, y - 15, 12, 1, 'rgba(255,255,255,.25)'); R(x - 2, y - 12, 4, 3, b.corEsc);
-  if (Math.sin(t * 6) > 0) R(x - 1, y - 11, 2, 1, '#f4f1e8');
-  // braços
-  if (estado === 'lendo') {
-    R(x - 8, y - 15, 2, 4, b.cor); R(x + 6, y - 15, 2, 4, b.cor);
-    const m = MOEDAS[extra.moeda || 0]; R(x - 5, y - 17, 10, 7, m.cor); R(x, y - 17, 1, 7, 'rgba(0,0,0,.3)');
-  } else if (estado === 'feliz' || estado === 'pulando') {
-    R(x - 8, y - 20, 2, 6, b.cor); R(x + 6, y - 20, 2, 6, b.cor);
-  } else {
-    const a = estado === 'digitando' ? (Math.sin(t * 22) > 0 ? 1 : 0) : 0;
-    R(x - 8, y - 14 + a, 2, 6, b.cor); R(x + 6, y - 14 + (1 - a) * (estado === 'digitando' ? 1 : 0), 2, 6, b.cor);
-  }
-  // cabeça
-  R(x - 6, y - 25, 12, 10, '#c9d2dc'); R(x - 6, y - 25, 12, 1, '#e6ebf0'); R(x - 5, y - 24, 10, 7, '#0b1016');
-  const pisca = (t + b.x / 50) % 3.2 < 0.12;
-  const olho = b.cor;
-  if (estado === 'feliz' || estado === 'pulando') {
-    R(x - 4, y - 21, 1, 1, olho); R(x - 3, y - 22, 1, 1, olho); R(x - 2, y - 21, 1, 1, olho);
-    R(x + 1, y - 21, 1, 1, olho); R(x + 2, y - 22, 1, 1, olho); R(x + 3, y - 21, 1, 1, olho);
-  } else if (estado === 'triste') {
-    R(x - 4, y - 21, 3, 1, olho); R(x + 1, y - 21, 3, 1, olho); R(x - 2, y - 19, 4, 1, '#5b9bd5');
-  } else if (pisca) {
-    R(x - 4, y - 21, 3, 1, olho); R(x + 1, y - 21, 3, 1, olho);
-  } else {
-    const olhar = estado === 'digitando' ? 1 : 0;
-    R(x - 4 + olhar, y - 22, 2, 2, olho); R(x + 1 + olhar, y - 22, 2, 2, olho);
-  }
-  // antena
-  R(x, y - 29, 1, 4, '#8b98a6');
-  R(x - 1, y - 31, 3, 2, Math.sin(t * 5 + b.x) > 0 ? b.cor : b.corEsc);
-  if (extra.coroa) coroa(x - 3, y - 37);
-}
-
-// ===================== Replay =====================
-const DUR = 9;   // segundos por mês, na velocidade 1x
-// fases dentro do mês (segundos)
-const F = { pegar: 1.4, ler: 2.4, voltar: 3.4, testar: 6.0, escolher: 6.6, operar: 8.0 };
-let prog = null, vivo = null, modo = 'replay', idx = 0, tMes = 0, vel = 1, tocando = true, ultimo = 0, tGlobal = 0;
-let mostrados = new Set();
-
+// Roteiro de um mês (segundos na velocidade 1x)
+const ROTEIRO = [
+  ['elevSobe', 1.6], ['irArquivo', 0.9], ['arquivo', 5.4], ['irBiblioteca', 1.1], ['biblioteca', 5.4],
+  ['irLab', 1.1], ['lab', 6.6], ['irElevDir', 0.9], ['elevDesce', 1.6], ['irErros', 0.9], ['erros', 5.4],
+  ['irReuniao', 1.1], ['reuniao', 5.4], ['irOperacoes', 1.1], ['operar', 3.6], ['resultado', 4.2], ['irElevEsq', 0.9],
+];
+let acc = 0;
+const FASES = ROTEIRO.map(([f, d]) => { const o = { f, ini: acc, dur: d }; acc += d; return o; });
+const DUR_MES = acc;
+const SALA_DA_FASE = { arquivo: 'arquivo', biblioteca: 'biblioteca', lab: 'lab', erros: 'erros', reuniao: 'reuniao', operar: 'operacoes', resultado: 'operacoes' };
+function fase(tm) { for (const f of FASES) if (tm < f.ini + f.dur) return { ...f, k: (tm - f.ini) / f.dur }; const u = FASES.at(-1); return { ...u, k: 1 }; }
 const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
-const ease = (k) => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
 
-function posicao(b, i, tm) {
-  const casa = { x: b.x - 12, y: PE_Y };
-  const livro = { x: ESTANTE.x + 11 + ((i * 2 + idx) % 6) * 13, y: 74 };
-  if (tm < F.pegar) { const k = ease(tm / F.pegar); return { x: lerp(casa.x, livro.x, k), y: lerp(casa.y, livro.y, Math.min(1, k * 1.6)), andando: k < 1 }; }
-  if (tm < F.ler) return { ...livro, andando: false, lendo: true };
-  if (tm < F.voltar) { const k = ease((tm - F.ler) / (F.voltar - F.ler)); return { x: lerp(livro.x, casa.x, k), y: lerp(livro.y, casa.y, Math.max(0, k * 1.6 - 0.6)), andando: k < 1, lendo: true }; }
-  return { ...casa, andando: false };
+// =====================================================================
+// Canvas
+// =====================================================================
+const cv = $('cena'), ctx = cv.getContext('2d');
+const fundo = document.createElement('canvas'), fctx = fundo.getContext('2d');
+let DPR = 1;
+function dimensionar() {
+  DPR = Math.min(2.5, (window.devicePixelRatio || 1) * cv.clientWidth / W);
+  for (const c of [cv, fundo]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  desenharFundo();
+}
+const rr = (g, x, y, w, h, r, cor) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = cor; g.fill(); };
+const circ = (g, x, y, r, cor) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = cor; g.fill(); };
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+// ---------- Cenário fixo (desenhado uma vez) ----------
+function desenharFundo() {
+  const g = fctx; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
+  // céu, estrelas, lua e cidade ao fundo
+  g.fillStyle = '#0b1222'; g.fillRect(0, 0, W, H);
+  const r = rnd(7);
+  for (let i = 0; i < 70; i++) circ(g, r() * W, r() * 60, r() * 1.2 + .3, `rgba(220,230,255,${.3 + r() * .5})`);
+  circ(g, 1212, 26, 13, '#f4ecd0'); circ(g, 1218, 22, 11, '#0b1222');
+  for (let x = 0; x < W; x += 36 + r() * 30) { const h = 18 + r() * 34; g.fillStyle = '#111a2e'; g.fillRect(x, 64 - h, 30 + r() * 26, h); }
+  // casca do prédio e telhado
+  rr(g, 24, 54, 1232, 646, 10, '#172036');
+  g.fillStyle = '#26324d'; g.fillRect(18, 50, 1244, 10);
+  // placa no telhado
+  g.fillStyle = '#26324d'; g.fillRect(560, 30, 4, 22); g.fillRect(716, 30, 4, 22);
+  rr(g, 500, 14, 280, 28, 6, '#1b243a');
+  g.save(); g.font = '800 17px "Bricolage Grotesque"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = '#ffc857'; g.shadowBlur = 12; g.fillStyle = '#ffd27a'; g.letterSpacing = '3px';
+  g.fillText('ESCRITÓRIO DOS BOTS', 640, 29); g.restore();
+  // poços dos elevadores
+  for (const x of [POCO_E, POCO_D]) {
+    g.fillStyle = '#0f1626'; g.fillRect(x, TOPO.y0, POCO_W, BAIXO.y1 - TOPO.y0);
+    g.fillStyle = '#1d2740'; g.fillRect(x + 8, TOPO.y0, 3, BAIXO.y1 - TOPO.y0); g.fillRect(x + POCO_W - 11, TOPO.y0, 3, BAIXO.y1 - TOPO.y0);
+    for (const a of [TOPO, BAIXO]) { rr(g, x + POCO_W / 2 - 14, a.y0 + 8, 28, 14, 4, '#1b243a'); }
+  }
+  // salas
+  for (const [id, s] of Object.entries(SALAS)) sala(g, id, s);
+  // lajes
+  for (const y of [TOPO.y1, BAIXO.y1]) { g.fillStyle = '#121a2b'; g.fillRect(24, y, 1232, 18); g.fillStyle = '#2a3654'; g.fillRect(24, y, 1232, 2); }
+  g.fillStyle = '#0d1320'; g.fillRect(0, 700, W, 20);
 }
 
-function balao(id, txt, cls = '') {
-  let el = document.querySelector(`[data-balao="${id}"]`);
-  if (!el) { el = document.createElement('div'); el.className = 'balao'; el.dataset.balao = id; $('palco').appendChild(el); }
-  el.textContent = txt; el.className = 'balao ' + cls; el.style.opacity = txt ? 1 : 0;
-  return el;
+function sala(g, id, s) {
+  const x = C[s.col], a = s.andar, y = a.y0, h = a.y1 - a.y0, cx = x + CW / 2;
+  g.fillStyle = s.parede; g.fillRect(x, y, CW, h);
+  // listras sutis do papel de parede
+  g.fillStyle = 'rgba(255,255,255,.025)'; for (let i = 0; i < CW; i += 22) g.fillRect(x + i, y, 11, h);
+  // luz da luminária
+  const luz = g.createRadialGradient(cx, y + 10, 10, cx, y + 120, 260);
+  luz.addColorStop(0, 'rgba(255,214,140,.22)'); luz.addColorStop(1, 'rgba(255,214,140,0)');
+  g.fillStyle = luz; g.fillRect(x, y, CW, h);
+  g.fillStyle = '#0f1626'; g.fillRect(cx - 1, y, 2, 12); rr(g, cx - 16, y + 12, 32, 10, 5, '#ffcf73');
+  // chão de madeira
+  const piso = a.pe - 4;
+  g.fillStyle = '#5a3f2d'; g.fillRect(x, piso, CW, a.y1 - piso);
+  g.fillStyle = '#4a3324'; for (let i = 0; i < CW; i += 48) g.fillRect(x + i, piso, 2, a.y1 - piso);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, piso, CW, 3);
+  // rodapé e divisórias
+  g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, piso - 8, CW, 8);
+  g.fillStyle = '#121a2b'; g.fillRect(x - 3, y, 6, h);
+  // placa com o nome
+  g.save(); g.font = '800 13px "Bricolage Grotesque"'; g.letterSpacing = '1.5px';
+  const txt = s.nome.toUpperCase(), tw = g.measureText(txt).width;
+  rr(g, x + 12, y + 12, tw + 22, 26, 13, 'rgba(10,15,28,.55)');
+  g.fillStyle = '#f3e7c9'; g.textBaseline = 'middle'; g.fillText(txt, x + 23, y + 25.5); g.restore();
+  moveis[id]?.(g, x, a, cx);
 }
-function rotulo(id, html, x, y, cor) {
-  let el = document.querySelector(`[data-rot="${id}"]`);
-  if (!el) { el = document.createElement('div'); el.className = 'rotulo'; el.dataset.rot = id; $('palco').appendChild(el); }
-  el.innerHTML = html; el.style.left = (x / 320 * 100) + '%'; el.style.top = (y / 180 * 100) + '%'; el.style.color = cor;
+
+const moveis = {
+  arquivo(g, x, a, cx) {
+    for (const rx of [x + 16, x + CW - 60]) {
+      rr(g, rx, a.pe - 190, 44, 186, 6, '#151e31'); rr(g, rx + 4, a.pe - 186, 36, 178, 4, '#1c2740');
+      for (let i = 0; i < 11; i++) g.fillStyle = '#26324d', g.fillRect(rx + 7, a.pe - 180 + i * 16, 30, 10);
+    }
+    rr(g, cx - 104, a.y0 + 48, 208, 126, 8, '#0c1220'); rr(g, cx - 98, a.y0 + 54, 196, 114, 5, '#101a2e');
+    g.fillStyle = '#0c1220'; g.fillRect(cx - 3, a.y0 + 174, 6, 14);
+  },
+  biblioteca(g, x, a) {
+    const r = rnd(3), cores = ['#c9563c', '#3f7fbf', '#d9a441', '#5b9a6a', '#8c5fb0', '#d97b55', '#e8dcc0', '#4d6b8a'];
+    rr(g, x + 14, a.y0 + 46, CW - 28, a.pe - a.y0 - 120, 6, '#3a251a');
+    for (let p = 0; p < 3; p++) {
+      const py = a.y0 + 54 + p * 58;
+      let bx = x + 22;
+      while (bx < x + CW - 30) { const bw = 7 + r() * 9, bh = 34 + r() * 16; rr(g, bx, py + 50 - bh, bw, bh, 2, cores[(r() * cores.length) | 0]); bx += bw + 1.5; }
+      g.fillStyle = '#5a3a28'; g.fillRect(x + 18, py + 50, CW - 36, 6);
+    }
+    rr(g, x + 70, a.pe - 6, CW - 140, 8, 4, '#7a3b3b');
+  },
+  lab(g, x, a) {
+    rr(g, x + 14, a.pe - 92, CW - 28, 14, 4, '#d8dee8'); g.fillStyle = '#9aa6b8'; g.fillRect(x + 14, a.pe - 80, CW - 28, 3);
+    for (const dx of [76, 166, 256]) { rr(g, x + dx - 52, a.y0 + 52, 104, 88, 8, '#0c1220'); rr(g, x + dx - 47, a.y0 + 57, 94, 78, 5, '#0f1a2a'); g.fillStyle = '#0c1220'; g.fillRect(x + dx - 3, a.y0 + 140, 6, a.pe - 92 - a.y0 - 140); }
+    for (const [fx, c] of [[x + 26, '#4fd1a1'], [x + CW - 36, '#ff8a4c']]) { rr(g, fx, a.pe - 118, 12, 26, 4, 'rgba(255,255,255,.25)'); rr(g, fx + 1, a.pe - 106, 10, 13, 3, c); }
+  },
+  erros(g, x, a, cx) {
+    rr(g, x + 24, a.y0 + 46, CW - 48, 166, 8, '#5e3e25'); rr(g, x + 30, a.y0 + 52, CW - 60, 154, 5, '#b48452');
+    const r = rnd(11); g.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 0; i < 160; i++) g.fillRect(x + 32 + r() * (CW - 66), a.y0 + 54 + r() * 150, 2, 2);
+    rr(g, x + CW - 50, a.pe - 34, 26, 30, 4, '#3a4660');
+  },
+  reuniao(g, x, a, cx) {
+    rr(g, cx - 112, a.y0 + 42, 224, 140, 6, '#7c879a'); rr(g, cx - 106, a.y0 + 48, 212, 128, 4, '#eef2f6');
+    rr(g, x + CW - 46, a.pe - 64, 24, 60, 6, '#3a2a20'); circ(g, x + CW - 34, a.pe - 74, 20, '#2f7a55'); circ(g, x + CW - 44, a.pe - 88, 14, '#3b9466');
+  },
+  operacoes(g, x, a, cx) {
+    rr(g, x + 18, a.y0 + 46, CW - 36, 34, 6, '#0c1220');
+    circ(g, x + CW - 40, a.y0 + 120, 18, '#e9e2cf'); circ(g, x + CW - 40, a.y0 + 120, 15, '#f7f2e4');
+    g.strokeStyle = '#1c2333'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + CW - 40, a.y0 + 120); g.lineTo(x + CW - 40, a.y0 + 110); g.moveTo(x + CW - 40, a.y0 + 120); g.lineTo(x + CW - 33, a.y0 + 123); g.stroke();
+  },
+};
+
+// ---------- Robô ----------
+function robo(b, x, y, s, estado, t, o = {}) {
+  const g = ctx; g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(0, 0, 22, 5, 0, 0, Math.PI * 2); g.fill();
+  const andando = estado === 'andar';
+  const pulo = estado === 'pular' ? Math.abs(Math.sin(t * 7)) * 22 : andando ? Math.abs(Math.sin(t * 11)) * 3 : Math.sin(t * 2 + x) * 1.2;
+  g.translate(0, -pulo);
+  const ang = andando ? Math.sin(t * 11) * .45 : 0;
+  // pernas
+  for (const [dx, a] of [[-9, ang], [9, -ang]]) { g.save(); g.translate(dx, -24); g.rotate(a); rr(g, -4.5, 0, 9, 22, 4.5, '#3b475c'); rr(g, -7, 18, 14, 7, 3.5, '#262f42'); g.restore(); }
+  // braços
+  const braco = (lado, rot, dy = 0) => { g.save(); g.translate(lado * 22, -54 + dy); g.rotate(rot); rr(g, -4.5, 0, 9, 26, 4.5, b.esc); circ(g, 0, 26, 5, '#e6ebf2'); g.restore(); };
+  if (andando) { braco(-1, -ang * .8); braco(1, ang * .8); }
+  else if (estado === 'pular' || estado === 'feliz') { braco(-1, 2.6); braco(1, -2.6); }
+  else if (estado === 'digitar') { const j = Math.sin(t * 24) * .15; braco(-1, -.9 + j); braco(1, .9 - j); }
+  else if (['ler', 'livro', 'lupa'].includes(estado)) { braco(-1, -1.2); braco(1, 1.2); }
+  else if (estado === 'pensar') { braco(-1, .15); braco(1, 2.3); }
+  else if (estado === 'triste') { braco(-1, .05); braco(1, -.05); }
+  else { braco(-1, .12); braco(1, -.12); }
+  // corpo
+  rr(g, -21, -58, 42, 38, 14, b.cor); rr(g, -21, -58, 42, 10, [14, 14, 0, 0], 'rgba(255,255,255,.2)');
+  rr(g, -12, -47, 24, 15, 5, '#13203a'); g.fillStyle = b.claro; g.fillRect(-8, -41 + Math.round(Math.sin(t * 3) * 2), 16, 2);
+  // cabeça
+  rr(g, -25, -100, 50, 42, 16, '#e6ebf2'); rr(g, -25, -66, 50, 8, [0, 0, 16, 16], '#cdd5e0');
+  rr(g, -19, -93, 38, 25, 10, '#13203a');
+  g.fillStyle = b.cor; g.strokeStyle = b.cor; g.lineWidth = 3; g.lineCap = 'round';
+  const pisca = (t * .9 + x / 300) % 3.4 < .1;
+  if (estado === 'feliz' || estado === 'pular') { for (const ex of [-8, 8]) { g.beginPath(); g.arc(ex, -78, 4.5, Math.PI, 0); g.stroke(); } }
+  else if (estado === 'triste') { for (const ex of [-8, 8]) circ(g, ex, -77, 3.5, b.cor); g.beginPath(); g.moveTo(-13, -86); g.lineTo(-4, -84); g.moveTo(13, -86); g.lineTo(4, -84); g.stroke(); }
+  else if (pisca) { g.fillRect(-12, -81, 8, 2.5); g.fillRect(4, -81, 8, 2.5); }
+  else { const ox = estado === 'pensar' ? 3 : 0, oy = estado === 'pensar' ? -3 : ['ler', 'livro', 'lupa', 'digitar'].includes(estado) ? 3 : 0; circ(g, -8 + ox, -81 + oy, 4.5, b.cor); circ(g, 8 + ox, -81 + oy, 4.5, b.cor); circ(g, -6.5 + ox, -82.5 + oy, 1.5, '#fff'); circ(g, 9.5 + ox, -82.5 + oy, 1.5, '#fff'); }
+  // antena
+  g.strokeStyle = '#9aa6b8'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -100); g.lineTo(0, -110); g.stroke();
+  g.globalAlpha = .55 + Math.sin(t * 4 + x) * .45; circ(g, 0, -113, 5.5, b.cor); g.globalAlpha = 1;
+  // objetos na mão
+  if (estado === 'ler') { rr(g, -16, -50, 32, 22, 4, '#1d2b45'); g.fillStyle = b.cor; for (let i = 0; i < 3; i++) g.fillRect(-11, -45 + i * 5, 10 + ((i * 7 + (t * 3 | 0)) % 12), 2); }
+  if (estado === 'livro') { rr(g, -18, -50, 36, 24, 3, b.esc); rr(g, -16, -48, 15, 20, 2, '#f4ecd8'); rr(g, 1, -48, 15, 20, 2, '#efe5cc'); g.fillStyle = '#b9ad91'; for (let i = 0; i < 4; i++) { g.fillRect(-14, -44 + i * 4, 11, 1); g.fillRect(3, -44 + i * 4, 11, 1); } }
+  if (estado === 'lupa') { g.strokeStyle = '#3b475c'; g.lineWidth = 4; g.beginPath(); g.arc(10, -46, 9, 0, Math.PI * 2); g.stroke(); g.fillStyle = 'rgba(200,230,255,.35)'; g.fill(); g.beginPath(); g.moveTo(16, -39); g.lineTo(24, -30); g.stroke(); }
+  if (o.coroa) { g.fillStyle = '#ffc857'; g.beginPath(); g.moveTo(-13, -122); g.lineTo(-13, -134); g.lineTo(-6, -127); g.lineTo(0, -137); g.lineTo(6, -127); g.lineTo(13, -134); g.lineTo(13, -122); g.closePath(); g.fill(); }
+  g.restore();
 }
-function placarTxt() {
+
+// =====================================================================
+// Estado
+// =====================================================================
+let prog = null, modo = 'replay', idx = 0, tm = 0, vel = 1, tocando = true, ultimo = 0, t = 0;
+const velas = {};                 // velas diárias reais por moeda, para o arquivo de preços
+const vistos = new Set();
+let vivo = null;
+
+async function carregarVelas(m) {
+  let fim = Date.now(), todas = [];
+  for (let p = 0; p < 3; p++) {
+    const r = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${m}USDT&interval=1d&limit=1000&endTime=${fim}`);
+    if (!r.ok) break;
+    const d = await r.json(); if (!d.length) break;
+    todas = d.concat(todas); fim = d[0][0] - 1;
+  }
+  velas[m] = todas.map((k) => ({ t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4] }));
+}
+
+// ---------- Pensamentos (todos tirados dos dados do estudo) ----------
+function pensamento(b, i, f, p, ps) {
+  const info = p.bots[b.id], e = info.estudo, ate = mes(p.inicio);
+  const ini = new Date(p.inicio + 'T00:00:00Z'); ini.setUTCFullYear(ini.getUTCFullYear() - 1);
+  const de = mes(ini.toISOString());
+  switch (f) {
+    case 'arquivo': {
+      const m = MOEDAS[(i * 2 + idx) % 6], am = p.anoMercado?.[m];
+      return am ? `Lendo <b>${m}</b> de ${de} até ${ate}: foi de ${preco(am.de)} para ${preco(am.ate)} (<b>${pct(am.pct)}</b>).` : `Lendo os preços de ${m} de ${de} até ${ate}.`;
+    }
+    case 'biblioteca': { const c = CLASSICO[b.familia]; return `Relendo <b>${c.livro}</b> (${c.autor}): ${c.ideia}. Vou testar ${e?.testadas ?? 'várias'} variações disso.`; }
+    case 'lab':
+      if (!e) return 'Nenhuma regra funcionou bem o bastante no último ano. Vou ficar parado este mês.';
+      return `Testei <b>${e.testadas}</b> regras: só <b>${e.lucrativas}</b> dariam lucro. Escolhi a que daria <b>${pct(info.treino.lucro)}</b>${e.quase ? `; quase fiquei com outra (${pct(e.quase.lucro)})` : ''}.`;
+    case 'erros':
+      if (!e) return 'Sem regra este mês, sem erros para revisar.';
+      if (!e.piores.length) return `Essa regra não teria perdido nenhuma vez no último ano. Bom demais… vou ficar de olho.`;
+      return `Pior erro dessa regra: <b>${e.piores[0].par}</b> em ${mes(e.piores[0].data)}, <b>${pct(e.piores[0].res)}</b>. Perderia ${e.perdas} de ${e.operacoes} vezes, até ${e.seqPerdas} seguidas.`;
+    case 'reuniao': {
+      const peso = Math.round(p.pesos[b.id] * 100);
+      if (!p.lider) return `Ainda não temos 3 meses de resultados. Dividimos igual: ${peso}% para cada.`;
+      return p.lider === b.id ? `Fui o melhor nos últimos 3 meses. Fico com <b>${peso}%</b> do dinheiro da equipe.` : `Dessa vez fico com <b>${peso}%</b>. Quero passar o ${BOTS.find((x) => x.id === p.lider).nome} no mês que vem.`;
+    }
+    case 'operar': return `Usando minha regra em ${ate}, sem saber o que vem: ${curta(info.descricao).toLowerCase()}.`;
+    case 'resultado':
+      if (Math.abs(info.lucro) < .05) return `Em ${ate} minha regra não deu sinal. Fiquei de fora.`;
+      return info.lucro > 0 ? `<b>${pct(info.lucro)}</b> em ${ate}!${p.vencedor === b.id ? ' Fui o melhor do mês.' : ''}` : `<b>${pct(info.lucro)}</b> em ${ate}. Vou rever minhas regras no mês que vem.`;
+  }
+  return '';
+}
+function estadoDe(b, f, k, p) {
+  const info = p.bots[b.id];
+  if (f.startsWith('ir')) return 'andar';
+  if (f.startsWith('elev')) return 'parado';
+  if (f === 'arquivo') return 'ler';
+  if (f === 'biblioteca') return 'livro';
+  if (f === 'lab') return k < .7 ? 'digitar' : 'pensar';
+  if (f === 'erros') return 'lupa';
+  if (f === 'reuniao') return p.lider === b.id ? 'feliz' : 'pensar';
+  if (f === 'operar') return 'digitar';
+  if (f === 'resultado') return info.lucro > .05 ? (p.vencedor === b.id ? 'pular' : 'feliz') : info.lucro < -.05 ? 'triste' : 'pensar';
+  return 'parado';
+}
+
+// posição de cada robô na fase atual
+function posicao(i, f, k) {
+  const T = TOPO.pe, B = BAIXO.pe, enc = .62;
+  const anda = (a, b, sa = 1, sb = 1) => { const q = ease(k); return { x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q), s: lerp(sa, sb, k < .3 ? 0 : (k - .3) / .7) }; };
+  const P = (lista) => lista[i];
+  switch (f) {
+    case 'elevSobe': return { x: ELEV_E[i], y: lerp(B, T, ease(k)), s: enc };
+    case 'irArquivo': { const q = ease(k); return { x: lerp(ELEV_E[i], P(POS.arquivo).x, q), y: T, s: lerp(enc, 1, k * 2) }; }
+    case 'arquivo': return { ...P(POS.arquivo), s: 1 };
+    case 'irBiblioteca': return anda(P(POS.arquivo), P(POS.biblioteca));
+    case 'biblioteca': return { ...P(POS.biblioteca), s: 1 };
+    case 'irLab': return anda(P(POS.biblioteca), P(POS.lab));
+    case 'lab': return { ...P(POS.lab), s: 1 };
+    case 'irElevDir': { const q = ease(k); return { x: lerp(P(POS.lab).x, ELEV_D[i], q), y: T, s: lerp(1, enc, (k - .5) * 2) }; }
+    case 'elevDesce': return { x: ELEV_D[i], y: lerp(T, B, ease(k)), s: enc };
+    case 'irErros': { const q = ease(k); return { x: lerp(ELEV_D[i], P(POS.erros).x, q), y: B, s: lerp(enc, 1, k * 2) }; }
+    case 'erros': return { ...P(POS.erros), s: 1 };
+    case 'irReuniao': return anda(P(POS.erros), P(POS.reuniao));
+    case 'reuniao': return { ...P(POS.reuniao), s: 1 };
+    case 'irOperacoes': return anda(P(POS.reuniao), P(POS.operacoes));
+    case 'operar': case 'resultado': return { ...P(POS.operacoes), s: 1 };
+    case 'irElevEsq': { const q = ease(k); return { x: lerp(P(POS.operacoes).x, ELEV_E[i], q), y: B, s: lerp(1, enc, (k - .5) * 2) }; }
+  }
+}
+// altura das cabines dos elevadores
+function cabines() {
+  const T = TOPO.pe, B = BAIXO.pe, at = (f) => FASES.find((x) => x.f === f);
+  const sobe = at('elevSobe'), arq = at('arquivo'), desce = at('elevDesce'), err = at('erros');
+  let e = B, d = T;
+  if (tm < sobe.ini + sobe.dur) e = lerp(B, T, ease((tm - sobe.ini) / sobe.dur));
+  else if (tm < arq.ini + arq.dur * .5) e = T;
+  else if (tm < arq.ini + arq.dur) e = lerp(T, B, ease((tm - arq.ini - arq.dur * .5) / (arq.dur * .5)));
+  if (tm >= desce.ini && tm < desce.ini + desce.dur) d = lerp(T, B, ease((tm - desce.ini) / desce.dur));
+  else if (tm >= desce.ini + desce.dur && tm < err.ini + err.dur * .5) d = B;
+  else if (tm >= err.ini + err.dur * .5 && tm < err.ini + err.dur) d = lerp(B, T, ease((tm - err.ini - err.dur * .5) / (err.dur * .5)));
+  return { e, d };
+}
+function cabine(x, pe, frente) {
+  const g = ctx, y = pe - 112;
+  if (!frente) { rr(g, x + 14, y, POCO_W - 28, 116, 6, '#c9cfd9'); rr(g, x + 18, y + 4, POCO_W - 36, 108, 4, '#3a4660'); g.fillStyle = 'rgba(255,214,140,.25)'; g.fillRect(x + 18, y + 4, POCO_W - 36, 10); }
+  else { g.fillStyle = '#c9cfd9'; g.fillRect(x + 14, pe + 1, POCO_W - 28, 4); g.fillStyle = '#8f99aa'; g.fillRect(x + POCO_W / 2 - 1, y - 200, 2, 200); }
+}
+
+// ---------- Conteúdo dinâmico das salas ----------
+function telaArquivo(p, f, k) {
+  const g = ctx, s = SALAS.arquivo, cx = C[0] + CW / 2, x0 = cx - 92, y0 = TOPO.y0 + 60, w = 184, h = 100;
+  const ativo = f === 'arquivo';
+  const m = MOEDAS[(Math.floor(Math.max(0, k) * 3) * 2 + idx) % 6];
+  g.save(); g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#ffc857'; g.fillText(ativo ? `${m}/USD · último ano` : 'PREÇOS', x0 + 2, y0 + 8); g.restore();
+  const dados = velas[m];
+  if (!dados?.length) { g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x0, y0 + 60, w, 2); return; }
+  const fim = new Date(p.inicio + 'T00:00:00Z').getTime(), ini = fim - 365 * 864e5;
+  const janela = dados.filter((v) => v.t >= ini && v.t < fim);
+  const sem = []; for (let i = 0; i < janela.length; i += 7) { const ch = janela.slice(i, i + 7); sem.push({ o: ch[0].o, c: ch.at(-1).c, h: Math.max(...ch.map((v) => v.h)), l: Math.min(...ch.map((v) => v.l)) }); }
+  if (!sem.length) return;
+  const lo = Math.min(...sem.map((v) => v.l)), hi = Math.max(...sem.map((v) => v.h));
+  const yv = (v) => y0 + 16 + (1 - (v - lo) / (hi - lo || 1)) * (h - 20);
+  const n = ativo ? Math.max(1, Math.round(sem.length * Math.min(1, (k % (1 / 3)) * 3 * 1.3))) : sem.length;
+  const bw = w / sem.length;
+  for (let i = 0; i < n; i++) {
+    const v = sem[i], cor = v.c >= v.o ? '#4fd1a1' : '#ff6b6b', xx = x0 + i * bw + bw / 2;
+    g.fillStyle = cor; g.fillRect(xx - .6, yv(v.h), 1.2, yv(v.l) - yv(v.h));
+    g.fillRect(xx - bw * .32, Math.min(yv(v.o), yv(v.c)), bw * .64, Math.max(1, Math.abs(yv(v.o) - yv(v.c))));
+  }
+}
+function ledsArquivo() {
+  const g = ctx;
+  for (const rx of [C[0] + 16, C[0] + CW - 60]) for (let i = 0; i < 11; i++) {
+    const on = Math.sin(t * (3 + i) + rx) > 0;
+    circ(g, rx + 32, TOPO.pe - 175 + i * 16, 2, on ? '#4fd1a1' : '#1d3a33');
+    circ(g, rx + 26, TOPO.pe - 175 + i * 16, 2, Math.sin(t * 5 + i * 2) > .6 ? '#ffc857' : '#3a3420');
+  }
+}
+function telasLab(p, f, k, depois) {
+  const g = ctx;
   BOTS.forEach((b, i) => {
-    let el = document.querySelector(`[data-pl="${b.id}"]`);
-    if (!el) { el = document.createElement('div'); el.className = 'placar'; el.dataset.pl = b.id; $('palco').appendChild(el); el.textContent = b.nome.length > 8 ? b.nome.slice(0, 6) + '.' : b.nome; }
-    el.style.left = ((QUADRO.x + 2) / 320 * 100) + '%'; el.style.top = ((QUADRO.y + 7 + i * 11) / 180 * 100) + '%';
+    const e = p.bots[b.id].estudo, cx = C[2] + [76, 166, 256][i], x0 = cx - 42, y0 = TOPO.y0 + 62, w = 84, h = 60;
+    if (!e) return;
+    const frac = f === 'lab' ? Math.min(1, k / .66) : depois ? 1 : 0;
+    const max = Math.max(...e.hist);
+    const zero = e.histMin < 0 && e.histMax > 0 ? (0 - e.histMin) / (e.histMax - e.histMin) : null;
+    const bw = w / e.hist.length;
+    const escolhido = Math.min(e.hist.length - 1, Math.floor((p.bots[b.id].treino.lucro - e.histMin) / ((e.histMax - e.histMin) || 1) * e.hist.length));
+    e.hist.forEach((v, j) => {
+      const hh = (v / max) * (h - 8) * frac;
+      g.fillStyle = frac >= 1 && j === escolhido ? b.cor : zero != null && j / e.hist.length >= zero ? 'rgba(79,209,161,.7)' : 'rgba(255,107,107,.6)';
+      g.fillRect(x0 + j * bw + .5, y0 + h - hh, bw - 1, hh);
+    });
+    if (zero != null) { g.fillStyle = '#e9eef7'; g.fillRect(x0 + zero * w, y0 + 2, 1, h); }
+    g.save(); g.font = '700 10px "JetBrains Mono"'; g.fillStyle = '#e9eef7';
+    g.fillText(`${Math.round(e.testadas * frac)}/${e.testadas}`, x0, y0 + 2); g.restore();
   });
 }
+function muralErros(p, depois) {
+  const g = ctx;
+  BOTS.forEach((b, i) => {
+    const e = p.bots[b.id].estudo, cx = C[2] + [76, 166, 256][i];
+    if (!e || !depois) return;
+    e.piores.forEach((o, j) => {
+      const x = cx - 38, y = BAIXO.y0 + 60 + j * 48, inc = (i + j) % 2 ? .04 : -.04;
+      g.save(); g.translate(x + 38, y + 20); g.rotate(inc); g.translate(-38, -20);
+      rr(g, 0, 0, 76, 40, 3, '#fff3b0'); circ(g, 38, 3, 4, b.cor);
+      g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#9b2c2c'; g.fillText(pct(o.res), 6, 22);
+      g.font = '500 10px "Figtree"'; g.fillStyle = '#4a3a20'; g.fillText(`${o.par} · ${mes(o.data)}`, 6, 34);
+      g.restore();
+    });
+  });
+}
+function quadroReuniao(din, pesos, lider) {
+  const g = ctx, cx = C[1] + CW / 2, x0 = cx - 96, y0 = BAIXO.y0 + 58;
+  g.save(); g.font = '700 11px "Figtree"'; g.fillStyle = '#4a5468'; g.fillText('DINHEIRO DE CADA UM', x0, y0); g.restore();
+  const max = Math.max(...BOTS.map((b) => din[b.id]), 1000) * 1.05;
+  BOTS.forEach((b, i) => {
+    const y = y0 + 12 + i * 34, w = (din[b.id] / max) * 140;
+    rr(g, x0, y, Math.max(6, w), 18, 9, b.cor);
+    g.save(); g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#1c2333';
+    g.fillText(`${us(din[b.id])} · ${Math.round(pesos[b.id] * 100)}%`, x0 + Math.max(6, w) + 6, y + 13); g.restore();
+    if (lider === b.id) { g.fillStyle = '#e0a52e'; g.beginPath(); g.moveTo(x0 - 16, y + 14); g.lineTo(x0 - 16, y + 4); g.lineTo(x0 - 11, y + 9); g.lineTo(x0 - 7, y + 2); g.lineTo(x0 - 3, y + 9); g.lineTo(x0 + 2 - 4, y + 4); g.lineTo(x0 - 2, y + 14); g.closePath(); g.fill(); }
+  });
+}
+function mesaReuniao() {
+  const g = ctx, cx = C[1] + CW / 2, y = BAIXO.pe - 28;
+  g.fillStyle = '#3a2a20'; g.fillRect(cx - 6, y + 10, 12, 32);
+  g.beginPath(); g.ellipse(cx, y + 6, 120, 20, 0, 0, Math.PI * 2); g.fillStyle = '#6e4a32'; g.fill();
+  g.beginPath(); g.ellipse(cx, y + 2, 120, 18, 0, 0, Math.PI * 2); g.fillStyle = '#8a5c3e'; g.fill();
+  rr(g, cx - 40, y - 4, 22, 6, 2, '#e9eef7'); rr(g, cx + 20, y - 3, 16, 5, 2, '#ffd2b8');
+}
+function mesasOperacao(p, f, k, din) {
+  const g = ctx;
+  BOTS.forEach((b, i) => {
+    const cx = C[0] + [70, 166, 262][i], y = BAIXO.pe - 34;
+    rr(g, cx - 40, y, 80, 10, 3, '#8a5c3e'); g.fillStyle = '#5e3e2b'; g.fillRect(cx - 36, y + 10, 6, 28); g.fillRect(cx + 30, y + 10, 6, 28);
+    rr(g, cx + 6, y - 46, 46, 34, 4, '#0c1220'); rr(g, cx + 9, y - 43, 40, 28, 2, '#0f1a2a'); g.fillStyle = '#0c1220'; g.fillRect(cx + 27, y - 12, 4, 12);
+    const info = p?.bots[b.id];
+    g.save(); g.font = '700 10px "JetBrains Mono"';
+    if (f === 'operar') { const d = Math.max(1, Math.round(30 * k)); g.fillStyle = b.cor; g.fillText(`dia ${d}`, cx + 12, y - 30); g.fillRect(cx + 12, y - 24, 34 * k, 4); }
+    else if (f === 'resultado' && info) { g.fillStyle = info.lucro >= 0 ? '#4fd1a1' : '#ff6b6b'; g.fillText(pct(info.lucro), cx + 12, y - 25); }
+    else if (modo === 'vivo') { g.fillStyle = b.cor; for (let j = 0; j < 30; j++) g.fillRect(cx + 11 + j, y - 26 + Math.sin((j + t * 6 + i * 9) / 4) * 5, 1, 1.5); }
+    g.restore();
+  });
+}
+function letreiro(p) {
+  const g = ctx, x = C[0] + 24, y = BAIXO.y0 + 52, w = CW - 48;
+  g.save(); g.beginPath(); g.rect(x, y, w, 24); g.clip();
+  const itens = p ? Object.entries(p.anoMercado || {}).map(([m, v]) => `${m} ${preco(v.ate)}  ${pct(v.pct)}`) : MOEDAS.map((m) => `${m} ${vivo?.precos?.[m] ? preco(vivo.precos[m]) : '…'}`);
+  const txt = itens.join('   ·   ') + '   ·   ';
+  g.font = '700 12px "JetBrains Mono"'; const tw = g.measureText(txt).width || 1;
+  const off = (t * 40) % tw;
+  g.fillStyle = '#ffc857'; g.fillText(txt + txt, x - off, y + 16); g.restore();
+}
 
+// =====================================================================
+// Balões, cartões e feed
+// =====================================================================
+const baloes = {};
+function balao(b, html, x, y, mini) {
+  let el = baloes[b.id];
+  if (!el) { el = document.createElement('div'); el.className = 'pensa'; el.style.setProperty('--c', b.cor); el.style.setProperty('--cEsc', b.esc); $('palco').appendChild(el); baloes[b.id] = el; }
+  el.classList.toggle('mini', !!mini);
+  if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+  el.style.opacity = html ? 1 : 0;
+  el.style.left = (x / W * 100) + '%'; el.style.top = (y / H * 100) + '%';
+}
 function cartoes() {
   $('cartoes').innerHTML = BOTS.map((b) => `<article class="cartao" style="--c:${b.cor}">
-    <div class="topo"><h3>${b.nome}</h3><span class="peso" id="peso-${b.id}"></span></div>
-    <div class="din" id="din-${b.id}">US$ 1.000</div>
-    <div class="rot">Fazendo agora</div><div class="agora" id="ag-${b.id}">—</div>
-    <div class="barra"><i id="br-${b.id}"></i></div>
+    <div class="topo"><h3>${b.nome}</h3><span class="onde" id="onde-${b.id}">—</span></div>
+    <div class="din"><strong id="din-${b.id}">US$ 1.000</strong><span id="peso-${b.id}"></span></div>
+    <div class="pensando" id="pen-${b.id}">—</div>
     <p class="regra" id="rg-${b.id}"></p></article>`).join('');
 }
-
-function anotar(chave, data, html) {
-  if (mostrados.has(chave)) return;
-  mostrados.add(chave);
-  const li = document.createElement('li'); li.innerHTML = `<b>${data}</b><span>${html}</span>`;
-  $('diario').prepend(li);
-  while ($('diario').children.length > 80) $('diario').lastChild.remove();
+function anotar(chave, b, quando, html) {
+  if (vistos.has(chave) || !html) return; vistos.add(chave);
+  const li = document.createElement('li'); li.style.setProperty('--c', b.cor);
+  li.innerHTML = `<i></i><div><small>${b.nome} · ${quando}</small>${html}</div>`;
+  $('feed').prepend(li); while ($('feed').children.length > 120) $('feed').lastChild.remove();
 }
+const NOME_LOCAL = { elevSobe: 'Elevador', irArquivo: 'Andando', arquivo: 'Arquivo de preços', irBiblioteca: 'Andando', biblioteca: 'Biblioteca', irLab: 'Andando', lab: 'Laboratório', irElevDir: 'Andando', elevDesce: 'Elevador', irErros: 'Andando', erros: 'Mural dos erros', irReuniao: 'Andando', reuniao: 'Reunião', irOperacoes: 'Andando', operar: 'Operações', resultado: 'Operações', irElevEsq: 'Andando' };
 
-function quadroReplay() {
-  const ps = prog.passos, p = ps[idx];
+// =====================================================================
+// Quadro a quadro
+// =====================================================================
+function frameReplay() {
+  const ps = prog.passos, p = ps[idx], F = fase(tm), f = F.f, k = F.k;
+  const ordem = FASES.findIndex((x) => x.f === f);
+  const depoisDe = (nome) => ordem > FASES.findIndex((x) => x.f === nome);
   const antes = idx ? ps[idx - 1].dinheiro : Object.fromEntries(BOTS.map((b) => [b.id, 1000]));
-  const k = ease((tMes - F.operar) / (DUR - F.operar));
-  return Object.fromEntries(BOTS.map((b) => [b.id, lerp(antes[b.id], p.dinheiro[b.id], k)]));
-}
+  const kRes = f === 'resultado' ? ease(k) : depoisDe('resultado') ? 1 : 0;
+  const din = Object.fromEntries(BOTS.map((b) => [b.id, lerp(antes[b.id], p.dinheiro[b.id], kRes)]));
+  $('mesTxt').textContent = SALA_DA_FASE[f] === 'operacoes' || depoisDe('resultado') ? `Operando ${mes(p.inicio)}` : `Estudando para ${mes(p.inicio)}`;
 
-function frameReplay(t) {
-  const ps = prog.passos, p = ps[idx], tm = tMes;
-  const din = quadroReplay();
-  const ini = new Date(p.inicio + 'T00:00:00Z'); const ano = new Date(ini); ano.setUTCFullYear(ano.getUTCFullYear() - 1);
-  const de = mes(ano.toISOString()), ate = mes(p.inicio);
-  $('mesbig').textContent = tm < F.escolher ? `Estudando ${de} → ${mes(new Date(ini - 864e5).toISOString())}` : `Operando ${ate}`;
-  cenario(t); quadro(din, p.lider); placarTxt();
-  const venc = p.vencedor;
+  telaArquivo(p, f, f === 'arquivo' ? k : 0); ledsArquivo();
+  telasLab(p, f, k, depoisDe('lab'));
+  muralErros(depoisDe('irErros') ? p : (ps[idx - 1] || p), depoisDe('irErros') || idx > 0);
+  const pesosQuadro = depoisDe('irReuniao') ? p.pesos : (ps[idx - 1]?.pesos || p.pesos);
+  quadroReuniao(din, pesosQuadro, depoisDe('irReuniao') ? p.lider : ps[idx - 1]?.lider);
+  letreiro(p);
+
+  const cab = cabines();
+  cabine(POCO_E, cab.e, false); cabine(POCO_D, cab.d, false);
+  const falante = ['arquivo', 'biblioteca', 'lab', 'erros', 'reuniao', 'resultado'].includes(f) ? Math.min(2, Math.floor(k * 3)) : -1;
   BOTS.forEach((b, i) => {
-    const info = p.bots[b.id], regras = REGRAS[b.id];
-    const pos = posicao(b, i, tm);
-    const nTeste = Math.floor(lerp(0, regras.length, (tm - F.voltar) / (F.testar - F.voltar)));
-    const tela = (hx, hy) => {
-      if (tm < F.voltar) { for (let l = 0; l < 4; l++) R(hx + 3, hy + 4 + l * 4, 8 + ((l * 7 + Math.floor(t * 4)) % 16), 1, b.cor); }
-      else if (tm < F.testar) { for (let l = 0; l < 5; l++) R(hx + 3, hy + 3 + l * 3, 4 + ((l * 5 + nTeste) % 22), 1, l === (nTeste % 5) ? '#f4f1e8' : b.cor); }
-      else if (tm < F.escolher) { R(hx + 10, hy + 6, 10, 8, b.cor); R(hx + 12, hy + 9, 2, 2, '#0b1016'); R(hx + 14, hy + 11, 4, 1, '#0b1016'); }
-      else { const dias = Math.floor(lerp(0, 30, (tm - F.escolher) / (F.operar - F.escolher))); R(hx + 3, hy + 14, Math.round(dias * 0.8), 3, b.cor); for (let d = 0; d < 6; d++) R(hx + 4 + d * 4, hy + 5 + (d * 3 + idx) % 6, 2, 2, MOEDAS[d].cor); }
-    };
-    mesa(b, pos.y > 100 ? tela : null);
-    let estado = pos.andando ? 'andando' : pos.lendo ? 'lendo' : tm < F.testar ? 'digitando' : tm < F.operar ? 'digitando' : info.lucro >= 0 ? (b.id === venc ? 'pulando' : 'feliz') : 'triste';
-    if (tm >= F.operar && Math.abs(info.lucro) < 0.05) estado = 'parado';
-    // desenha o robô atrás da mesa quando está sentado
-    if (pos.y > 100) { robo(b, pos.x, pos.y, estado, t, { coroa: p.lider === b.id, moeda: (i + idx) % 6 }); mesa(b, tela); }
-    else { robo(b, pos.x, pos.y, estado, t, { coroa: p.lider === b.id, moeda: (i * 2 + idx) % 6 }); }
-    moedas(b, din[b.id]);
-    rotulo(b.id, `${b.nome}<small>${us(din[b.id])}</small>`, b.x - 8, 146, b.cor);
-
-    // balão e cartão
-    const moedaLendo = MOEDAS[(Math.floor(tm * 3) + i) % 6].s;
-    let txt = '', cls = '', agora = '', barra = 0;
-    if (tm < F.pegar) { txt = i === 1 ? 'Buscando dados…' : ''; agora = `Indo até a estante buscar 1 ano de preços (${de} a ${ate}).`; }
-    else if (tm < F.voltar) { txt = `Lendo ${moedaLendo}…`; agora = `Lendo 365 dias de preços de ${moedaLendo}, junto com as outras 5 moedas.`; barra = (tm - F.pegar) / (F.voltar - F.pegar); }
-    else if (tm < F.testar) {
-      const r = regras[Math.min(regras.length - 1, nTeste)];
-      txt = `Regra ${Math.max(1, nTeste)} de ${regras.length}`; agora = `Testando no passado: ${descrever(r)}`; barra = nTeste / regras.length;
-    } else if (tm < F.escolher) {
-      const primeira = idx === 0;
-      txt = primeira ? 'Escolhi minha regra!' : info.mudou ? 'Achei uma regra melhor!' : 'Mantenho a mesma regra';
-      cls = 'pos'; barra = 1;
-      agora = primeira ? 'Escolheu a regra que teria dado o melhor resultado no último ano.' : info.mudou ? 'Escolheu uma regra nova, que foi a melhor no último ano.' : 'A regra do mês passado continua sendo a melhor.';
-    }
-    else if (tm < F.operar) { const dias = Math.floor(lerp(1, 30, (tm - F.escolher) / (F.operar - F.escolher))); txt = `Operando: dia ${dias} de 30`; agora = `Usando a regra escolhida em ${ate}, sem saber o que vai acontecer.`; barra = dias / 30; }
-    else { txt = Math.abs(info.lucro) < 0.05 ? 'Não operou' : `${pct(info.lucro)} em ${ate}`; cls = info.lucro >= 0.05 ? 'pos' : info.lucro <= -0.05 ? 'neg' : ''; agora = Math.abs(info.lucro) < 0.05 ? `Ficou de fora em ${ate}: nenhum sinal de compra.` : `Resultado de ${ate}: ${pct(info.lucro)}.${b.id === venc ? ' Foi o melhor do mês!' : ''}`; barra = 1; }
-    const el = balao(b.id, txt, cls);
-    el.style.left = (pos.x / 320 * 100) + '%'; el.style.top = ((pos.y - 34 + (estado === 'pulando' || estado === 'feliz' ? -4 : 0)) / 180 * 100) + '%';
-    $('ag-' + b.id).textContent = agora; $('br-' + b.id).style.width = (barra * 100) + '%';
-    $('rg-' + b.id).innerHTML = tm >= F.testar ? `<strong>Regra escolhida:</strong> ${info.descricao}` : '<span style="opacity:.6">Escolhendo a regra deste mês…</span>';
+    const pos = posicao(i, f, k), est = estadoDe(b, f, k, p);
+    robo(b, pos.x, pos.y, pos.s, est, t + i * .7, { coroa: (depoisDe('irReuniao') ? p.lider : ps[idx - 1]?.lider) === b.id });
+    const pens = pensamento(b, i, f, p, ps);
+    const topo = pos.y - 128 * pos.s - (est === 'pular' ? 22 : 0);
+    if (falante === i) balao(b, pens, pos.x, topo);
+    else if (falante >= 0) balao(b, '…', pos.x, topo, true);
+    else if (f === 'operar') balao(b, '', pos.x, topo);
+    else balao(b, '', pos.x, topo);
+    if (pens && falante === i) anotar(`${idx}-${f}-${b.id}`, b, `${mes(p.inicio)} · ${NOME_LOCAL[f]}`, pens);
+    $('onde-' + b.id).textContent = NOME_LOCAL[f];
+    if (pens) $('pen-' + b.id).innerHTML = pens;
     $('din-' + b.id).textContent = us(din[b.id]);
-    $('peso-' + b.id).textContent = `${Math.round(p.pesos[b.id] * 100)}% do dinheiro${p.lider === b.id ? ' 👑' : ''}`;
+    $('peso-' + b.id).textContent = `${Math.round((depoisDe('irReuniao') ? p.pesos : pesosQuadro)[b.id] * 100)}% do dinheiro da equipe`;
+    $('rg-' + b.id).textContent = depoisDe('lab') ? `Regra de ${mes(p.inicio)}: ${p.bots[b.id].descricao}` : `Regra anterior: ${(ps[idx - 1] || p).bots[b.id].descricao}`;
   });
-
-  // diário
-  if (tm >= F.escolher) BOTS.forEach((b) => { const info = p.bots[b.id]; if (info.mudou || idx === 0) anotar(`${idx}-r-${b.id}`, ate, `<span class="dot" style="background:${b.cor}"></span><strong>${b.nome}</strong> ${idx === 0 ? 'começou com a regra' : 'mudou de regra'}: ${info.descricao}`); });
-  if (tm >= F.operar) {
-    const ganhos = BOTS.map((b) => `${b.nome} <span class="${p.bots[b.id].lucro >= 0 ? 'pos' : 'neg'}">${pct(p.bots[b.id].lucro)}</span>`).join(' · ');
-    anotar(`${idx}-res`, ate, `${ganhos}. Melhor do mês: <strong style="color:${BOTS.find((b) => b.id === venc).cor}">${BOTS.find((b) => b.id === venc).nome}</strong>. Equipe: <span class="${p.ganhoEquipe >= 0 ? 'pos' : 'neg'}">${p.ganhoEquipe >= 0 ? '+' : '−'}${us(Math.abs(p.ganhoEquipe)).replace('US$ ', 'US$ ')}</span>, agora com ${us(p.dinheiro.equipe)}.`);
-    const prox = ps[idx + 1];
-    if (prox && prox.lider && prox.lider !== p.lider) { const l = BOTS.find((b) => b.id === prox.lider); anotar(`${idx}-lid`, ate, `👑 <strong style="color:${l.cor}">${l.nome}</strong> virou o líder: foi o melhor dos últimos 3 meses e vai receber 50% do dinheiro.`); }
-  }
+  cabine(POCO_E, cab.e, true); cabine(POCO_D, cab.d, true);
+  mesaReuniao(); mesasOperacao(p, f, k, din);
 }
 
-// ===================== Ao vivo =====================
-async function carregarVivo() {
-  try {
-    const c = await (await fetch('carteira-demo.json?t=' + Date.now())).json();
-    let precos = {};
-    try {
-      const simb = encodeURIComponent(JSON.stringify(MOEDAS.map((m) => m.s + 'USDT')));
-      const r = await (await fetch(`https://data-api.binance.vision/api/v3/ticker/price?symbols=${simb}`)).json();
-      precos = Object.fromEntries(r.map((x) => [x.symbol.replace('USDT', ''), +x.price]));
-    } catch (e) { /* sem preços ao vivo, segue só com a carteira */ }
-    vivo = { c, precos, quando: new Date() };
-  } catch (e) { vivo = { erro: true }; }
-}
-
-function frameVivo(t) {
-  cenario(t);
-  if (!vivo || vivo.erro) { $('mesbig').textContent = vivo?.erro ? 'Não consegui carregar a demo ao vivo' : 'Carregando…'; return; }
+function frameVivo() {
+  letreiro(null); ledsArquivo();
+  if (!vivo) { $('mesTxt').textContent = 'carregando…'; return; }
   const { c, precos } = vivo;
   const valor = (id) => Object.entries(c.bots[id].moedas).reduce((s, [par, m]) => s + m.usdt + m.moeda * (precos[par.replace('USDT', '')] || m.entrada || 0), 0);
   const din = Object.fromEntries(BOTS.map((b) => [b.id, valor(b.id)]));
   const lider = prog ? Object.entries(prog.pesosAtuais).sort((a, b) => b[1] - a[1])[0][0] : null;
-  quadro(din, lider); placarTxt();
-  $('mesbig').textContent = `Ao vivo · ${vivo.quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+  quadroReuniao(din, prog?.pesosAtuais || { surfista: 1 / 3, cruzador: 1 / 3, pechincheiro: 1 / 3 }, lider);
+  $('mesTxt').textContent = `Ao vivo · ${vivo.quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+  cabine(POCO_E, BAIXO.pe, false); cabine(POCO_D, TOPO.pe, false);
+  const falante = Math.floor(t / 4) % 3;
   BOTS.forEach((b, i) => {
     const comprados = Object.entries(c.bots[b.id].moedas).filter(([, m]) => m.moeda > 0).map(([p]) => p.replace('USDT', ''));
-    const olhando = MOEDAS[(Math.floor(t / 2.5) + i * 2) % 6];
-    const tela = (hx, hy) => {
-      R(hx + 3, hy + 3, 6, 6, olhando.cor);
-      for (let k = 0; k < 24; k++) { const yy = hy + 12 + Math.round(Math.sin((k + t * 3 + i * 5) / 3) * 3); R(hx + 3 + k, yy, 1, 1, b.cor); }
-    };
-    mesa(b, tela);
-    robo(b, b.x - 12, PE_Y, comprados.length ? 'digitando' : 'parado', t, { coroa: lider === b.id });
-    mesa(b, tela);
-    moedas(b, din[b.id]);
-    rotulo(b.id, `${b.nome}<small>${us(din[b.id])}</small>`, b.x - 8, 146, b.cor);
-    const preco = precos[olhando.s];
-    const txt = comprados.length ? `Comprado em ${comprados.join(', ')}` : `Olhando ${olhando.s}${preco ? ': ' + preco.toLocaleString('pt-BR', { maximumFractionDigits: preco < 1 ? 4 : 0 }) : ''}`;
-    const el = balao(b.id, txt, comprados.length ? 'pos' : '');
-    el.style.left = ((b.x - 12) / 320 * 100) + '%'; el.style.top = ((PE_Y - 34) / 180 * 100) + '%';
-    $('ag-' + b.id).textContent = comprados.length ? `Está com dinheiro aplicado em ${comprados.join(', ')} e vigia a hora de vender.` : `Sem nenhuma moeda agora. Confere os preços e espera a regra dar sinal no fechamento do dia (21h).`;
-    $('br-' + b.id).style.width = '100%';
-    $('rg-' + b.id).innerHTML = `<strong>Regra de hoje:</strong> ${prog?.atuais?.[b.id]?.descricao || '—'}`;
+    const pos = POS.operacoes[i];
+    robo(b, pos.x, pos.y, 1, comprados.length ? 'digitar' : 'pensar', t + i, { coroa: lider === b.id });
+    const olhando = MOEDAS[(Math.floor(t / 4) + i * 2) % 6];
+    const pens = comprados.length ? `Tenho <b>${comprados.join(', ')}</b> na carteira. Vigio a hora de vender.` : `Olhando <b>${olhando}</b>${precos[olhando] ? ` a ${preco(precos[olhando])}` : ''}. Minha regra ainda não deu sinal de compra.`;
+    balao(b, falante === i ? pens : '…', pos.x, pos.y - 128, falante !== i);
+    $('onde-' + b.id).textContent = 'Operações';
+    $('pen-' + b.id).innerHTML = pens;
     $('din-' + b.id).textContent = us(din[b.id]);
-    $('peso-' + b.id).textContent = prog ? `${Math.round(prog.pesosAtuais[b.id] * 100)}% do dinheiro${lider === b.id ? ' 👑' : ''}` : '';
+    $('peso-' + b.id).textContent = prog ? `${Math.round(prog.pesosAtuais[b.id] * 100)}% do dinheiro da equipe` : '';
+    $('rg-' + b.id).textContent = `Regra de hoje: ${prog?.atuais?.[b.id]?.descricao || '—'}`;
   });
+  cabine(POCO_E, BAIXO.pe, true); cabine(POCO_D, TOPO.pe, true);
+  mesaReuniao(); mesasOperacao(null, 'vivo', 0, din);
 }
 
-// ===================== Laço principal e controles =====================
 function laco(agora) {
-  const dt = Math.min(0.1, (agora - (ultimo || agora)) / 1000); ultimo = agora;
-  tGlobal += dt;
-  ctx.clearRect(0, 0, 320, 180);
+  const dt = Math.min(.1, (agora - (ultimo || agora)) / 1000); ultimo = agora; t += dt;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(fundo, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (modo === 'replay' && prog) {
     if (tocando) {
-      tMes += dt * vel;
-      if (tMes >= DUR) {
-        if (idx < prog.passos.length - 1) { idx++; tMes = 0; $('lt').value = idx; }
-        else { tMes = DUR - 0.001; tocando = false; atualizarPlay(); anotar('fim', 'fim', `Fim do estudo. A equipe terminou com <strong>${us(prog.passos.at(-1).dinheiro.equipe)}</strong>. Veja os detalhes na aba <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.`); }
+      tm += dt * vel;
+      if (tm >= DUR_MES) {
+        if (idx < prog.passos.length - 1) { idx++; tm = 0; $('lt').value = idx; }
+        else { tm = DUR_MES - .001; tocando = false; atualizarPlay(); }
       }
     }
-    frameReplay(tGlobal);
-  } else if (modo === 'vivo') frameVivo(tGlobal);
+    frameReplay();
+  } else if (modo === 'vivo') frameVivo();
   requestAnimationFrame(laco);
 }
 
-function atualizarPlay() { $('play').textContent = tocando ? '⏸ Pausar' : '▶ Continuar'; $('play').setAttribute('aria-label', tocando ? 'Pausar' : 'Continuar'); }
+// =====================================================================
+// Controles
+// =====================================================================
+function atualizarPlay() { $('play').textContent = tocando ? '⏸ Pausar' : '▶ Continuar'; }
 $('play').addEventListener('click', () => {
-  if (!tocando && modo === 'replay' && idx === prog.passos.length - 1 && tMes > DUR - 0.01) { idx = 0; tMes = 0; mostrados.clear(); $('diario').innerHTML = ''; $('lt').value = 0; }
+  if (!tocando && idx === prog.passos.length - 1 && tm > DUR_MES - .01) { idx = 0; tm = 0; $('lt').value = 0; }
   tocando = !tocando; atualizarPlay();
 });
 document.querySelectorAll('#vels button').forEach((bt) => bt.addEventListener('click', () => {
   vel = +bt.dataset.v; document.querySelectorAll('#vels button').forEach((x) => x.classList.toggle('at', x === bt));
 }));
-$('lt').addEventListener('input', () => { idx = +$('lt').value; tMes = 0; mostrados.clear(); $('diario').innerHTML = ''; });
+$('lt').addEventListener('input', () => { idx = +$('lt').value; tm = 0; });
+async function carregarVivo() {
+  try {
+    const c = await (await fetch('carteira-demo.json?t=' + Date.now())).json();
+    let precos = {};
+    try {
+      const simb = encodeURIComponent(JSON.stringify(MOEDAS.map((m) => m + 'USDT')));
+      const r = await (await fetch(`https://data-api.binance.vision/api/v3/ticker/price?symbols=${simb}`)).json();
+      precos = Object.fromEntries(r.map((x) => [x.symbol.replace('USDT', ''), +x.price]));
+    } catch (e) { /* segue sem preços */ }
+    vivo = { c, precos, quando: new Date() };
+  } catch (e) { vivo = null; $('mesTxt').textContent = 'Não consegui carregar a demo'; }
+}
 function mudarModo(m) {
   modo = m;
   $('modoReplay').classList.toggle('at', m === 'replay'); $('modoVivo').classList.toggle('at', m === 'vivo');
-  $('ltWrap').hidden = m === 'vivo'; $('vels').hidden = m === 'vivo'; $('play').hidden = m === 'vivo';
+  $('ltWrap').hidden = $('vels').hidden = $('play').hidden = m === 'vivo';
   $('explica').textContent = m === 'vivo'
-    ? 'Os bots agora, na demo ao vivo com dinheiro de mentira. Os preços são atualizados a cada 30 segundos.'
-    : 'Veja em câmera lenta como os 3 bots estudaram e operaram mês a mês. Tudo o que aparece aqui são os números reais do estudo.';
+    ? 'Os 3 robôs agora, na demo ao vivo com dinheiro de mentira. Preços atualizados a cada 30 segundos.'
+    : 'Acompanhe os 3 robôs indo de sala em sala para estudar, escolher uma regra e operar cada mês. Tudo o que eles leem e pensam vem dos dados reais do estudo.';
   if (m === 'vivo') carregarVivo();
 }
 $('modoReplay').addEventListener('click', () => mudarModo('replay'));
 $('modoVivo').addEventListener('click', () => mudarModo('vivo'));
 setInterval(() => { if (modo === 'vivo') carregarVivo(); }, 30000);
+addEventListener('resize', () => dimensionar());
 
 (async function iniciar() {
   cartoes();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) vel = 1;
+  await document.fonts.ready;
+  dimensionar();
+  MOEDAS.forEach((m) => carregarVelas(m).catch(() => {}));
   try {
     prog = await (await fetch('progresso.json?t=' + Date.now())).json();
     $('lt').max = prog.passos.length - 1;
     $('ltIni').textContent = mes(prog.passos[0].inicio); $('ltFim').textContent = mes(prog.passos.at(-1).inicio);
-  } catch (e) {
-    $('mesbig').textContent = 'Não consegui carregar o estudo';
-  }
+  } catch (e) { $('mesTxt').textContent = 'Não consegui carregar o estudo'; }
   requestAnimationFrame(laco);
 })();
 </script>

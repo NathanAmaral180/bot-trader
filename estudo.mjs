@@ -45,17 +45,44 @@ async function main() {
 
   function aprender(lista, ini, fim) {
     const moedas = moedasNo(ini, fim);
-    let melhor = null, melhorNota = -Infinity, stats = null;
+    let melhor = null, melhorNota = -Infinity, stats = null, vice = null, viceNota = -Infinity, viceLucro = 0;
+    const lucros = [];
     for (const c of lista) {
       let soma = 0, lucro = 0, ganhas = 0, fechadas = 0;
       for (const m of moedas) {
         const s = simular(series[m.par], c, m.a, m.b);
         soma += nota(s); lucro += s.lucro; ganhas += s.ganhas; fechadas += s.fechadas;
       }
+      lucros.push(lucro / moedas.length);
       if (fechadas < moedas.length * 2) continue;
-      if (soma > melhorNota) { melhorNota = soma; melhor = c; stats = { lucro: lucro / moedas.length, ganhas, fechadas }; }
+      if (soma > melhorNota) {
+        if (melhor) { vice = melhor; viceNota = melhorNota; viceLucro = stats.lucro; }
+        melhorNota = soma; melhor = c; stats = { lucro: lucro / moedas.length, ganhas, fechadas };
+      } else if (soma > viceNota) { vice = c; viceNota = soma; viceLucro = lucro / moedas.length; }
     }
-    return { config: melhor, treino: stats };
+    // Para a sala: como foram todas as regras testadas e os piores erros da escolhida
+    let extra = null;
+    if (melhor) {
+      const ops = [];
+      for (const m of moedas) {
+        const d = []; simular(series[m.par], melhor, m.a, m.b, d);
+        for (const o of d) ops.push({ data: data(o.t), par: m.par.replace('USDT', ''), res: +o.res.toFixed(1) });
+      }
+      ops.sort((a, b) => a.data.localeCompare(b.data));
+      let seq = 0, maxSeq = 0;
+      for (const o of ops) { seq = o.res <= 0 ? seq + 1 : 0; maxSeq = Math.max(maxSeq, seq); }
+      const lo = Math.min(...lucros), hi = Math.max(...lucros), N = 16;
+      const hist = Array(N).fill(0);
+      for (const l of lucros) hist[Math.min(N - 1, Math.floor((l - lo) / ((hi - lo) || 1) * N))]++;
+      extra = {
+        testadas: lucros.length, lucrativas: lucros.filter((l) => l > 0).length,
+        hist, histMin: +lo.toFixed(1), histMax: +hi.toFixed(1),
+        quase: vice ? { descricao: descrever(vice), lucro: +viceLucro.toFixed(1) } : null,
+        piores: ops.filter((o) => o.res < 0).sort((a, b) => a.res - b.res).slice(0, 3),
+        perdas: ops.filter((o) => o.res <= 0).length, operacoes: ops.length, seqPerdas: maxSeq,
+      };
+    }
+    return { config: melhor, treino: stats, extra };
   }
 
   function operar(c, ini, fim) {
@@ -84,7 +111,9 @@ async function main() {
       hold = r.hold;
       bots[b.id] = { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Ficou parado: nenhuma regra funcionou no último ano.',
         mudou: !!anterior[b.id] && !!ap.config && chave(anterior[b.id]) !== chave(ap.config),
-        lucro: +r.lucro.toFixed(2), ganhas: r.ganhas, fechadas: r.fechadas };
+        lucro: +r.lucro.toFixed(2), ganhas: r.ganhas, fechadas: r.fechadas,
+        treino: ap.treino ? { lucro: +ap.treino.lucro.toFixed(1), acerto: ap.treino.fechadas ? Math.round(ap.treino.ganhas / ap.treino.fechadas * 100) : null } : null,
+        estudo: ap.extra };
       if (ap.config) anterior[b.id] = ap.config;
     }
     const equipeLucro = BOTS.reduce((s, b) => s + pesos[b.id] * bots[b.id].lucro, 0);
@@ -95,7 +124,10 @@ async function main() {
     din.sozinhos = BOTS.reduce((s, b) => s + din[b.id], 0) / BOTS.length;
     const vencedor = BOTS.reduce((m, b) => (bots[b.id].lucro > bots[m.id].lucro ? b : m)).id;
     const lider = Object.entries(pesos).sort((a, b) => b[1] - a[1])[0][0];
-    passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
+    // como cada moeda foi no ano estudado (para os pensamentos no arquivo de preços)
+    const anoMercado = Object.fromEntries(moedasNo(inicio - TREINO * DIA, inicio).map((m) => [m.par.replace('USDT', ''),
+      { de: series[m.par][m.a].close, ate: series[m.par][m.b].close, pct: +((series[m.par][m.b].close / series[m.par][m.a].close - 1) * 100).toFixed(1) }]));
+    passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, anoMercado, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
       equipe: +equipeLucro.toFixed(2), ganhoEquipe: +(din.equipe - antes).toFixed(2), mercado: +hold.toFixed(2),
       dinheiro: Object.fromEntries(Object.entries(din).map(([k, v]) => [k, +v.toFixed(2)])) });
   }
@@ -284,7 +316,7 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .lin{display:flex;justify-content:space-between;gap:12px;font:15px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin-top:6px}.lin span:first-child{font-family:Inter,sans-serif;color:var(--suave)}
 .aviso{font-size:13px;color:var(--suave);border:1px dashed var(--linha);border-radius:8px;padding:12px 16px;margin:0}
 </style></head><body><div class="w">
-<nav><a href="./">Diário da Demo</a><a href="sala.html">Sala dos Bots</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
+<nav><a href="./">Diário da Demo</a><a href="sala.html">Escritório dos Bots</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
 
 <header><h1>Evolução dos Bots</h1>
 <p class="sub">Simulação com dinheiro de mentira, desde ${mes(ps[0].inicio)} (${anosTxt} anos), em 6 criptomoedas. Atualizada em ${pr.geradoEm.slice(8, 10)}/${pr.geradoEm.slice(5, 7)}/${pr.geradoEm.slice(0, 4)}.</p></header>

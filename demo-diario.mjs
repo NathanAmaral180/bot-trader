@@ -121,7 +121,7 @@ h1{font:800 26px Sora,sans-serif;margin:0}h2{font:700 18px Sora,sans-serif;margi
 th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px 8px;border-bottom:1px solid var(--linha)}td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 </style></head><body><div class="w">
-<nav><a class="at" href="./">Diário da Demo</a><a href="sala.html">Sala dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
+<nav><a class="at" href="./">Diário da Demo</a><a href="sala.html">Escritório dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
 <header><h1>Diário da Demo</h1><p class="sub">Os 3 bots operando ao vivo com dinheiro de mentira desde ${e.inicio.split('-').reverse().join('/')}. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em ${horario} (Brasília).</p></header>
 <section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos 3 bots, começando com US$ 3.000 nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
 <div class="resp">

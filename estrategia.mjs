@@ -108,11 +108,16 @@ export function passo(carteira, velas, i, c, aoOperar) {
 }
 
 // Simula de `de` até `ate` (exclusivo). Começa e termina sem posição aberta.
-export function simular(velas, c, de, ate) {
+// Se `diario` for uma lista, cada venda é anotada nela ({ t, res }).
+export function simular(velas, c, de, ate, diario) {
   const cart = { usdt: 1000, moeda: 0, entrada: 0, topo: 0 };
   let pico = 1000, queda = 0, fechadas = 0, ganhas = 0;
   for (let i = Math.max(de, 1); i < ate; i++) {
-    passo(cart, velas, i, c, (o) => { if (o.res != null) { fechadas++; if (o.res > 0) ganhas++; } });
+    passo(cart, velas, i, c, (o) => {
+      if (o.res == null) return;
+      fechadas++; if (o.res > 0) ganhas++;
+      if (diario) diario.push({ t: velas[i].t, res: o.res });
+    });
     const total = cart.usdt + cart.moeda * velas[i].close;
     pico = Math.max(pico, total); queda = Math.max(queda, (pico - total) / pico);
   }
