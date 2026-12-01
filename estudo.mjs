@@ -17,10 +17,14 @@ const PASTA = dirname(fileURLToPath(import.meta.url));
 const ARQ = join(PASTA, 'progresso.json');
 const VERS = join(PASTA, 'versoes.json');
 // Cada mudança grande nos bots vira uma "versão", para comparar se melhorou ou piorou
-const VERSAO = { id: 'v2', nome: '4 bots, 8 livros',
-  descricao: 'Entrou o Leitor (Índice de Medo e Ganância). Surfista ganhou Momentum, Cruzador ganhou MACD, Pechincheiro ganhou Bandas de Bollinger e padrões de velas.' };
+const VERSAO = { id: 'v3', nome: 'Menos opções, regras mais simples',
+  descricao: 'Mesmos 4 bots e 8 livros, mas sem alvo de lucro e sem stop móvel: só a regra do livro, o stop simples e o filtro de tendência. Menos chance de escolher uma regra que só teve sorte.' };
+const SO_TESTE = !!process.env.TESTE;   // TESTE=1 só mostra o resultado, sem gravar nada
 const PAG = join(PASTA, 'evolucao.html');
 const JANELA = +(process.env.JANELA || 3);
+const ESCOLHA = process.env.ESCOLHA || 'ano';           // testado: 'trimestres' piorou (veja versoes.json)
+const MARGEM = +(process.env.MARGEM ?? 0);            // testado: 1 piorou um pouco
+const SIMPLES = process.env.SIMPLES !== '0';          // versão 3: regras simples
 const DIA = 86400000, TREINO = 365, TESTE = 30, AQUEC = 200, HISTORICO = 2200, INICIAL = 1000;
 
 const data = (t) => new Date(t).toISOString().slice(0, 10);
@@ -40,7 +44,8 @@ async function main() {
   for (const par of MOEDAS) series[par] = anexarHumor((await buscarVelas(par, HISTORICO)).fechadas, humor);
   const indice = Object.fromEntries(MOEDAS.map((p) => [p, new Map(series[p].map((v, i) => [v.t, i]))]));
   const btc = series.BTCUSDT;
-  const todas = combinacoes();
+  // SIMPLES=1: só a regra do livro + stop simples + filtro de tendência (sem alvo de lucro e sem stop móvel)
+  const todas = combinacoes().filter((c) => !SIMPLES || (c.alvo === 0 && c.movel === 0));
   const listaDe = Object.fromEntries(BOTS.map((b) => [b.id, todas.filter((c) => b.familias.includes(c.estrategia))]));
 
   const moedasNo = (ini, fim) => MOEDAS.map((par) => {
@@ -48,22 +53,56 @@ async function main() {
     return a != null && b != null && a >= AQUEC ? { par, a, b } : null;
   }).filter(Boolean);
 
-  function aprender(lista, ini, fim) {
+  // Como cada regra é avaliada no ano de estudo:
+  //  'ano'        → uma nota só para o ano inteiro (versões 1 e 2)
+  //  'trimestres' → o ano é dividido em 4 trimestres; a nota é a média dos trimestres menos o quanto
+  //                 ela varia entre eles. Premia regras que vão bem o ano todo, não só num trimestre de sorte.
+  // MARGEM: o bot só troca a regra atual por outra se a nova for melhor por pelo menos essa diferença.
+  function avaliar(c, moedas) {
+    let ganhas = 0, fechadas = 0, lucroAno = 0;
+    const notasQ = [0, 0, 0, 0];
+    for (const m of moedas) {
+      if (ESCOLHA === 'ano') {
+        const s = simular(series[m.par], c, m.a, m.b);
+        notasQ[0] += nota(s) / moedas.length; ganhas += s.ganhas; fechadas += s.fechadas; lucroAno += s.lucro / moedas.length;
+        continue;
+      }
+      let fator = 1;
+      for (let q = 0; q < 4; q++) {
+        const qa = m.a + Math.round((m.b - m.a) * q / 4), qb = m.a + Math.round((m.b - m.a) * (q + 1) / 4);
+        const s = simular(series[m.par], c, qa, qb);
+        notasQ[q] += nota(s) / moedas.length; ganhas += s.ganhas; fechadas += s.fechadas; fator *= 1 + s.lucro / 100;
+      }
+      lucroAno += (fator - 1) * 100 / moedas.length;
+    }
+    let pontos = notasQ[0];
+    if (ESCOLHA !== 'ano') {
+      const media = notasQ.reduce((a, b) => a + b, 0) / 4;
+      const desvio = Math.sqrt(notasQ.reduce((a, b) => a + (b - media) ** 2, 0) / 4);
+      pontos = media - desvio;
+    }
+    return { pontos, lucro: lucroAno, ganhas, fechadas };
+  }
+
+  function aprender(lista, ini, fim, atual) {
     const moedas = moedasNo(ini, fim);
     let melhor = null, melhorNota = -Infinity, stats = null, vice = null, viceNota = -Infinity, viceLucro = 0;
+    let notaAtual = null, statsAtual = null;
     const lucros = [];
     for (const c of lista) {
-      let soma = 0, lucro = 0, ganhas = 0, fechadas = 0;
-      for (const m of moedas) {
-        const s = simular(series[m.par], c, m.a, m.b);
-        soma += nota(s); lucro += s.lucro; ganhas += s.ganhas; fechadas += s.fechadas;
-      }
-      lucros.push(lucro / moedas.length);
-      if (fechadas < moedas.length * 2) continue;
-      if (soma > melhorNota) {
+      const a = avaliar(c, moedas);
+      lucros.push(a.lucro);
+      if (a.fechadas < moedas.length * 2) continue;
+      if (atual && chave(c) === chave(atual)) { notaAtual = a.pontos; statsAtual = a; }
+      if (a.pontos > melhorNota) {
         if (melhor) { vice = melhor; viceNota = melhorNota; viceLucro = stats.lucro; }
-        melhorNota = soma; melhor = c; stats = { lucro: lucro / moedas.length, ganhas, fechadas };
-      } else if (soma > viceNota) { vice = c; viceNota = soma; viceLucro = lucro / moedas.length; }
+        melhorNota = a.pontos; melhor = c; stats = a;
+      } else if (a.pontos > viceNota) { vice = c; viceNota = a.pontos; viceLucro = a.lucro; }
+    }
+    // só troca se a nova regra for claramente melhor que a atual
+    let manteve = false;
+    if (notaAtual != null && melhor && chave(melhor) !== chave(atual) && melhorNota - notaAtual < MARGEM) {
+      vice = melhor; viceLucro = stats.lucro; melhor = atual; stats = statsAtual; manteve = true;
     }
     // Para a sala: como foram todas as regras testadas e os piores erros da escolhida
     let extra = null;
@@ -84,7 +123,7 @@ async function main() {
         hist, histMin: +lo.toFixed(1), histMax: +hi.toFixed(1),
         quase: vice ? { descricao: descrever(vice), lucro: +viceLucro.toFixed(1) } : null,
         piores: ops.filter((o) => o.res < 0).sort((a, b) => a.res - b.res).slice(0, 3),
-        perdas: ops.filter((o) => o.res <= 0).length, operacoes: ops.length, seqPerdas: maxSeq,
+        perdas: ops.filter((o) => o.res <= 0).length, operacoes: ops.length, seqPerdas: maxSeq, manteve,
       };
     }
     return { config: melhor, treino: stats, extra };
@@ -111,7 +150,7 @@ async function main() {
     const bots = {};
     let hold = 0;
     for (const b of BOTS) {
-      const ap = aprender(listaDe[b.id], inicio - TREINO * DIA, inicio);
+      const ap = aprender(listaDe[b.id], inicio - TREINO * DIA, inicio, anterior[b.id]);
       const r = ap.config ? operar(ap.config, inicio, fim) : { lucro: 0, hold: operar(todas[0], inicio, fim).hold, ganhas: 0, fechadas: 0 };
       hold = r.hold;
       bots[b.id] = { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Ficou parado: nenhuma regra funcionou no último ano.',
@@ -144,7 +183,7 @@ async function main() {
   // ---------- O que cada bot usa a partir de hoje ----------
   const hoje = btc.at(-1).t;
   const atuais = Object.fromEntries(BOTS.map((b) => {
-    const ap = aprender(listaDe[b.id], hoje - TREINO * DIA, hoje);
+    const ap = aprender(listaDe[b.id], hoje - TREINO * DIA, hoje, passos.at(-1)?.bots[b.id]?.config);
     return [b.id, { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Parado' }];
   }));
   const pesosAtuais = calcularPesos(passos.slice(-JANELA));
@@ -158,6 +197,7 @@ async function main() {
     // humor diário desde um ano antes do primeiro mês estudado (para o gráfico do Leitor no Escritório)
     humor: series.BTCUSDT.filter((v) => v.fg != null && v.t >= new Date(passos[0].inicio).getTime() - TREINO * DIA).map((v) => [data(v.t), v.fg]) };
   // registra o resultado desta versão
+  if (SO_TESTE) { const d = passos.at(-1).dinheiro; console.log(`[teste ESCOLHA=${ESCOLHA} MARGEM=${MARGEM} SIMPLES=${SIMPLES} regras=${todas.length}] equipe ${d.equipe} | sozinhos ${d.sozinhos} | ` + BOTS.map((b) => `${b.nome} ${d[b.id]}`).join(' | ')); return; }
   const versoes = existsSync(VERS) ? JSON.parse(readFileSync(VERS, 'utf8')) : [];
   const dFim = passos.at(-1).dinheiro;
   let pico = INICIAL, qEq = 0; for (const p of passos) { pico = Math.max(pico, p.dinheiro.equipe); qEq = Math.max(qEq, 1 - p.dinheiro.equipe / pico); }

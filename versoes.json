@@ -31,5 +31,22 @@
    "leitor": 769.6
   },
   "quedaEquipe": 22.5
+ },
+ {
+  "id": "v3",
+  "nome": "Menos opções, regras mais simples",
+  "descricao": "Mesmos 4 bots e 8 livros, mas sem alvo de lucro e sem stop móvel: só a regra do livro, o stop simples e o filtro de tendência. Menos chance de escolher uma regra que só teve sorte.",
+  "data": "2026-12-01",
+  "regras": 252,
+  "meses": 54,
+  "dinheiro": {
+   "equipe": 1503.78,
+   "sozinhos": 1571.97,
+   "surfista": 2288.33,
+   "cruzador": 1941.37,
+   "pechincheiro": 1150.04,
+   "leitor": 908.15
+  },
+  "quedaEquipe": 16
  }
 ]
