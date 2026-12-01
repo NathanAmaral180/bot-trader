@@ -60,9 +60,9 @@
     {
       "data": "2026-12-01",
       "bot": 6000,
-      "hold": 6072.33
+      "hold": 6074.2
     }
   ],
-  "atualizadoEm": "2026-12-01T02:47:42.771Z",
+  "atualizadoEm": "2026-12-01T02:48:21.830Z",
   "estrategia": "Cruzamento de médias 5/20 · stop móvel 6% · alvo 5%"
 }
