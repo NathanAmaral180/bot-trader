@@ -260,7 +260,7 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .chip{font:700 10px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:4px;background:rgba(224,168,74,.15);color:var(--ouro);margin-left:4px}
 .aviso{font-size:13px;color:var(--suave);border:1px dashed var(--linha);border-radius:8px;padding:12px 16px;margin:0}
 </style></head><body><div class="w">
-<nav><a href="./">Diário da Demo</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
+<nav><a href="./">Diário da Demo</a><a href="sala.html">Sala dos Bots</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
 
 <header><h1>Evolução dos Bots</h1>
 <p class="sub">Simulação com dinheiro de mentira, desde ${mes(ps[0].inicio)} (${anosTxt} anos), em 6 criptomoedas. Atualizada em ${pr.geradoEm.slice(8, 10)}/${pr.geradoEm.slice(5, 7)}/${pr.geradoEm.slice(0, 4)}.</p></header>
