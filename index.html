@@ -14,7 +14,7 @@ h1{font:800 26px Sora,sans-serif;margin:0}h2{font:700 18px Sora,sans-serif;margi
 .resp>div{padding:18px 20px;border-right:1px solid var(--linha)}.resp>div:last-child{border-right:0}
 @media(max-width:720px){.resp{grid-template-columns:1fr}.resp>div{border-right:0;border-bottom:1px solid var(--linha)}}
 .resp .r{font-size:13px;color:var(--suave)}.resp .v{font:700 28px Sora,sans-serif;font-variant-numeric:tabular-nums}
-.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:860px){.bots{grid-template-columns:1fr}}
+.bots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1000px){.bots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.bots{grid-template-columns:1fr}}
 .bot{background:var(--painel);border:1px solid var(--linha);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .topo{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pos-n{font:800 15px Sora,sans-serif;color:var(--c)}.peso{margin-left:auto;font:600 12px 'IBM Plex Mono',monospace;color:var(--c)}
 .grande{font:700 26px Sora,sans-serif;font-variant-numeric:tabular-nums}.estado{margin:4px 0 0;font-size:14px}.regra{margin:0;font-size:13px;color:var(--suave);border-top:1px solid var(--linha);padding-top:8px}
@@ -23,29 +23,34 @@ th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 </style></head><body><div class="w">
 <nav><a class="at" href="./">Diário da Demo</a><a href="sala.html">Escritório dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
-<header><h1>Diário da Demo</h1><p class="sub">Os 3 bots operando ao vivo com dinheiro de mentira desde 30/11/2026. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em 01/12/2026, 17:51 (Brasília).</p></header>
-<section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos 3 bots, começando com US$ 3.000 nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
+<header><h1>Diário da Demo</h1><p class="sub">Os 4 bots operando ao vivo com dinheiro de mentira desde 30/11/2026. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em 01/12/2026, 18:44 (Brasília).</p></header>
+<section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos 4 bots, começando com US$ 4.000 nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
 <div class="resp">
-  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">50% / 30% / 20% conforme os últimos 3 meses</span></div><div class="v pos">US$ 3.000,00</div><div class="pos">+US$ 0,00</div></div>
-  <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v pos">US$ 3.000,00</div><div class="pos">+US$ 0,00</div></div>
-  <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v pos">US$ 3.045,81</div><div class="pos">+US$ 45,81</div></div>
+  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">40% / 30% / 20% / 10% conforme os últimos 3 meses</span></div><div class="v pos">US$ 4.000,00</div><div class="pos">+US$ 0,00</div></div>
+  <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v pos">US$ 4.000,00</div><div class="pos">+US$ 0,00</div></div>
+  <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v pos">US$ 4.038,92</div><div class="pos">+US$ 38,92</div></div>
 </div>
 <p class="sub" style="margin-top:-8px">Por enquanto os dois cenários estão empatados. No estudo dos últimos 4,5 anos eles ficaram quase empatados. Veja na <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.</p>
-<section><h2>Como cada bot está</h2><div class="bots" style="margin-top:12px"><article class="bot" style="--c:#e0a84a">
-      <div class="topo"><span class="pos-n">1º</span><h3>Surfista</h3><span class="peso">50% na equipe</span></div>
+<section><h2>Como cada bot está</h2><div class="bots" style="margin-top:12px"><article class="bot" style="--c:#ff8a4c">
+      <div class="topo"><span class="pos-n">1º</span><h3>Surfista</h3><span class="peso">40% na equipe</span></div>
       <div class="grande pos">US$ 1.000,00</div>
       <div class="pos">ganhou US$ 0,00</div>
       <p class="estado">Esperando: está sem nenhuma moeda agora.</p>
-      <p class="regra">Compra quando o preço passa da máxima dos últimos 55 dias; vende se cair 2% do preço de compra; vende se cair 3% do ponto mais alto.</p></article><article class="bot" style="--c:#5b9bd5">
-      <div class="topo"><span class="pos-n">2º</span><h3>Cruzador</h3><span class="peso">30% na equipe</span></div>
+      <p class="regra">Compra quando o preço fica acima de onde estava 90 dias atrás e vende quando cai abaixo; vende se cair 6% do ponto mais alto; embolsa o lucro em +3%.</p></article><article class="bot" style="--c:#4cc3ff">
+      <div class="topo"><span class="pos-n">2º</span><h3>Cruzador</h3><span class="peso">20% na equipe</span></div>
       <div class="grande pos">US$ 1.000,00</div>
       <div class="pos">ganhou US$ 0,00</div>
       <p class="estado">Esperando: está sem nenhuma moeda agora.</p>
-      <p class="regra">Compra quando a média de 5 dias passa por cima da média de 20 dias; vende se cair 6% do ponto mais alto; embolsa o lucro em +5%.</p></article><article class="bot" style="--c:#c792ea">
-      <div class="topo"><span class="pos-n">3º</span><h3>Pechincheiro</h3><span class="peso">20% na equipe</span></div>
+      <p class="regra">Compra quando a média de 5 dias passa por cima da média de 20 dias; vende se cair 6% do ponto mais alto; embolsa o lucro em +5%.</p></article><article class="bot" style="--c:#b78cff">
+      <div class="topo"><span class="pos-n">3º</span><h3>Pechincheiro</h3><span class="peso">10% na equipe</span></div>
       <div class="grande pos">US$ 1.000,00</div>
       <div class="pos">ganhou US$ 0,00</div>
       <p class="estado">Esperando: está sem nenhuma moeda agora.</p>
-      <p class="regra">Compra quando o preço para de cair (RSI volta acima de 25) e vende quando ele se recupera (RSI acima de 50); só compra se a moeda estiver subindo no longo prazo; vende se cair 4% do preço de compra; embolsa o lucro em +1,5%.</p></article></div></section>
+      <p class="regra">Compra quando aparece um engolfo de alta e vende 10 dias depois; só compra se a moeda estiver subindo no longo prazo; vende se cair 6% do ponto mais alto; embolsa o lucro em +1,5%.</p></article><article class="bot" style="--c:#ff7eb6">
+      <div class="topo"><span class="pos-n">4º</span><h3>Leitor</h3><span class="peso">30% na equipe</span></div>
+      <div class="grande pos">US$ 1.000,00</div>
+      <div class="pos">ganhou US$ 0,00</div>
+      <p class="estado">Esperando: está sem nenhuma moeda agora.</p>
+      <p class="regra">Compra quando o Índice de Medo e Ganância cai para 15 ou menos (medo) e vende quando sobe para 75 ou mais; embolsa o lucro em +5%.</p></article></div></section>
 <section class="b"><h2>Compras e vendas</h2><div class="t"><table><thead><tr><th>Dia</th><th>Bot</th><th>Moeda</th><th>O que fez</th><th>Preço (US$)</th><th>Resultado</th></tr></thead><tbody><tr><td colspan="6" class="mudo">Nenhuma compra ainda. Os bots só entram quando a regra deles dá sinal no fechamento do dia, o que pode levar dias ou semanas.</td></tr></tbody></table></div></section>
 </div></body></html>

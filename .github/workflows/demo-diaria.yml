@@ -49,6 +49,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add carteira-demo.json relatorio.html index.html progresso.json evolucao.html
+          git add carteira-demo.json relatorio.html index.html progresso.json evolucao.html versoes.json
           git diff --staged --quiet || git commit -m "Demo: atualização de $(date -u +'%Y-%m-%d %H:%M')"
           git pull --rebase -q && git push

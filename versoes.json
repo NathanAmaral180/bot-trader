@@ -1,0 +1,35 @@
+[
+ {
+  "id": "v1",
+  "data": "2026-12-01",
+  "nome": "3 bots, 3 livros",
+  "descricao": "Surfista (Regra das Tartarugas), Cruzador (médias) e Pechincheiro (RSI). 1.224 regras.",
+  "regras": 1224,
+  "dinheiro": {
+   "equipe": 1459.86,
+   "sozinhos": 1436.77,
+   "surfista": 2543.62,
+   "cruzador": 979.75,
+   "pechincheiro": 786.95
+  },
+  "quedaEquipe": 14.2,
+  "meses": 54
+ },
+ {
+  "id": "v2",
+  "nome": "4 bots, 8 livros",
+  "descricao": "Entrou o Leitor (Índice de Medo e Ganância). Surfista ganhou Momentum, Cruzador ganhou MACD, Pechincheiro ganhou Bandas de Bollinger e padrões de velas.",
+  "data": "2026-12-01",
+  "regras": 3024,
+  "meses": 54,
+  "dinheiro": {
+   "equipe": 1190.22,
+   "sozinhos": 1294.55,
+   "surfista": 2047.08,
+   "cruzador": 1707.66,
+   "pechincheiro": 653.86,
+   "leitor": 769.6
+  },
+  "quedaEquipe": 22.5
+ }
+]

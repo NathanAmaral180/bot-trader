@@ -1,4 +1,4 @@
-// Demo ao vivo (dinheiro de mentira) dos 3 bots da equipe.
+// Demo ao vivo (dinheiro de mentira) dos bots da equipe.
 // Cada bot começa com US$ 1.000, divididos igualmente entre as 6 moedas,
 // e usa a regra que aprendeu por último no estudo (progresso.json).
 // Pode rodar a qualquer hora: decisões só acontecem em velas diárias fechadas,
@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOEDAS, BOTS, TAXA, FIXA, buscarVelas, passo, descrever } from './estrategia.mjs';
+import { MOEDAS, BOTS, TAXA, FIXA, buscarVelas, buscarHumor, anexarHumor, passo, descrever } from './estrategia.mjs';
 
 const PASTA = dirname(fileURLToPath(import.meta.url));
 const ARQ = join(PASTA, 'carteira-demo.json');
@@ -24,11 +24,15 @@ async function main() {
   const prog = existsSync(PROG) ? JSON.parse(readFileSync(PROG, 'utf8')) : null;
   const regra = (id) => prog?.atuais?.[id]?.config || FIXA;
   let estado = existsSync(ARQ) ? JSON.parse(readFileSync(ARQ, 'utf8')) : null;
-  if (!estado?.bots) estado = { inicio: null, bots: {}, operacoes: [], historico: [], precoInicial: {} };   // formato novo
+  if (!estado?.bots || Object.keys(estado.bots).length !== BOTS.length || !BOTS.every((b) => estado.bots[b.id]))
+    estado = { inicio: null, bots: {}, operacoes: [], historico: [], precoInicial: {} };   // começa de novo quando a equipe muda
+  let humor = new Map();
+  try { humor = await buscarHumor(); } catch (e) { console.log('Sem Índice de Medo e Ganância hoje:', e.message); }
   const novas = [], agora = {};
 
   for (const par of MOEDAS) {
     const { fechadas: v, agora: preco } = await buscarVelas(par, 300);
+    anexarHumor(v, humor);
     agora[par] = preco;
     estado.precoInicial[par] ??= v.at(-1).close;
     estado.inicio ??= dia(v.at(-1).t);
@@ -51,14 +55,14 @@ async function main() {
   const valor = (id) => MOEDAS.reduce((s, par) => { const c = estado.bots[id].moedas[par]; return s + c.usdt + c.moeda * agora[par]; }, 0);
   const valores = Object.fromEntries(BOTS.map((b) => [b.id, +valor(b.id).toFixed(2)]));
   const guardar = MOEDAS.reduce((s, par) => s + POR_MOEDA * (1 - TAXA) / estado.precoInicial[par] * agora[par], 0);
-  // Dois cenários ao vivo, os dois começando com US$ 3.000:
+  // Dois cenários ao vivo, os dois começando com US$ 1.000 por bot:
   //  "sozinhos" = cada bot com seus US$ 1.000, sem trocar dinheiro (é a soma dos 3)
   //  "equipe"   = o dinheiro acompanha os pesos do estudo (50/30/20 para o melhor dos últimos 3 meses)
   const inicialTotal = POR_BOT * BOTS.length;
   const pesos = prog?.pesosAtuais || Object.fromEntries(BOTS.map((b) => [b.id, 1 / BOTS.length]));
   estado.cenarios ??= { equipe: inicialTotal };
   if (estado.ultimoValor) {
-    const fator = BOTS.reduce((s, b) => s + pesos[b.id] * (valores[b.id] / estado.ultimoValor[b.id]), 0);
+    const fator = BOTS.reduce((s, b) => s + pesos[b.id] * (valores[b.id] / (estado.ultimoValor[b.id] || valores[b.id])), 0);
     estado.cenarios.equipe = +(estado.cenarios.equipe * fator).toFixed(2);
   }
   estado.ultimoValor = valores;
@@ -113,7 +117,7 @@ h1{font:800 26px Sora,sans-serif;margin:0}h2{font:700 18px Sora,sans-serif;margi
 .resp>div{padding:18px 20px;border-right:1px solid var(--linha)}.resp>div:last-child{border-right:0}
 @media(max-width:720px){.resp{grid-template-columns:1fr}.resp>div{border-right:0;border-bottom:1px solid var(--linha)}}
 .resp .r{font-size:13px;color:var(--suave)}.resp .v{font:700 28px Sora,sans-serif;font-variant-numeric:tabular-nums}
-.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:860px){.bots{grid-template-columns:1fr}}
+.bots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1000px){.bots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.bots{grid-template-columns:1fr}}
 .bot{background:var(--painel);border:1px solid var(--linha);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .topo{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pos-n{font:800 15px Sora,sans-serif;color:var(--c)}.peso{margin-left:auto;font:600 12px 'IBM Plex Mono',monospace;color:var(--c)}
 .grande{font:700 26px Sora,sans-serif;font-variant-numeric:tabular-nums}.estado{margin:4px 0 0;font-size:14px}.regra{margin:0;font-size:13px;color:var(--suave);border-top:1px solid var(--linha);padding-top:8px}
@@ -122,10 +126,10 @@ th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 </style></head><body><div class="w">
 <nav><a class="at" href="./">Diário da Demo</a><a href="sala.html">Escritório dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
-<header><h1>Diário da Demo</h1><p class="sub">Os 3 bots operando ao vivo com dinheiro de mentira desde ${e.inicio.split('-').reverse().join('/')}. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em ${horario} (Brasília).</p></header>
-<section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos 3 bots, começando com US$ 3.000 nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
+<header><h1>Diário da Demo</h1><p class="sub">Os ${BOTS.length} bots operando ao vivo com dinheiro de mentira desde ${e.inicio.split('-').reverse().join('/')}. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em ${horario} (Brasília).</p></header>
+<section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos ${BOTS.length} bots, começando com ${us(total0)} nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
 <div class="resp">
-  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">50% / 30% / 20% conforme os últimos 3 meses</span></div><div class="v ${cls(e.cenarios.equipe - total0)}">${us(e.cenarios.equipe, 2)}</div><div class="${cls(e.cenarios.equipe - total0)}">${sinal(e.cenarios.equipe - total0)}</div></div>
+  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">40% / 30% / 20% / 10% conforme os últimos 3 meses</span></div><div class="v ${cls(e.cenarios.equipe - total0)}">${us(e.cenarios.equipe, 2)}</div><div class="${cls(e.cenarios.equipe - total0)}">${sinal(e.cenarios.equipe - total0)}</div></div>
   <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v ${cls(total - total0)}">${us(total, 2)}</div><div class="${cls(total - total0)}">${sinal(total - total0)}</div></div>
   <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v ${cls(guardar - POR_BOT)}">${us(guardar * BOTS.length, 2)}</div><div class="${cls(guardar - POR_BOT)}">${sinal((guardar - POR_BOT) * BOTS.length)}</div></div>
 </div>

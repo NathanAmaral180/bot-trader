@@ -138,6 +138,52 @@
           "ultimaVela": 1795996800000
         }
       }
+    },
+    "leitor": {
+      "moedas": {
+        "BTCUSDT": {
+          "usdt": 166.66666666666666,
+          "moeda": 0,
+          "entrada": 0,
+          "topo": 0,
+          "ultimaVela": 1795996800000
+        },
+        "ETHUSDT": {
+          "usdt": 166.66666666666666,
+          "moeda": 0,
+          "entrada": 0,
+          "topo": 0,
+          "ultimaVela": 1795996800000
+        },
+        "SOLUSDT": {
+          "usdt": 166.66666666666666,
+          "moeda": 0,
+          "entrada": 0,
+          "topo": 0,
+          "ultimaVela": 1795996800000
+        },
+        "BNBUSDT": {
+          "usdt": 166.66666666666666,
+          "moeda": 0,
+          "entrada": 0,
+          "topo": 0,
+          "ultimaVela": 1795996800000
+        },
+        "XRPUSDT": {
+          "usdt": 166.66666666666666,
+          "moeda": 0,
+          "entrada": 0,
+          "topo": 0,
+          "ultimaVela": 1795996800000
+        },
+        "DOGEUSDT": {
+          "usdt": 166.66666666666666,
+          "moeda": 0,
+          "entrada": 0,
+          "topo": 0,
+          "ultimaVela": 1795996800000
+        }
+      }
     }
   },
   "operacoes": [],
@@ -147,9 +193,10 @@
       "surfista": 1000,
       "cruzador": 1000,
       "pechincheiro": 1000,
-      "guardar": 1015.27,
-      "equipe": 3000,
-      "sozinhos": 3000
+      "leitor": 1000,
+      "guardar": 1009.73,
+      "equipe": 4000,
+      "sozinhos": 4000
     }
   ],
   "precoInicial": {
@@ -160,14 +207,15 @@
     "XRPUSDT": 0.943,
     "DOGEUSDT": 0.05933
   },
-  "atualizadoEm": "2026-12-01T20:51:02.918Z",
   "cenarios": {
-    "equipe": 3000,
-    "sozinhos": 3000
+    "equipe": 4000,
+    "sozinhos": 4000
   },
   "ultimoValor": {
     "surfista": 1000,
     "cruzador": 1000,
-    "pechincheiro": 1000
-  }
+    "pechincheiro": 1000,
+    "leitor": 1000
+  },
+  "atualizadoEm": "2026-12-01T21:44:09.514Z"
 }

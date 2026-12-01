@@ -52,8 +52,9 @@ button.at { background: var(--lampada); color: var(--noite); border-color: var(-
 .linha-tempo input { flex: 1; accent-color: var(--lampada); min-width: 0; }
 .linha-tempo span { font: 500 12px var(--mono); color: var(--suave); white-space: nowrap; }
 
-.cartoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 860px) { .cartoes { grid-template-columns: 1fr; } }
+.cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1080px) { .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .cartoes { grid-template-columns: 1fr; } }
 .cartao { background: var(--painel); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; }
 .cartao::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c); }
 .cartao .topo { display: flex; align-items: center; gap: 10px; }
@@ -88,7 +89,7 @@ button.at { background: var(--lampada); color: var(--noite); border-color: var(-
   <header>
     <div>
       <h1>Escritório <span>dos Bots</span></h1>
-      <p class="sub" id="explica">Acompanhe os 3 robôs indo de sala em sala para estudar, escolher uma regra e operar cada mês. Tudo o que eles leem e pensam vem dos dados reais do estudo.</p>
+      <p class="sub" id="explica">Acompanhe os 4 robôs indo de sala em sala para estudar, escolher uma regra e operar cada mês. Tudo o que eles leem e pensam vem dos dados reais do estudo.</p>
     </div>
     <div class="mes" id="mesTxt">carregando…</div>
   </header>
@@ -109,14 +110,14 @@ button.at { background: var(--lampada); color: var(--noite); border-color: var(-
     <section class="bloco">
       <h2>As salas do escritório</h2>
       <ul class="salas">
-        <li><b>Arquivo de preços</b><span>Leem o último ano de preços reais das 6 moedas. O gráfico na parede é o de verdade.</span></li>
-        <li><b>Biblioteca</b><span>Cada regra veio de um trader ou autor real. A dos bots é uma variação desse método clássico.</span></li>
+        <li><b>Arquivo de preços</b><span>Leem o último ano de preços reais das 6 moedas. O Leitor lê o Índice de Medo e Ganância, que mostra o humor das pessoas. Os gráficos na parede são de verdade.</span></li>
+        <li><b>Biblioteca</b><span>8 métodos de livros e autores reais (Tartarugas, Momentum, MACD, RSI, Bollinger, velas japonesas…). Cada bot testa variações dos livros do seu caminho.</span></li>
         <li><b>Laboratório</b><span>Testam centenas de variações no passado. O gráfico mostra quantas dariam lucro e qual venceu.</span></li>
         <li><b>Mural dos erros</b><span>As piores operações que a regra escolhida teria feito no último ano.</span></li>
         <li><b>Sala de reunião</b><span>Comparam os resultados dos últimos 3 meses e decidem quem fica com mais dinheiro.</span></li>
         <li><b>Mesa de operações</b><span>Usam a regra no mês seguinte, sem conhecer o futuro, e veem o resultado.</span></li>
       </ul>
-      <p class="aviso" style="margin-top:14px">Os bots não leem notícias nem estudam pessoas: eles só usam preços e regras. Dinheiro de mentira.</p>
+      <p class="aviso" style="margin-top:14px">Os bots não leem notícias: usam preços, o humor das pessoas (Índice de Medo e Ganância) e regras de livros. Dinheiro de mentira.</p>
     </section>
   </div>
 </div>
@@ -129,13 +130,20 @@ const BOTS = [
   { id: 'surfista', nome: 'Surfista', cor: '#ff8a4c', esc: '#b4501d', claro: '#ffd2b8', familia: 'rompimento' },
   { id: 'cruzador', nome: 'Cruzador', cor: '#4cc3ff', esc: '#1b77a8', claro: '#c4ecff', familia: 'medias' },
   { id: 'pechincheiro', nome: 'Pechincheiro', cor: '#b78cff', esc: '#6b3fc0', claro: '#e6d8ff', familia: 'reversao' },
+  { id: 'leitor', nome: 'Leitor', cor: '#ff7eb6', esc: '#b0386f', claro: '#ffd3e6', familia: 'humor' },
 ];
 const MOEDAS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE'];
 const CLASSICO = {
   rompimento: { livro: 'Regra das Tartarugas', autor: 'Richard Dennis, 1983', ideia: 'comprar quando o preço rompe a máxima dos últimos dias e seguir a onda' },
+  momentum: { livro: 'Momentum de série temporal', autor: 'Moskowitz, Ooi e Pedersen, 2012', ideia: 'ficar comprado enquanto o preço está acima de onde estava semanas atrás' },
   medias: { livro: 'Cruzamento de médias', autor: 'um dos métodos mais antigos da análise técnica', ideia: 'comprar quando a média curta do preço passa por cima da longa' },
+  macd: { livro: 'MACD', autor: 'Gerald Appel, fim dos anos 1970', ideia: 'comprar quando a força da alta passa a crescer mais rápido que a média dela' },
   reversao: { livro: 'Índice de Força Relativa (RSI)', autor: 'J. Welles Wilder, 1978', ideia: 'medir se uma queda foi forte demais e comprar na volta' },
+  bollinger: { livro: 'Bandas de Bollinger', autor: 'John Bollinger, anos 1980', ideia: 'comprar quando o preço sai muito abaixo do normal e volta para a faixa' },
+  velas: { livro: 'Padrões de velas japonesas', autor: 'Steve Nison, 1991', ideia: 'comprar quando aparece um desenho de vela que costuma marcar o fim de uma queda' },
+  humor: { livro: 'Índice de Medo e Ganância', autor: 'inspirado em Warren Buffett: “ter medo quando os outros são gananciosos”', ideia: 'comprar quando a maioria está com medo e vender na euforia' },
 };
+const rotuloHumor = (v) => v <= 25 ? 'medo extremo' : v < 45 ? 'medo' : v <= 55 ? 'neutro' : v < 75 ? 'ganância' : 'euforia';
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const mes = (d) => `${MESES[+d.slice(5, 7) - 1]}/${d.slice(2, 4)}`;
 const us = (n) => 'US$ ' + Math.round(n).toLocaleString('pt-BR');
@@ -161,14 +169,15 @@ const SALAS = {
 };
 const vagas = (sala, xs) => xs.map((dx) => ({ x: C[SALAS[sala].col] + dx, y: SALAS[sala].andar.pe }));
 const POS = {
-  arquivo: vagas('arquivo', [70, 166, 262]),
-  biblioteca: vagas('biblioteca', [88, 166, 244]),
-  lab: vagas('lab', [76, 166, 256]),
-  erros: vagas('erros', [76, 166, 256]),
-  reuniao: vagas('reuniao', [96, 166, 236]).map((p) => ({ ...p, y: p.y - 22 })),
-  operacoes: vagas('operacoes', [70, 166, 262]),
+  arquivo: vagas('arquivo', [62, 134, 206, 278]),
+  biblioteca: vagas('biblioteca', [70, 134, 198, 262]),
+  lab: vagas('lab', [56, 130, 204, 278]),
+  erros: vagas('erros', [62, 130, 198, 266]),
+  reuniao: vagas('reuniao', [80, 138, 196, 254]).map((p) => ({ ...p, y: p.y - 22 })),
+  operacoes: vagas('operacoes', [52, 128, 204, 280]),
 };
-const ELEV_E = [64, 90, 116], ELEV_D = [1164, 1190, 1216];
+const ELEV_E = [60, 78, 96, 114], ELEV_D = [1160, 1178, 1196, 1214];
+const LAB_X = [56, 130, 204, 278], MURAL_X = [62, 130, 198, 266], MESA_X = [52, 128, 204, 280];
 
 // Roteiro de um mês (segundos na velocidade 1x)
 const ROTEIRO = [
@@ -279,7 +288,7 @@ const moveis = {
   },
   lab(g, x, a) {
     rr(g, x + 14, a.pe - 92, CW - 28, 14, 4, '#d8dee8'); g.fillStyle = '#9aa6b8'; g.fillRect(x + 14, a.pe - 80, CW - 28, 3);
-    for (const dx of [76, 166, 256]) { rr(g, x + dx - 52, a.y0 + 52, 104, 88, 8, '#0c1220'); rr(g, x + dx - 47, a.y0 + 57, 94, 78, 5, '#0f1a2a'); g.fillStyle = '#0c1220'; g.fillRect(x + dx - 3, a.y0 + 140, 6, a.pe - 92 - a.y0 - 140); }
+    for (const dx of LAB_X) { rr(g, x + dx - 34, a.y0 + 52, 68, 88, 8, '#0c1220'); rr(g, x + dx - 30, a.y0 + 57, 60, 78, 5, '#0f1a2a'); g.fillStyle = '#0c1220'; g.fillRect(x + dx - 3, a.y0 + 140, 6, a.pe - 92 - a.y0 - 140); }
     for (const [fx, c] of [[x + 26, '#4fd1a1'], [x + CW - 36, '#ff8a4c']]) { rr(g, fx, a.pe - 118, 12, 26, 4, 'rgba(255,255,255,.25)'); rr(g, fx + 1, a.pe - 106, 10, 13, 3, c); }
   },
   erros(g, x, a, cx) {
@@ -366,10 +375,14 @@ function pensamento(b, i, f, p, ps) {
   const de = mes(ini.toISOString());
   switch (f) {
     case 'arquivo': {
+      if (b.id === 'leitor') {
+        const hu = p.humorAno;
+        return hu ? `Lendo o <b>humor das pessoas</b> de ${de} até ${ate}: média <b>${hu.media}</b> (${rotuloHumor(hu.media)}), ${hu.medoExtremo} dias de medo extremo e ${hu.euforia} de euforia.` : 'Lendo o humor das pessoas no último ano.';
+      }
       const m = MOEDAS[(i * 2 + idx) % 6], am = p.anoMercado?.[m];
       return am ? `Lendo <b>${m}</b> de ${de} até ${ate}: foi de ${preco(am.de)} para ${preco(am.ate)} (<b>${pct(am.pct)}</b>).` : `Lendo os preços de ${m} de ${de} até ${ate}.`;
     }
-    case 'biblioteca': { const c = CLASSICO[b.familia]; return `Relendo <b>${c.livro}</b> (${c.autor}): ${c.ideia}. Vou testar ${e?.testadas ?? 'várias'} variações disso.`; }
+    case 'biblioteca': { const c = CLASSICO[info.config?.estrategia || b.familia]; return `Lendo <b>${c.livro}</b> (${c.autor}): ${c.ideia}. Tenho ${e?.testadas ?? 'várias'} regras para testar.`; }
     case 'lab':
       if (!e) return 'Nenhuma regra funcionou bem o bastante no último ano. Vou ficar parado este mês.';
       return `Testei <b>${e.testadas}</b> regras: só <b>${e.lucrativas}</b> dariam lucro. Escolhi a que daria <b>${pct(info.treino.lucro)}</b>${e.quase ? `; quase fiquei com outra (${pct(e.quase.lucro)})` : ''}.`;
@@ -405,7 +418,7 @@ function estadoDe(b, f, k, p) {
 
 // posição de cada robô na fase atual
 function posicao(i, f, k) {
-  const T = TOPO.pe, B = BAIXO.pe, enc = .62;
+  const T = TOPO.pe, B = BAIXO.pe, enc = .5;
   const anda = (a, b, sa = 1, sb = 1) => { const q = ease(k); return { x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q), s: lerp(sa, sb, k < .3 ? 0 : (k - .3) / .7) }; };
   const P = (lista) => lista[i];
   switch (f) {
@@ -450,7 +463,9 @@ function cabine(x, pe, frente) {
 function telaArquivo(p, f, k) {
   const g = ctx, s = SALAS.arquivo, cx = C[0] + CW / 2, x0 = cx - 92, y0 = TOPO.y0 + 60, w = 184, h = 100;
   const ativo = f === 'arquivo';
-  const m = MOEDAS[(Math.floor(Math.max(0, k) * 3) * 2 + idx) % 6];
+  const quem = Math.min(BOTS.length - 1, Math.floor(Math.max(0, k) * BOTS.length));
+  if (ativo && BOTS[quem].id === 'leitor') return telaHumor(p, x0, y0, w, h, (k * BOTS.length) % 1);
+  const m = MOEDAS[(quem * 2 + idx) % 6];
   g.save(); g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#ffc857'; g.fillText(ativo ? `${m}/USD · último ano` : 'PREÇOS', x0 + 2, y0 + 8); g.restore();
   const dados = velas[m];
   if (!dados?.length) { g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x0, y0 + 60, w, 2); return; }
@@ -460,13 +475,28 @@ function telaArquivo(p, f, k) {
   if (!sem.length) return;
   const lo = Math.min(...sem.map((v) => v.l)), hi = Math.max(...sem.map((v) => v.h));
   const yv = (v) => y0 + 16 + (1 - (v - lo) / (hi - lo || 1)) * (h - 20);
-  const n = ativo ? Math.max(1, Math.round(sem.length * Math.min(1, (k % (1 / 3)) * 3 * 1.3))) : sem.length;
+  const n = ativo ? Math.max(1, Math.round(sem.length * Math.min(1, ((k * BOTS.length) % 1) * 1.3))) : sem.length;
   const bw = w / sem.length;
   for (let i = 0; i < n; i++) {
     const v = sem[i], cor = v.c >= v.o ? '#4fd1a1' : '#ff6b6b', xx = x0 + i * bw + bw / 2;
     g.fillStyle = cor; g.fillRect(xx - .6, yv(v.h), 1.2, yv(v.l) - yv(v.h));
     g.fillRect(xx - bw * .32, Math.min(yv(v.o), yv(v.c)), bw * .64, Math.max(1, Math.abs(yv(v.o) - yv(v.c))));
   }
+}
+function telaHumor(p, x0, y0, w, h, k) {
+  const g = ctx;
+  g.save(); g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#ff7eb6'; g.fillText('HUMOR DAS PESSOAS · último ano', x0 + 2, y0 + 8); g.restore();
+  const fim = p.inicio, ini = new Date(new Date(p.inicio + 'T00:00:00Z').getTime() - 365 * 864e5).toISOString().slice(0, 10);
+  const serie = (prog.humor || []).filter(([d]) => d >= ini && d < fim);
+  if (serie.length < 2) return;
+  const yv = (v) => y0 + 16 + (1 - v / 100) * (h - 20);
+  g.fillStyle = 'rgba(255,107,107,.16)'; g.fillRect(x0, yv(25), w, yv(0) - yv(25));
+  g.fillStyle = 'rgba(79,209,161,.16)'; g.fillRect(x0, yv(100), w, yv(75) - yv(100));
+  const n = Math.max(2, Math.round(serie.length * Math.min(1, k * 1.3)));
+  g.strokeStyle = '#ff7eb6'; g.lineWidth = 1.6; g.beginPath();
+  for (let i = 0; i < n; i++) { const xx = x0 + (i / (serie.length - 1)) * w, yy = yv(serie[i][1]); if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
+  g.stroke();
+  g.save(); g.font = '600 9px "Figtree"'; g.fillStyle = '#ff9b9b'; g.fillText('medo', x0 + w - 24, yv(7)); g.fillStyle = '#7fe0b8'; g.fillText('euforia', x0 + w - 34, yv(90)); g.restore();
 }
 function ledsArquivo() {
   const g = ctx;
@@ -479,7 +509,7 @@ function ledsArquivo() {
 function telasLab(p, f, k, depois) {
   const g = ctx;
   BOTS.forEach((b, i) => {
-    const e = p.bots[b.id].estudo, cx = C[2] + [76, 166, 256][i], x0 = cx - 42, y0 = TOPO.y0 + 62, w = 84, h = 60;
+    const e = p.bots[b.id]?.estudo, cx = C[2] + LAB_X[i], x0 = cx - 27, y0 = TOPO.y0 + 62, w = 54, h = 60;
     if (!e) return;
     const frac = f === 'lab' ? Math.min(1, k / .66) : depois ? 1 : 0;
     const max = Math.max(...e.hist);
@@ -499,14 +529,14 @@ function telasLab(p, f, k, depois) {
 function muralErros(p, depois) {
   const g = ctx;
   BOTS.forEach((b, i) => {
-    const e = p.bots[b.id].estudo, cx = C[2] + [76, 166, 256][i];
+    const e = p.bots[b.id]?.estudo, cx = C[2] + MURAL_X[i];
     if (!e || !depois) return;
     e.piores.forEach((o, j) => {
-      const x = cx - 38, y = BAIXO.y0 + 60 + j * 48, inc = (i + j) % 2 ? .04 : -.04;
-      g.save(); g.translate(x + 38, y + 20); g.rotate(inc); g.translate(-38, -20);
-      rr(g, 0, 0, 76, 40, 3, '#fff3b0'); circ(g, 38, 3, 4, b.cor);
-      g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#9b2c2c'; g.fillText(pct(o.res), 6, 22);
-      g.font = '500 10px "Figtree"'; g.fillStyle = '#4a3a20'; g.fillText(`${o.par} · ${mes(o.data)}`, 6, 34);
+      const x = cx - 31, y = BAIXO.y0 + 60 + j * 48, inc = (i + j) % 2 ? .04 : -.04;
+      g.save(); g.translate(x + 31, y + 20); g.rotate(inc); g.translate(-31, -20);
+      rr(g, 0, 0, 62, 40, 3, '#fff3b0'); circ(g, 31, 3, 4, b.cor);
+      g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#9b2c2c'; g.fillText(pct(o.res), 5, 22);
+      g.font = '500 9.5px "Figtree"'; g.fillStyle = '#4a3a20'; g.fillText(`${o.par} · ${mes(o.data)}`, 5, 34);
       g.restore();
     });
   });
@@ -516,10 +546,10 @@ function quadroReuniao(din, pesos, lider) {
   g.save(); g.font = '700 11px "Figtree"'; g.fillStyle = '#4a5468'; g.fillText('DINHEIRO DE CADA UM', x0, y0); g.restore();
   const max = Math.max(...BOTS.map((b) => din[b.id]), 1000) * 1.05;
   BOTS.forEach((b, i) => {
-    const y = y0 + 12 + i * 34, w = (din[b.id] / max) * 140;
-    rr(g, x0, y, Math.max(6, w), 18, 9, b.cor);
+    const y = y0 + 10 + i * 26, w = (din[b.id] / max) * 130;
+    rr(g, x0, y, Math.max(6, w), 16, 8, b.cor);
     g.save(); g.font = '700 11px "JetBrains Mono"'; g.fillStyle = '#1c2333';
-    g.fillText(`${us(din[b.id])} · ${Math.round(pesos[b.id] * 100)}%`, x0 + Math.max(6, w) + 6, y + 13); g.restore();
+    g.fillText(`${us(din[b.id])} · ${Math.round(pesos[b.id] * 100)}%`, x0 + Math.max(6, w) + 6, y + 12); g.restore();
     if (lider === b.id) { g.fillStyle = '#e0a52e'; g.beginPath(); g.moveTo(x0 - 16, y + 14); g.lineTo(x0 - 16, y + 4); g.lineTo(x0 - 11, y + 9); g.lineTo(x0 - 7, y + 2); g.lineTo(x0 - 3, y + 9); g.lineTo(x0 + 2 - 4, y + 4); g.lineTo(x0 - 2, y + 14); g.closePath(); g.fill(); }
   });
 }
@@ -533,14 +563,14 @@ function mesaReuniao() {
 function mesasOperacao(p, f, k, din) {
   const g = ctx;
   BOTS.forEach((b, i) => {
-    const cx = C[0] + [70, 166, 262][i], y = BAIXO.pe - 34;
-    rr(g, cx - 40, y, 80, 10, 3, '#8a5c3e'); g.fillStyle = '#5e3e2b'; g.fillRect(cx - 36, y + 10, 6, 28); g.fillRect(cx + 30, y + 10, 6, 28);
-    rr(g, cx + 6, y - 46, 46, 34, 4, '#0c1220'); rr(g, cx + 9, y - 43, 40, 28, 2, '#0f1a2a'); g.fillStyle = '#0c1220'; g.fillRect(cx + 27, y - 12, 4, 12);
+    const cx = C[0] + MESA_X[i], y = BAIXO.pe - 34;
+    rr(g, cx - 31, y, 62, 10, 3, '#8a5c3e'); g.fillStyle = '#5e3e2b'; g.fillRect(cx - 27, y + 10, 5, 28); g.fillRect(cx + 22, y + 10, 5, 28);
+    rr(g, cx + 2, y - 42, 36, 30, 4, '#0c1220'); rr(g, cx + 4, y - 40, 32, 26, 2, '#0f1a2a'); g.fillStyle = '#0c1220'; g.fillRect(cx + 18, y - 12, 4, 12);
     const info = p?.bots[b.id];
     g.save(); g.font = '700 10px "JetBrains Mono"';
-    if (f === 'operar') { const d = Math.max(1, Math.round(30 * k)); g.fillStyle = b.cor; g.fillText(`dia ${d}`, cx + 12, y - 30); g.fillRect(cx + 12, y - 24, 34 * k, 4); }
-    else if (f === 'resultado' && info) { g.fillStyle = info.lucro >= 0 ? '#4fd1a1' : '#ff6b6b'; g.fillText(pct(info.lucro), cx + 12, y - 25); }
-    else if (modo === 'vivo') { g.fillStyle = b.cor; for (let j = 0; j < 30; j++) g.fillRect(cx + 11 + j, y - 26 + Math.sin((j + t * 6 + i * 9) / 4) * 5, 1, 1.5); }
+    if (f === 'operar') { const d = Math.max(1, Math.round(30 * k)); g.fillStyle = b.cor; g.fillText(`dia ${d}`, cx + 6, y - 28); g.fillRect(cx + 6, y - 22, 26 * k, 4); }
+    else if (f === 'resultado' && info) { g.fillStyle = info.lucro >= 0 ? '#4fd1a1' : '#ff6b6b'; g.font = '700 9px "JetBrains Mono"'; g.fillText(pct(info.lucro), cx + 5, y - 24); }
+    else if (modo === 'vivo') { g.fillStyle = b.cor; for (let j = 0; j < 26; j++) g.fillRect(cx + 7 + j, y - 26 + Math.sin((j + t * 6 + i * 9) / 4) * 5, 1, 1.5); }
     g.restore();
   });
 }
@@ -603,7 +633,7 @@ function frameReplay() {
 
   const cab = cabines();
   cabine(POCO_E, cab.e, false); cabine(POCO_D, cab.d, false);
-  const falante = ['arquivo', 'biblioteca', 'lab', 'erros', 'reuniao', 'resultado'].includes(f) ? Math.min(2, Math.floor(k * 3)) : -1;
+  const falante = ['arquivo', 'biblioteca', 'lab', 'erros', 'reuniao', 'resultado'].includes(f) ? Math.min(BOTS.length - 1, Math.floor(k * BOTS.length)) : -1;
   BOTS.forEach((b, i) => {
     const pos = posicao(i, f, k), est = estadoDe(b, f, k, p);
     robo(b, pos.x, pos.y, pos.s, est, t + i * .7, { coroa: (depoisDe('irReuniao') ? p.lider : ps[idx - 1]?.lider) === b.id });
@@ -634,13 +664,14 @@ function frameVivo() {
   quadroReuniao(din, prog?.pesosAtuais || { surfista: 1 / 3, cruzador: 1 / 3, pechincheiro: 1 / 3 }, lider);
   $('mesTxt').textContent = `Ao vivo · ${vivo.quando.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
   cabine(POCO_E, BAIXO.pe, false); cabine(POCO_D, TOPO.pe, false);
-  const falante = Math.floor(t / 4) % 3;
+  const falante = Math.floor(t / 4) % BOTS.length;
   BOTS.forEach((b, i) => {
     const comprados = Object.entries(c.bots[b.id].moedas).filter(([, m]) => m.moeda > 0).map(([p]) => p.replace('USDT', ''));
     const pos = POS.operacoes[i];
     robo(b, pos.x, pos.y, 1, comprados.length ? 'digitar' : 'pensar', t + i, { coroa: lider === b.id });
     const olhando = MOEDAS[(Math.floor(t / 4) + i * 2) % 6];
-    const pens = comprados.length ? `Tenho <b>${comprados.join(', ')}</b> na carteira. Vigio a hora de vender.` : `Olhando <b>${olhando}</b>${precos[olhando] ? ` a ${preco(precos[olhando])}` : ''}. Minha regra ainda não deu sinal de compra.`;
+    const hoje = prog?.humor?.at(-1)?.[1];
+    const pens = comprados.length ? `Tenho <b>${comprados.join(', ')}</b> na carteira. Vigio a hora de vender.` : b.id === 'leitor' && hoje != null ? `O humor das pessoas está em <b>${hoje}</b> (${rotuloHumor(hoje)}). Minha regra ainda não deu sinal de compra.` : `Olhando <b>${olhando}</b>${precos[olhando] ? ` a ${preco(precos[olhando])}` : ''}. Minha regra ainda não deu sinal de compra.`;
     balao(b, falante === i ? pens : '…', pos.x, pos.y - 128, falante !== i);
     $('onde-' + b.id).textContent = 'Operações';
     $('pen-' + b.id).innerHTML = pens;
@@ -698,8 +729,8 @@ function mudarModo(m) {
   $('modoReplay').classList.toggle('at', m === 'replay'); $('modoVivo').classList.toggle('at', m === 'vivo');
   $('ltWrap').hidden = $('vels').hidden = $('play').hidden = m === 'vivo';
   $('explica').textContent = m === 'vivo'
-    ? 'Os 3 robôs agora, na demo ao vivo com dinheiro de mentira. Preços atualizados a cada 30 segundos.'
-    : 'Acompanhe os 3 robôs indo de sala em sala para estudar, escolher uma regra e operar cada mês. Tudo o que eles leem e pensam vem dos dados reais do estudo.';
+    ? 'Os 4 robôs agora, na demo ao vivo com dinheiro de mentira. Preços atualizados a cada 30 segundos.'
+    : 'Acompanhe os 4 robôs indo de sala em sala para estudar, escolher uma regra e operar cada mês. Tudo o que eles leem e pensam vem dos dados reais do estudo.';
   if (m === 'vivo') carregarVivo();
 }
 $('modoReplay').addEventListener('click', () => mudarModo('replay'));

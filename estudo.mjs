@@ -1,8 +1,8 @@
 // Estudo da equipe de bots (aprendizado contínuo, sem ver o futuro).
 //
-// São 3 bots, cada um com um caminho (família de estratégia) diferente. Todo mês:
+// São 4 bots, cada um com um caminho (família de estratégia) diferente. Todo mês:
 //  1. Cada bot estuda os 365 dias anteriores e escolhe a melhor regra DENTRO do seu caminho.
-//  2. A equipe divide o dinheiro: quem foi melhor nos últimos 3 meses recebe 50%, o 2º 30%, o 3º 20%.
+//  2. A equipe divide o dinheiro: quem foi melhor nos últimos 3 meses recebe 40%, o 2º 30%, o 3º 20%, o 4º 10%.
 //     Assim o caminho que está dando certo "puxa" mais dinheiro, mas nenhum bot para de explorar.
 //  3. Todos operam o mês seguinte sem conhecer o futuro. Depois avança um mês e repete.
 //
@@ -11,10 +11,14 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOEDAS, BOTS, PESOS, buscarVelas, simular, nota, combinacoes, descrever, chave } from './estrategia.mjs';
+import { MOEDAS, BOTS, PESOS, LIVROS, buscarVelas, buscarHumor, anexarHumor, simular, nota, combinacoes, descrever, chave } from './estrategia.mjs';
 
 const PASTA = dirname(fileURLToPath(import.meta.url));
 const ARQ = join(PASTA, 'progresso.json');
+const VERS = join(PASTA, 'versoes.json');
+// Cada mudança grande nos bots vira uma "versão", para comparar se melhorou ou piorou
+const VERSAO = { id: 'v2', nome: '4 bots, 8 livros',
+  descricao: 'Entrou o Leitor (Índice de Medo e Ganância). Surfista ganhou Momentum, Cruzador ganhou MACD, Pechincheiro ganhou Bandas de Bollinger e padrões de velas.' };
 const PAG = join(PASTA, 'evolucao.html');
 const JANELA = +(process.env.JANELA || 3);
 const DIA = 86400000, TREINO = 365, TESTE = 30, AQUEC = 200, HISTORICO = 2200, INICIAL = 1000;
@@ -32,11 +36,12 @@ function calcularPesos(ultimos) {
 async function main() {
   const t0 = Date.now();
   const series = {};
-  for (const par of MOEDAS) series[par] = (await buscarVelas(par, HISTORICO)).fechadas;
+  const humor = await buscarHumor();
+  for (const par of MOEDAS) series[par] = anexarHumor((await buscarVelas(par, HISTORICO)).fechadas, humor);
   const indice = Object.fromEntries(MOEDAS.map((p) => [p, new Map(series[p].map((v, i) => [v.t, i]))]));
   const btc = series.BTCUSDT;
   const todas = combinacoes();
-  const listaDe = Object.fromEntries(BOTS.map((b) => [b.id, todas.filter((c) => c.estrategia === b.familia)]));
+  const listaDe = Object.fromEntries(BOTS.map((b) => [b.id, todas.filter((c) => b.familias.includes(c.estrategia))]));
 
   const moedasNo = (ini, fim) => MOEDAS.map((par) => {
     const a = indice[par].get(ini), b = indice[par].get(fim);
@@ -125,9 +130,13 @@ async function main() {
     const vencedor = BOTS.reduce((m, b) => (bots[b.id].lucro > bots[m.id].lucro ? b : m)).id;
     const lider = Object.entries(pesos).sort((a, b) => b[1] - a[1])[0][0];
     // como cada moeda foi no ano estudado (para os pensamentos no arquivo de preços)
+    // humor das pessoas no ano estudado (Índice de Medo e Ganância)
+    const fgAno = series.BTCUSDT.filter((v) => v.t >= inicio - TREINO * DIA && v.t < inicio && v.fg != null).map((v) => v.fg);
+    const humorAno = fgAno.length ? { media: Math.round(fgAno.reduce((a, b) => a + b, 0) / fgAno.length),
+      medoExtremo: fgAno.filter((x) => x <= 25).length, euforia: fgAno.filter((x) => x >= 75).length, dias: fgAno.length } : null;
     const anoMercado = Object.fromEntries(moedasNo(inicio - TREINO * DIA, inicio).map((m) => [m.par.replace('USDT', ''),
       { de: series[m.par][m.a].close, ate: series[m.par][m.b].close, pct: +((series[m.par][m.b].close / series[m.par][m.a].close - 1) * 100).toFixed(1) }]));
-    passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, anoMercado, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
+    passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, anoMercado, humorAno, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
       equipe: +equipeLucro.toFixed(2), ganhoEquipe: +(din.equipe - antes).toFixed(2), mercado: +hold.toFixed(2),
       dinheiro: Object.fromEntries(Object.entries(din).map(([k, v]) => [k, +v.toFixed(2)])) });
   }
@@ -145,7 +154,19 @@ async function main() {
   diario.push({ data: data(hoje), pesos: pesosAtuais, bots: Object.fromEntries(BOTS.map((b) => [b.id, atuais[b.id].descricao])) });
 
   const progresso = { geradoEm: new Date().toISOString(), combinacoesTestadas: todas.length,
-    atuais, pesosAtuais, passos, diario };
+    atuais, pesosAtuais, passos, diario,
+    // humor diário desde um ano antes do primeiro mês estudado (para o gráfico do Leitor no Escritório)
+    humor: series.BTCUSDT.filter((v) => v.fg != null && v.t >= new Date(passos[0].inicio).getTime() - TREINO * DIA).map((v) => [data(v.t), v.fg]) };
+  // registra o resultado desta versão
+  const versoes = existsSync(VERS) ? JSON.parse(readFileSync(VERS, 'utf8')) : [];
+  const dFim = passos.at(-1).dinheiro;
+  let pico = INICIAL, qEq = 0; for (const p of passos) { pico = Math.max(pico, p.dinheiro.equipe); qEq = Math.max(qEq, 1 - p.dinheiro.equipe / pico); }
+  const minha = { ...VERSAO, data: (versoes.find((v) => v.id === VERSAO.id)?.data) || data(Date.now()), regras: todas.length, meses: passos.length,
+    dinheiro: { equipe: dFim.equipe, sozinhos: dFim.sozinhos, ...Object.fromEntries(BOTS.map((b) => [b.id, dFim[b.id]])) }, quedaEquipe: +(qEq * 100).toFixed(1) };
+  const iv = versoes.findIndex((v) => v.id === VERSAO.id);
+  if (iv >= 0) versoes[iv] = minha; else versoes.push(minha);
+  writeFileSync(VERS, JSON.stringify(versoes, null, 1));
+  progresso.versoes = versoes;
   writeFileSync(ARQ, JSON.stringify(progresso, null, 1));
   writeFileSync(PAG, pagina(progresso));
 
@@ -201,6 +222,20 @@ function grafico(ps) {
   ${series.map((s) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.dinheiro[s.k]).toFixed(1)}`).join('')}" fill="none" stroke="${s.cor}" stroke-width="${s.larg}"${s.tr ? ` stroke-dasharray="${s.tr}"` : ''} stroke-linejoin="round"/>`).join('')}
   ${rot.map((r) => `<text x="${W - m.r + 8}" y="${r.y + 4}" class="rot" fill="${r.cor}">${r.nome} ${us(r.v)}</text>`).join('')}
   </svg>`;
+}
+
+function secaoVersoes(vs) {
+  if (vs.length < 2) return '';
+  const nomes = Object.fromEntries(BOTS.map((b) => [b.id, b.nome]));
+  const melhor = (v) => Object.entries(v.dinheiro).filter(([k]) => nomes[k]).sort((a, b) => b[1] - a[1])[0];
+  const linhas = vs.map((v) => { const m = melhor(v); return `<tr><td><strong>${v.nome}</strong><br><span class="mudo" style="white-space:normal">${v.descricao}</span></td>
+    <td>${v.regras.toLocaleString('pt-BR')}</td><td class="${cls(v.dinheiro.equipe - INICIAL)}">${us(v.dinheiro.equipe)}</td>
+    <td class="${cls(v.dinheiro.sozinhos - INICIAL)}">${us(v.dinheiro.sozinhos)}</td><td>${nomes[m[0]]} (${us(m[1])})</td><td class="neg">−${v.quedaEquipe.toLocaleString('pt-BR')}%</td></tr>`; }).join('');
+  const [a, b] = vs.slice(-2), dif = b.dinheiro.equipe - a.dinheiro.equipe;
+  return `<section class="b"><h2>As versões dos bots</h2>
+  <p class="sub">Toda vez que os bots ganham coisas novas para estudar, o estudo inteiro roda de novo. Assim dá para ver se a mudança ajudou de verdade.</p>
+  <div class="t"><table><thead><tr><th>Versão</th><th>Regras</th><th>Equipe</th><th>Cada um por si</th><th>Melhor bot</th><th>Pior queda da equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <p class="frase" style="margin-top:12px">${dif >= 0 ? `A versão nova rendeu ${us(dif)} a mais para a equipe.` : `A versão nova rendeu ${us(-dif)} a menos para a equipe. Mais opções nem sempre ajudam: alguns bots passaram a escolher regras que brilharam no ano anterior e falharam no mês seguinte.`}</p></section>`;
 }
 
 function pagina(pr) {
@@ -294,7 +329,7 @@ h1{font:800 26px Sora,sans-serif;margin:0;letter-spacing:-.01em}h2{font:700 18px
 .br-trilho{position:relative;height:14px;background:#0f1419;border-radius:4px}.br-meio{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#3a4654}
 .br-val{position:absolute;top:0;bottom:0;border-radius:3px}
 /* bots */
-.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:860px){.bots{grid-template-columns:1fr}}
+.bots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1000px){.bots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.bots{grid-template-columns:1fr}}
 .bot{background:var(--painel);border:1px solid var(--linha);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .bot-topo{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pos-n{font:800 15px Sora,sans-serif;color:var(--c)}
 .peso{margin-left:auto;font:600 12px 'IBM Plex Mono',monospace;color:var(--c)}
@@ -340,14 +375,16 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 
 <section class="b">
   <h2>Qual é o melhor jeito de dividir o dinheiro?</h2>
-  <p class="sub">Os mesmos 3 bots, com as mesmas regras, rodando em dois cenários ao mesmo tempo. Só muda quem fica com o dinheiro.</p>
+  <p class="sub">Os mesmos ${BOTS.length} bots, com as mesmas regras, rodando em dois cenários ao mesmo tempo. Só muda quem fica com o dinheiro.</p>
   <div class="cens">
-    ${cenario('equipe', 'Dar mais para quem vai melhor', 'Todo mês o melhor dos últimos 3 meses recebe 50%, o 2º 30% e o 3º 20%.', qEq)}
-    ${cenario('sozinhos', 'Cada um por si', 'Cada bot recebe US$ 333 no começo e se vira com isso, sem nunca trocar dinheiro.', qSo)}
+    ${cenario('equipe', 'Dar mais para quem vai melhor', 'Todo mês o melhor dos últimos 3 meses recebe 40%, o 2º 30%, o 3º 20% e o 4º 10%.', qEq)}
+    ${cenario('sozinhos', 'Cada um por si', `Cada bot recebe ${us(INICIAL / BOTS.length)} no começo e se vira com isso, sem nunca trocar dinheiro.`, qSo)}
   </div>
   <p class="frase" style="margin-top:14px">${textoCen}</p>
   <p class="sub">Esse placar não tem fim: todo mês entra mais um mês no estudo e os dois cenários continuam correndo.</p>
 </section>
+
+${secaoVersoes(pr.versoes || [])}
 
 <section class="b">
   <h2>Ele está evoluindo?</h2>
@@ -364,7 +401,7 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 
 <section>
   <h2>A corrida dos bots</h2>
-  <p class="sub">Cada bot segue um caminho diferente e estuda sozinho para melhorar nele. Todo mês, quem foi melhor nos últimos 3 meses recebe 50% do dinheiro da equipe, o 2º recebe 30% e o 3º 20%. Assim o caminho que está dando certo puxa os outros, mas ninguém para de tentar.</p>
+  <p class="sub">Cada bot segue um caminho diferente e estuda sozinho para melhorar nele. Todo mês, quem foi melhor nos últimos 3 meses recebe 40% do dinheiro da equipe, o 2º 30%, o 3º 20% e o 4º 10%. Assim o caminho que está dando certo puxa os outros, mas ninguém para de tentar.</p>
   <div class="bots" style="margin-top:14px">${cards}</div>
 </section>
 
