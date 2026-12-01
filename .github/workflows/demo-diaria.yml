@@ -1,4 +1,4 @@
-﻿# Roda a demo do bot de hora em hora e reestuda o mercado uma vez por dia.
+# Roda a demo do bot de hora em hora e reestuda o mercado uma vez por dia.
 # Nenhuma ordem real é enviada: só dados públicos e dinheiro fictício.
 name: Demo diária do bot
 

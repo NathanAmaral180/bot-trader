@@ -1,21 +1,33 @@
-// Estudo de aprendizado contínuo (walk-forward).
-// O bot volta ao passado e, mês a mês: aprende com os 365 dias anteriores, escolhe a melhor
-// combinação, e opera o mês seguinte SEM conhecer o futuro. Depois avança um mês e reaprende.
-// Gera progresso.json (usado pela demo) e evolucao.html (página de evolução).
+// Estudo da equipe de bots (aprendizado contÃ­nuo, sem ver o futuro).
 //
-// Uso: node estudo.mjs
+// SÃ£o 3 bots, cada um com um caminho (famÃ­lia de estratÃ©gia) diferente. Todo mÃªs:
+//  1. Cada bot estuda os 365 dias anteriores e escolhe a melhor regra DENTRO do seu caminho.
+//  2. A equipe divide o dinheiro: quem foi melhor nos Ãºltimos 3 meses recebe 50%, o 2Âº 30%, o 3Âº 20%.
+//     Assim o caminho que estÃ¡ dando certo "puxa" mais dinheiro, mas nenhum bot para de explorar.
+//  3. Todos operam o mÃªs seguinte sem conhecer o futuro. Depois avanÃ§a um mÃªs e repete.
+//
+// Gera progresso.json (usado pela demo) e evolucao.html.  Uso: node estudo.mjs
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOEDAS, buscarVelas, simular, nota, combinacoes, FIXA, descrever, chave } from './estrategia.mjs';
+import { MOEDAS, BOTS, PESOS, buscarVelas, simular, nota, combinacoes, descrever, chave } from './estrategia.mjs';
 
 const PASTA = dirname(fileURLToPath(import.meta.url));
 const ARQ = join(PASTA, 'progresso.json');
 const PAG = join(PASTA, 'evolucao.html');
-const DIA = 86400000, TREINO = 365, TESTE = 30, AQUEC = 200, HISTORICO = 2200;
+const JANELA = +(process.env.JANELA || 3);
+const DIA = 86400000, TREINO = 365, TESTE = 30, AQUEC = 200, HISTORICO = 2200, INICIAL = 1000;
 
 const data = (t) => new Date(t).toISOString().slice(0, 10);
+
+// Divide o dinheiro conforme o resultado somado dos Ãºltimos 3 meses
+function calcularPesos(ultimos) {
+  if (ultimos.length < JANELA) return Object.fromEntries(BOTS.map((b) => [b.id, 1 / BOTS.length]));
+  const soma = (id) => ultimos.reduce((s, p) => s + p.bots[id].lucro, 0);
+  const ordem = BOTS.map((b) => b.id).sort((a, b) => soma(b) - soma(a));
+  return Object.fromEntries(ordem.map((id, i) => [id, PESOS[i]]));
+}
 
 async function main() {
   const t0 = Date.now();
@@ -23,15 +35,17 @@ async function main() {
   for (const par of MOEDAS) series[par] = (await buscarVelas(par, HISTORICO)).fechadas;
   const indice = Object.fromEntries(MOEDAS.map((p) => [p, new Map(series[p].map((v, i) => [v.t, i]))]));
   const btc = series.BTCUSDT;
-  const lista = combinacoes();
+  const todas = combinacoes();
+  const listaDe = Object.fromEntries(BOTS.map((b) => [b.id, todas.filter((c) => c.estrategia === b.familia)]));
 
-  // Escolhe a melhor combinação num período de treino [ini, fim) (datas em ms)
-  function aprender(ini, fim) {
-    const moedas = MOEDAS.map((par) => {
-      const a = indice[par].get(ini), b = indice[par].get(fim);
-      return a != null && b != null && a >= AQUEC ? { par, a, b } : null;
-    }).filter(Boolean);
-    let melhor = null, melhorNota = -Infinity, melhorStats = null;
+  const moedasNo = (ini, fim) => MOEDAS.map((par) => {
+    const a = indice[par].get(ini), b = indice[par].get(fim);
+    return a != null && b != null && a >= AQUEC ? { par, a, b } : null;
+  }).filter(Boolean);
+
+  function aprender(lista, ini, fim) {
+    const moedas = moedasNo(ini, fim);
+    let melhor = null, melhorNota = -Infinity, stats = null;
     for (const c of lista) {
       let soma = 0, lucro = 0, ganhas = 0, fechadas = 0;
       for (const m of moedas) {
@@ -39,202 +53,276 @@ async function main() {
         soma += nota(s); lucro += s.lucro; ganhas += s.ganhas; fechadas += s.fechadas;
       }
       if (fechadas < moedas.length * 2) continue;
-      if (soma > melhorNota) {
-        melhorNota = soma; melhor = c;
-        melhorStats = { lucro: lucro / moedas.length, acerto: fechadas ? ganhas / fechadas * 100 : null, operacoes: fechadas };
-      }
+      if (soma > melhorNota) { melhorNota = soma; melhor = c; stats = { lucro: lucro / moedas.length, ganhas, fechadas }; }
     }
-    return { config: melhor, treino: melhorStats, moedas: moedas.length };
+    return { config: melhor, treino: stats };
   }
 
-  // Resultado de uma configuração num período de teste, média das moedas
   function operar(c, ini, fim) {
-    let lucro = 0, hold = 0, ganhas = 0, fechadas = 0, n = 0;
-    for (const par of MOEDAS) {
-      const a = indice[par].get(ini), b = indice[par].get(fim);
-      if (a == null || b == null || a < AQUEC) continue;
-      const s = simular(series[par], c, a, b + 1);
-      lucro += s.lucro; ganhas += s.ganhas; fechadas += s.fechadas; n++;
-      hold += (series[par][b].close / series[par][a].close - 1) * 100;
+    let lucro = 0, hold = 0, ganhas = 0, fechadas = 0;
+    const moedas = moedasNo(ini, fim);
+    for (const m of moedas) {
+      const s = simular(series[m.par], c, m.a, m.b + 1);
+      lucro += s.lucro; ganhas += s.ganhas; fechadas += s.fechadas;
+      hold += (series[m.par][m.b].close / series[m.par][m.a].close - 1) * 100;
     }
-    return { lucro: lucro / n, hold: hold / n, ganhas, fechadas, moedas: n };
+    return { lucro: lucro / moedas.length, hold: hold / moedas.length, ganhas, fechadas };
   }
 
-  // ---------- Caminhada mês a mês ----------
+  // ---------- Caminhada mÃªs a mÃªs ----------
   const passos = [];
-  let eqBot = 100, eqHold = 100, eqFixa = 100, anterior = null;
+  const din = { equipe: INICIAL, mercado: INICIAL, ...Object.fromEntries(BOTS.map((b) => [b.id, INICIAL])) };
+  const anterior = {};
   for (let inicio = btc[AQUEC + TREINO].t; inicio + TESTE * DIA <= btc.at(-1).t; inicio += TESTE * DIA) {
     const fim = inicio + (TESTE - 1) * DIA;
-    const ap = aprender(inicio - TREINO * DIA, inicio);
-    if (!ap.config) continue;
-    const r = operar(ap.config, inicio, fim);
-    const f = operar(FIXA, inicio, fim);
-    eqBot *= 1 + r.lucro / 100; eqHold *= 1 + r.hold / 100; eqFixa *= 1 + f.lucro / 100;
-    passos.push({
-      inicio: data(inicio), fim: data(fim), config: ap.config, descricao: descrever(ap.config),
-      mudou: anterior != null && chave(anterior) !== chave(ap.config), treino: ap.treino,
-      teste: { lucro: +r.lucro.toFixed(2), ganhas: r.ganhas, fechadas: r.fechadas }, hold: +r.hold.toFixed(2),
-      fixa: +f.lucro.toFixed(2), moedas: r.moedas,
-      curva: { bot: +eqBot.toFixed(2), hold: +eqHold.toFixed(2), fixa: +eqFixa.toFixed(2) },
-    });
-    anterior = ap.config;
+    const pesos = calcularPesos(passos.slice(-JANELA));
+    const bots = {};
+    let hold = 0;
+    for (const b of BOTS) {
+      const ap = aprender(listaDe[b.id], inicio - TREINO * DIA, inicio);
+      const r = ap.config ? operar(ap.config, inicio, fim) : { lucro: 0, hold: operar(todas[0], inicio, fim).hold, ganhas: 0, fechadas: 0 };
+      hold = r.hold;
+      bots[b.id] = { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Ficou parado: nenhuma regra funcionou no Ãºltimo ano.',
+        mudou: !!anterior[b.id] && !!ap.config && chave(anterior[b.id]) !== chave(ap.config),
+        lucro: +r.lucro.toFixed(2), ganhas: r.ganhas, fechadas: r.fechadas };
+      if (ap.config) anterior[b.id] = ap.config;
+    }
+    const equipeLucro = BOTS.reduce((s, b) => s + pesos[b.id] * bots[b.id].lucro, 0);
+    const antes = din.equipe;
+    din.equipe *= 1 + equipeLucro / 100; din.mercado *= 1 + hold / 100;
+    for (const b of BOTS) din[b.id] *= 1 + bots[b.id].lucro / 100;
+    const vencedor = BOTS.reduce((m, b) => (bots[b.id].lucro > bots[m.id].lucro ? b : m)).id;
+    const lider = Object.entries(pesos).sort((a, b) => b[1] - a[1])[0][0];
+    passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
+      equipe: +equipeLucro.toFixed(2), ganhoEquipe: +(din.equipe - antes).toFixed(2), mercado: +hold.toFixed(2),
+      dinheiro: Object.fromEntries(Object.entries(din).map(([k, v]) => [k, +v.toFixed(2)])) });
   }
 
-  // ---------- O que ele usa a partir de hoje ----------
+  // ---------- O que cada bot usa a partir de hoje ----------
   const hoje = btc.at(-1).t;
-  const atual = aprender(hoje - TREINO * DIA, hoje);
+  const atuais = Object.fromEntries(BOTS.map((b) => {
+    const ap = aprender(listaDe[b.id], hoje - TREINO * DIA, hoje);
+    return [b.id, { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Parado' }];
+  }));
+  const pesosAtuais = calcularPesos(passos.slice(-JANELA));
 
   const antigo = existsSync(ARQ) ? JSON.parse(readFileSync(ARQ, 'utf8')) : {};
-  const diario = (antigo.diario || []).filter((d) => d.data !== data(hoje));
-  const ultimoDiario = diario.at(-1);
-  diario.push({ data: data(hoje), descricao: descrever(atual.config), config: atual.config,
-    mudou: ultimoDiario ? chave(ultimoDiario.config) !== chave(atual.config) : false,
-    lucroAno: +atual.treino.lucro.toFixed(2), acertoAno: atual.treino.acerto == null ? null : +atual.treino.acerto.toFixed(1) });
+  const diario = (antigo.diario || []).filter((d) => d.data !== data(hoje) && d.bots);
+  diario.push({ data: data(hoje), pesos: pesosAtuais, bots: Object.fromEntries(BOTS.map((b) => [b.id, atuais[b.id].descricao])) });
 
-  const progresso = { geradoEm: new Date().toISOString(), combinacoesTestadas: lista.length,
-    configAtual: atual.config, descricaoAtual: descrever(atual.config), passos, diario };
+  const progresso = { geradoEm: new Date().toISOString(), combinacoesTestadas: todas.length,
+    atuais, pesosAtuais, passos, diario };
   writeFileSync(ARQ, JSON.stringify(progresso, null, 1));
   writeFileSync(PAG, pagina(progresso));
 
-  const u = passos.at(-1).curva;
-  console.log(`Estudo: ${passos.length} meses, ${lista.length} combinações, ${((Date.now() - t0) / 1000).toFixed(0)}s.`);
-  console.log(`Aprendendo: ${(u.bot - 100).toFixed(1)}% | Comprar e segurar: ${(u.hold - 100).toFixed(1)}% | Estratégia fixa: ${(u.fixa - 100).toFixed(1)}%`);
-  console.log(`Estratégia de hoje: ${progresso.descricaoAtual}`);
+  const d = passos.at(-1).dinheiro;
+  console.log(`Estudo: ${passos.length} meses, ${((Date.now() - t0) / 1000).toFixed(0)}s. US$ 1.000 viraram:`);
+  console.log(`  Equipe US$ ${d.equipe} | ${BOTS.map((b) => `${b.nome} US$ ${d[b.id]}`).join(' | ')} | Mercado US$ ${d.mercado}`);
 }
 
-// ---------- Página ----------
-const fmt = (n, d = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = (n) => (n >= 0 ? '+' : '') + fmt(n) + '%';
+// =====================================================================
+// PÃ¡gina
+// =====================================================================
+const us = (n) => 'US$ ' + Math.round(n).toLocaleString('pt-BR');
+const sinal = (n) => (n >= 0 ? '+' : 'âˆ’') + 'US$ ' + Math.abs(Math.round(n)).toLocaleString('pt-BR');
+const pct = (n) => (n >= 0 ? '+' : 'âˆ’') + Math.abs(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
 const cls = (n) => (n >= 0 ? 'pos' : 'neg');
-const mesBR = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }).replace('. de ', ' ').replace(' de ', ' ');
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const mes = (d) => `${MESES[+d.slice(5, 7) - 1]}/${d.slice(2, 4)}`;
+const BOT = Object.fromEntries(BOTS.map((b) => [b.id, b]));
 
-function grafico(passos) {
-  const W = 860, H = 280, m = { l: 52, r: 14, t: 14, b: 28 };
-  const pts = [{ bot: 100, hold: 100, fixa: 100 }, ...passos.map((p) => p.curva)];
-  const vals = pts.flatMap((p) => [p.bot, p.hold, p.fixa]);
-  const lo = Math.log(Math.min(...vals) * 0.95), hi = Math.log(Math.max(...vals) * 1.05);
-  const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r);
-  const y = (v) => m.t + (1 - (Math.log(v) - lo) / (hi - lo)) * (H - m.t - m.b);
-  const linha = (k) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join('');
-  const ticks = [25, 50, 100, 200, 400, 800, 1600].filter((t) => Math.log(t) >= lo && Math.log(t) <= hi);
-  const anos = [];
-  passos.forEach((p, i) => { if (i === 0 || p.inicio.slice(0, 4) !== passos[i - 1].inicio.slice(0, 4)) anos.push({ i: i + 1, a: p.inicio.slice(0, 4) }); });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quanto US$ 100 virariam em cada caminho">
-  ${ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" class="${t === 100 ? 'base' : 'grade'}"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end" class="eixo">${t}</text>`).join('')}
-  ${anos.map((a) => `<text x="${x(a.i)}" y="${H - 8}" class="eixo">${a.a}</text>`).join('')}
-  <path d="${linha('hold')}" class="l-hold"/><path d="${linha('fixa')}" class="l-fixa"/><path d="${linha('bot')}" class="l-bot"/>
-  <circle cx="${x(pts.length - 1)}" cy="${y(pts.at(-1).bot)}" r="4" class="p-bot"/></svg>`;
+// pior queda: do maior valor atÃ© o menor valor depois dele
+function piorQueda(ps, k) {
+  let topo = { v: INICIAL, d: ps[0].inicio }, pior = { de: topo, ate: topo, perda: 0 };
+  for (const p of ps) {
+    const v = p.dinheiro[k];
+    if (v > topo.v) topo = { v, d: p.fim };
+    if (topo.v - v > pior.perda) pior = { de: topo, ate: { v, d: p.fim }, perda: topo.v - v };
+  }
+  return pior;
 }
 
-function blocoPeriodo(ps) {
-  const lucroMedio = ps.reduce((s, p) => s + p.teste.lucro, 0) / ps.length;
-  const holdMedio = ps.reduce((s, p) => s + p.hold, 0) / ps.length;
-  const g = ps.reduce((s, p) => s + p.teste.ganhas, 0), f = ps.reduce((s, p) => s + p.teste.fechadas, 0);
-  const positivos = ps.filter((p) => p.teste.lucro > 0).length;
-  return { lucroMedio, holdMedio, acerto: f ? g / f * 100 : 0, positivos, n: ps.length };
+function grafico(ps) {
+  const W = 900, H = 320, m = { l: 64, r: 150, t: 16, b: 30 };
+  const series = [
+    { k: 'mercado', nome: 'SÃ³ guardar', cor: '#6b7785', larg: 1.5, tr: '5 4' },
+    ...BOTS.map((b) => ({ k: b.id, nome: b.nome, cor: b.cor, larg: 1.6 })),
+    { k: 'equipe', nome: 'Equipe', cor: '#f2f5f8', larg: 3.2 },
+  ];
+  const pts = [{ dinheiro: Object.fromEntries(series.map((s) => [s.k, INICIAL])) }, ...ps];
+  const max = Math.max(...pts.flatMap((p) => series.map((s) => p.dinheiro[s.k])));
+  const passo = max > 4000 ? 1000 : max > 2000 ? 500 : 250;
+  const topo = Math.ceil(max / passo) * passo;
+  const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r);
+  const y = (v) => m.t + (1 - v / topo) * (H - m.t - m.b);
+  const ticks = []; for (let t = 0; t <= topo; t += passo) ticks.push(t);
+  const anos = []; ps.forEach((p, i) => { if (!i || p.inicio.slice(0, 4) !== ps[i - 1].inicio.slice(0, 4)) anos.push({ i: i + 1, a: p.inicio.slice(0, 4) }); });
+  // rÃ³tulos no fim das linhas, sem sobrepor
+  const rot = series.map((s) => ({ ...s, v: pts.at(-1).dinheiro[s.k], y: y(pts.at(-1).dinheiro[s.k]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < rot.length; i++) if (rot[i].y - rot[i - 1].y < 16) rot[i].y = rot[i - 1].y + 16;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quanto US$ 1.000 virou com cada bot">
+  ${ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" class="${t === INICIAL ? 'base' : 'grade'}"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end" class="eixo">${us(t)}</text>`).join('')}
+  ${anos.map((a) => `<text x="${x(a.i)}" y="${H - 8}" class="eixo">${a.a}</text>`).join('')}
+  ${series.map((s) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.dinheiro[s.k]).toFixed(1)}`).join('')}" fill="none" stroke="${s.cor}" stroke-width="${s.larg}"${s.tr ? ` stroke-dasharray="${s.tr}"` : ''} stroke-linejoin="round"/>`).join('')}
+  ${rot.map((r) => `<text x="${W - m.r + 8}" y="${r.y + 4}" class="rot" fill="${r.cor}">${r.nome} ${us(r.v)}</text>`).join('')}
+  </svg>`;
 }
 
 function pagina(pr) {
-  const ps = pr.passos, u = ps.at(-1).curva;
-  const ini = blocoPeriodo(ps.slice(0, 12)), fim = blocoPeriodo(ps.slice(-12));
-  const tot = blocoPeriodo(ps);
-  const trocas = ps.filter((p) => p.mudou).length;
-  const quedaMax = (k) => { let pico = 100, q = 0; for (const p of ps) { pico = Math.max(pico, p.curva[k]); q = Math.max(q, 1 - p.curva[k] / pico); } return q * 100; };
-  const qBot = quedaMax('bot'), qHold = quedaMax('hold');
-  const anos = [...new Set(ps.map((p) => p.inicio.slice(0, 4)))].map((a) => {
-    const xs = ps.filter((p) => p.inicio.startsWith(a));
-    const comp = (f) => (xs.reduce((m, p) => m * (1 + f(p) / 100), 1) - 1) * 100;
-    return { a, n: xs.length, bot: comp((p) => p.teste.lucro), hold: comp((p) => p.hold) };
-  });
-  const linhasAno = anos.map((x) => `<tr><td>${x.a}${x.n < 12 ? ` <span class="mudo">(${x.n} meses)</span>` : ''}</td>
-    <td class="${cls(x.bot)}">${pct(x.bot)}</td><td class="${cls(x.hold)}">${pct(x.hold)}</td>
-    <td>${x.bot > x.hold ? '<span class="pos">bot</span>' : '<span class="mudo">mercado</span>'}</td></tr>`).join('');
-  const evoluiu = fim.lucroMedio - ini.lucroMedio;
-  const linhaPeriodo = (t, b) => `<div class="cmp-col"><div class="rot">${t}</div>
-    <div class="lin"><span>Resultado médio por mês</span><span class="${cls(b.lucroMedio)}">${pct(b.lucroMedio)}</span></div>
-    <div class="lin"><span>Mercado no mesmo período</span><span class="${cls(b.holdMedio)}">${pct(b.holdMedio)}</span></div>
-    <div class="lin"><span>Taxa de acerto</span><span>${fmt(b.acerto, 0)}%</span></div>
-    <div class="lin"><span>Meses com lucro</span><span>${b.positivos} de ${b.n}</span></div></div>`;
-  const linhas = ps.slice().reverse().map((p) => `<tr>
-    <td>${mesBR(p.inicio)}</td>
-    <td class="desc">${p.mudou ? '<span class="chip s">MUDOU</span> ' : ''}${p.descricao}</td>
-    <td class="${cls(p.teste.lucro)}">${pct(p.teste.lucro)}</td><td class="${cls(p.hold)}">${pct(p.hold)}</td>
-    <td>${p.teste.fechadas ? fmt(p.teste.ganhas / p.teste.fechadas * 100, 0) + '%' : '—'}</td></tr>`).join('');
-  const diario = pr.diario.slice().reverse().map((d) => `<tr><td>${d.data}</td>
-    <td class="desc">${d.mudou ? '<span class="chip s">MUDOU</span> ' : ''}${d.descricao}</td>
-    <td class="${cls(d.lucroAno)}">${pct(d.lucroAno)}</td><td>${d.acertoAno == null ? '—' : fmt(d.acertoAno, 0) + '%'}</td></tr>`).join('');
+  const ps = pr.passos, ult = ps.at(-1), d = ult.dinheiro;
+  const ganhoEquipe = d.equipe - INICIAL, ganhoMercado = d.mercado - INICIAL;
+  const qEq = piorQueda(ps, 'equipe'), qMe = piorQueda(ps, 'mercado');
+  const maxEq = Math.max(...ps.map((p) => p.dinheiro.equipe));
+  const anosTxt = (ps.length / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
-  const veredito = u.bot > u.hold && u.bot > 100
-    ? `Aprendendo sozinho, mês a mês e sem ver o futuro, o bot transformou US$ 100 em US$ ${fmt(u.bot, 0)}. Comprar e segurar virou US$ ${fmt(u.hold, 0)}.`
-    : u.bot > u.hold
-    ? `O bot perdeu menos que o mercado (US$ 100 virou US$ ${fmt(u.bot, 0)} contra US$ ${fmt(u.hold, 0)} de comprar e segurar), mas ainda não deu lucro no total.`
-    : `Aprender todo mês não bastou: US$ 100 virou US$ ${fmt(u.bot, 0)}, contra US$ ${fmt(u.hold, 0)} de comprar e segurar.`;
+  // EstÃ¡ evoluindo? ganho mÃ©dio por mÃªs (em US$ a cada US$ 1.000) no 1Âº ano x Ãºltimo ano
+  const mediaMes = (xs) => xs.reduce((s, p) => s + p.equipe, 0) / xs.length * 10;
+  const ini = mediaMes(ps.slice(0, 12)), fim = mediaMes(ps.slice(-12));
+  const mercIni = ps.slice(0, 12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
+  const mercFim = ps.slice(-12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
+  const dif = fim - ini;
+  const evol = dif > 2 ? { txt: 'SIM, EVOLUIU', c: 'pos' } : dif < -2 ? { txt: 'NÃƒO, PIOROU', c: 'neg' } : { txt: 'FICOU IGUAL', c: 'neutro' };
+  const escala = Math.max(Math.abs(ini), Math.abs(fim), Math.abs(mercIni), Math.abs(mercFim), 1);
+  const barra = (v, rot, cor) => `<div class="barra"><span class="br-rot">${rot}</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="${v >= 0 ? 'left:50%' : `right:50%`};width:${Math.abs(v) / escala * 50}%;background:${cor}"></span></span><span class="br-num ${cls(v)}">${sinal(v)}</span></div>`;
+
+  // Ranking
+  const meses = Object.fromEntries(BOTS.map((b) => [b.id, ps.filter((p) => p.vencedor === b.id).length]));
+  const ranking = BOTS.slice().sort((a, b) => d[b.id] - d[a.id]);
+  const cards = ranking.map((b, i) => `<article class="bot" style="--c:${b.cor}">
+    <div class="bot-topo"><span class="pos-n">${i + 1}Âº</span><h3>${b.nome}</h3><span class="peso">${Math.round(pr.pesosAtuais[b.id] * 100)}% do dinheiro hoje</span></div>
+    <p class="ideia">${b.ideia}</p>
+    <div class="bot-num"><span class="grande ${cls(d[b.id] - INICIAL)}">${us(d[b.id])}</span><span class="mudo">comeÃ§ou com ${us(INICIAL)} Â· ${sinal(d[b.id] - INICIAL)}</span></div>
+    <p class="mudo pq">Foi o melhor do mÃªs ${meses[b.id]} vezes em ${ps.length}.</p>
+    <p class="regra"><strong>Regra que estÃ¡ usando agora:</strong> ${pr.atuais[b.id].descricao}</p>
+  </article>`).join('');
+
+  const linhas = ps.slice().reverse().map((p, i, arr) => {
+    const prox = arr[i + 1];
+    const trocou = prox && p.lider && prox.lider && p.lider !== prox.lider;
+    return `<tr><td>${mes(p.inicio)}</td>
+    <td>${p.lider ? `<span class="dot" style="background:${BOT[p.lider].cor}"></span>${BOT[p.lider].nome}${trocou ? ' <span class="chip">NOVO LÃDER</span>' : ''}` : '<span class="mudo">dividido igual</span>'}</td>
+    <td><span class="dot" style="background:${BOT[p.vencedor].cor}"></span>${BOT[p.vencedor].nome}</td>
+    <td class="${cls(p.ganhoEquipe)}">${sinal(p.ganhoEquipe)}</td>
+    <td class="${cls(p.mercado)}">${pct(p.mercado)}</td>
+    <td>${us(p.dinheiro.equipe)}</td></tr>`;
+  }).join('');
+
+  const veredito = ganhoEquipe > ganhoMercado
+    ? `A equipe ganhou mais do que simplesmente guardar as moedas.`
+    : ganhoEquipe > 0
+      ? `A equipe deu lucro, mas ganhou menos do que simplesmente guardar as moedas. Em troca, perdeu muito menos nas quedas.`
+      : `A equipe ainda nÃ£o deu lucro.`;
 
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Evolução do Bot</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<title>EvoluÃ§Ã£o dos Bots</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#0f1419;--painel:#171e26;--linha:#26313d;--texto:#e6ebf0;--suave:#8b98a6;--ouro:#e0a84a;--azul:#5b9bd5;--alta:#3fb68b;--baixa:#e5605a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--texto);font:14px/1.5 Inter,'Segoe UI',sans-serif}
-.w{max-width:1040px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+:root{--bg:#0f1419;--painel:#171e26;--linha:#26313d;--texto:#e6ebf0;--suave:#8b98a6;--ouro:#e0a84a;--alta:#3fb68b;--baixa:#e5605a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--texto);font:15px/1.55 Inter,'Segoe UI',sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px}
 nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:var(--suave);text-decoration:none;padding:6px 12px;border:1px solid var(--linha);border-radius:6px;font-size:13px}
 nav a.at{color:var(--ouro);border-color:var(--ouro)}nav a:hover{color:var(--texto)}
-h1{font:700 24px Sora,sans-serif;margin:0}h2{font:600 16px Sora,sans-serif;margin:0 0 4px}
-.sub{color:var(--suave);margin:4px 0 0;max-width:70ch}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.nums{grid-template-columns:repeat(2,1fr)}}
-.n,.b{background:var(--painel);border:1px solid var(--linha);border-radius:8px;padding:14px 16px;min-width:0}
-.n.d{border-color:var(--ouro)}.n .r{font-size:12px;color:var(--suave)}.n .v{font:600 24px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
-.pos{color:var(--alta)}.neg{color:var(--baixa)}.mudo{color:var(--suave)}
-.vered{padding:14px 16px;border-radius:8px;background:var(--painel);border-left:4px solid var(--ouro);font-size:15px}
-.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:12px}
-@media(max-width:700px){.cmp{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}}
-.cmp-col{border:1px solid var(--linha);border-radius:6px;padding:12px 14px}.cmp-col .rot{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
-.lin{display:flex;justify-content:space-between;gap:12px;font:14px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin-top:6px}
-.lin span:first-child{font-family:Inter,sans-serif;color:var(--suave)}
-.seta{font:600 22px Sora,sans-serif;color:var(--ouro)}
-.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--suave);margin:6px 0 8px}.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
-svg{width:100%;height:auto;display:block}.grade{stroke:#1f2933}.base{stroke:#3a4654;stroke-dasharray:3 3}.eixo{fill:var(--suave);font:11px 'IBM Plex Mono',monospace}
-.l-bot{fill:none;stroke:var(--ouro);stroke-width:2.2}.l-hold{fill:none;stroke:var(--suave);stroke-width:1.4;stroke-dasharray:4 3}.l-fixa{fill:none;stroke:var(--azul);stroke-width:1.4}.p-bot{fill:var(--ouro)}
-.t{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;font:13px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+h1{font:800 26px Sora,sans-serif;margin:0;letter-spacing:-.01em}h2{font:700 18px Sora,sans-serif;margin:0}h3{font:700 17px Sora,sans-serif;margin:0}
+.sub{color:var(--suave);margin:6px 0 0;max-width:68ch}.mudo{color:var(--suave)}.pos{color:var(--alta)}.neg{color:var(--baixa)}.neutro{color:var(--ouro)}
+.b{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:18px 20px;min-width:0}
+/* resposta principal */
+.resp{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linha);border-radius:10px;background:var(--painel);overflow:hidden}
+@media(max-width:720px){.resp{grid-template-columns:1fr}}
+.resp>div{padding:18px 20px;border-right:1px solid var(--linha)}.resp>div:last-child{border-right:0}
+@media(max-width:720px){.resp>div{border-right:0;border-bottom:1px solid var(--linha)}}
+.resp .r{font-size:13px;color:var(--suave)}.resp .v{font:700 30px Sora,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}
+.frase{font:600 19px/1.45 Sora,sans-serif;margin:0;max-width:60ch}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(max-width:720px){.comp{grid-template-columns:1fr}}
+.comp div{border:1px solid var(--linha);border-radius:8px;padding:12px 14px}.comp .r{font-size:13px;color:var(--suave)}.comp .v{font:600 20px 'IBM Plex Mono',monospace}
+/* evoluiu? */
+.selo{display:inline-block;font:800 14px Sora,sans-serif;letter-spacing:.04em;padding:4px 12px;border-radius:6px;border:2px solid currentColor;margin:10px 0 6px}
+.barras{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.barra{display:grid;grid-template-columns:210px 1fr 110px;gap:12px;align-items:center}@media(max-width:620px){.barra{grid-template-columns:1fr 90px}.br-trilho{grid-column:1/-1;order:3}}
+.br-rot{font-size:14px}.br-num{font:600 15px 'IBM Plex Mono',monospace;text-align:right}
+.br-trilho{position:relative;height:14px;background:#0f1419;border-radius:4px}.br-meio{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#3a4654}
+.br-val{position:absolute;top:0;bottom:0;border-radius:3px}
+/* bots */
+.bots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:860px){.bots{grid-template-columns:1fr}}
+.bot{background:var(--painel);border:1px solid var(--linha);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bot-topo{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pos-n{font:800 15px Sora,sans-serif;color:var(--c)}
+.peso{margin-left:auto;font:600 12px 'IBM Plex Mono',monospace;color:var(--c)}
+.ideia{margin:0;font-size:14px}.bot-num{display:flex;flex-direction:column}.grande{font:700 26px Sora,sans-serif}
+.pq{margin:0;font-size:13px}.regra{margin:0;font-size:13px;color:var(--suave);border-top:1px solid var(--linha);padding-top:8px}.regra strong{color:var(--texto);font-weight:600}
+/* como funciona */
+.passos3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:720px){.passos3{grid-template-columns:1fr}}
+.passos3 div{border:1px solid var(--linha);border-radius:8px;padding:12px 14px;font-size:14px}.passos3 b{display:block;font:700 13px Sora,sans-serif;color:var(--ouro);margin-bottom:4px}
+svg{width:100%;height:auto;display:block}.grade{stroke:#1f2933}.base{stroke:#4a5664;stroke-dasharray:3 3}.eixo{fill:var(--suave);font:11px 'IBM Plex Mono',monospace}.rot{font:600 12px Inter,sans-serif}
+.gwrap{overflow-x:auto}.gwrap svg{min-width:620px}
+.t{overflow:auto;max-height:520px;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th{position:sticky;top:0;background:var(--painel);text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px 8px;border-bottom:1px solid var(--linha)}
-td{padding:7px 8px;border-bottom:1px solid var(--linha);white-space:nowrap;vertical-align:top}td.desc{white-space:normal;font-family:Inter,sans-serif;min-width:260px}
-.chip{font:600 10px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:4px}.chip.s{background:rgba(224,168,74,.15);color:var(--ouro)}
+td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.chip{font:700 10px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:4px;background:rgba(224,168,74,.15);color:var(--ouro);margin-left:4px}
 .aviso{font-size:13px;color:var(--suave);border:1px dashed var(--linha);border-radius:8px;padding:12px 16px;margin:0}
 </style></head><body><div class="w">
-<nav><a href="./">Diário da Demo</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
-<header><h1>Evolução do Bot</h1>
-<p class="sub">Todo mês, o bot estuda o ano anterior, testa ${pr.combinacoesTestadas.toLocaleString('pt-BR')} combinações em 6 moedas, escolhe a melhor e opera o mês seguinte sem conhecer o futuro. Depois avança e reaprende. São ${ps.length} meses de estudo, de ${mesBR(ps[0].inicio)} a ${mesBR(ps.at(-1).inicio)}. Atualizado em ${pr.geradoEm.slice(0, 10)}.</p></header>
+<nav><a href="./">DiÃ¡rio da Demo</a><a class="at" href="evolucao.html">EvoluÃ§Ã£o</a><a href="painel.html">Mesa de Treino</a></nav>
 
-<div class="nums">
-  <div class="n d"><div class="r">Bot aprendendo</div><div class="v ${cls(u.bot - 100)}">${pct(u.bot - 100)}</div><div class="mudo">maior queda: −${fmt(qBot, 0)}%</div></div>
-  <div class="n"><div class="r">Comprar e segurar</div><div class="v ${cls(u.hold - 100)}">${pct(u.hold - 100)}</div><div class="mudo">maior queda: −${fmt(qHold, 0)}%</div></div>
-  <div class="n"><div class="r">Estratégia fixa de 30/11</div><div class="v ${cls(u.fixa - 100)}">${pct(u.fixa - 100)}</div><div class="mudo">sem reaprender</div></div>
-  <div class="n"><div class="r">Meses com lucro</div><div class="v">${tot.positivos}/${tot.n}</div><div class="mudo">mudou de estratégia ${trocas} vezes</div></div>
-</div>
+<header><h1>EvoluÃ§Ã£o dos Bots</h1>
+<p class="sub">SimulaÃ§Ã£o com dinheiro de mentira, desde ${mes(ps[0].inicio)} (${anosTxt} anos), em 6 criptomoedas. Atualizada em ${pr.geradoEm.slice(8, 10)}/${pr.geradoEm.slice(5, 7)}/${pr.geradoEm.slice(0, 4)}.</p></header>
 
-<div class="vered">${veredito}</div>
+<section>
+  <div class="resp">
+    <div><div class="r">A equipe comeÃ§ou com</div><div class="v">${us(INICIAL)}</div><div class="mudo">em ${mes(ps[0].inicio)}</div></div>
+    <div><div class="r">Hoje tem</div><div class="v ${cls(ganhoEquipe)}">${us(d.equipe)}</div><div class="${cls(ganhoEquipe)}">${ganhoEquipe >= 0 ? 'ganhou' : 'perdeu'} ${us(Math.abs(ganhoEquipe))} (${pct(ganhoEquipe / 10)})</div></div>
+    <div><div class="r">Pior momento</div><div class="v neg">âˆ’${us(qEq.perda)}</div><div class="mudo">caiu de ${us(qEq.de.v)} para ${us(qEq.ate.v)} (${mes(qEq.de.d)} â†’ ${mes(qEq.ate.d)})</div></div>
+  </div>
+</section>
 
-<section class="b"><h2>Quanto ele era e quanto evoluiu</h2>
-<p class="sub">Primeiros 12 meses de estudo comparados com os últimos 12. ${evoluiu >= 0 ? `O resultado médio por mês melhorou ${fmt(evoluiu)} pontos.` : `O resultado médio por mês piorou ${fmt(-evoluiu)} pontos. O mercado mudou mais rápido do que ele aprendeu.`}</p>
-<div class="cmp">${linhaPeriodo(`Início · ${mesBR(ps[0].inicio)}`, ini)}<div class="seta">→</div>${linhaPeriodo(`Agora · últimos 12 meses`, fim)}</div></section>
+<section class="b">
+  <p class="frase">${veredito}</p>
+  <div class="comp">
+    <div><div class="r">Se tivesse sÃ³ comprado e guardado as moedas</div><div class="v ${cls(ganhoMercado)}">${us(d.mercado)}</div><div class="mudo">${ganhoMercado >= 0 ? 'ganharia' : 'perderia'} ${us(Math.abs(ganhoMercado))}</div></div>
+    <div><div class="r">Pior momento de quem sÃ³ guardou</div><div class="v neg">âˆ’${us(qMe.perda)}</div><div class="mudo">caiu de ${us(qMe.de.v)} para ${us(qMe.ate.v)} (${mes(qMe.de.d)} â†’ ${mes(qMe.ate.d)})</div></div>
+  </div>
+  <p class="sub">Maior valor que a equipe jÃ¡ teve: ${us(maxEq)}.</p>
+</section>
 
-<section class="b"><h2>Quanto US$ 100 virariam</h2>
-<div class="leg"><span><i style="background:var(--ouro)"></i>Bot aprendendo</span><span><i style="background:var(--azul)"></i>Estratégia fixa</span><span><i style="background:var(--suave)"></i>Comprar e segurar</span></div>
-${grafico(ps)}<p class="sub">Escala logarítmica: a mesma distância vertical significa a mesma porcentagem.</p></section>
+<section class="b">
+  <h2>Ele estÃ¡ evoluindo?</h2>
+  <div class="selo ${evol.c}">${evol.txt}</div>
+  <p class="sub" style="margin-top:0">Quanto a equipe ganhava por mÃªs, em mÃ©dia, a cada US$ 1.000. Comparando o primeiro ano com o Ãºltimo ano.</p>
+  <div class="barras">
+    ${barra(ini, `Equipe no 1Âº ano`, '#8b98a6')}
+    ${barra(fim, `Equipe no Ãºltimo ano`, '#f2f5f8')}
+    ${barra(mercIni, `<span class="mudo">Mercado no 1Âº ano</span>`, '#3a4654')}
+    ${barra(mercFim, `<span class="mudo">Mercado no Ãºltimo ano</span>`, '#3a4654')}
+  </div>
+  <p class="sub">${dif > 2 ? `No Ãºltimo ano a equipe ganha ${sinal(dif)} a mais por mÃªs do que no comeÃ§o.` : dif < -2 ? `No Ãºltimo ano a equipe ganha ${sinal(dif).replace('âˆ’', '')} a menos por mÃªs do que no comeÃ§o.` : 'O resultado por mÃªs praticamente nÃ£o mudou entre o comeÃ§o e agora.'} ${fim > mercFim ? 'No Ãºltimo ano ela foi melhor que o mercado, que caiu.' : ''}</p>
+</section>
 
-<section class="b"><h2>Ano a ano</h2>
-<p class="sub">O bot fica de fora quando o mercado cai. Por isso ganha menos nos anos de alta e perde bem menos nos de queda.</p>
-<div class="t"><table><thead><tr><th>Ano</th><th>Bot aprendendo</th><th>Mercado (média das 6)</th><th>Melhor</th></tr></thead><tbody>${linhasAno}</tbody></table></div></section>
+<section>
+  <h2>A corrida dos bots</h2>
+  <p class="sub">Cada bot segue um caminho diferente e estuda sozinho para melhorar nele. Todo mÃªs, quem foi melhor nos Ãºltimos 3 meses recebe 50% do dinheiro da equipe, o 2Âº recebe 30% e o 3Âº 20%. Assim o caminho que estÃ¡ dando certo puxa os outros, mas ninguÃ©m para de tentar.</p>
+  <div class="bots" style="margin-top:14px">${cards}</div>
+</section>
 
-<section class="b"><h2>O que ele aprendeu, mês a mês</h2>
-<p class="sub">Estratégia que ele escolheu estudando o ano anterior, e o que aconteceu no mês seguinte.</p>
-<div class="t"><table><thead><tr><th>Mês</th><th>Estratégia escolhida</th><th>Bot</th><th>Mercado</th><th>Acerto</th></tr></thead><tbody>${linhas}</tbody></table></div></section>
+<section class="b">
+  <h2>Quanto US$ 1.000 virou</h2>
+  <p class="sub">A linha branca grossa Ã© a equipe. A tracejada cinza Ã© quem sÃ³ comprou e guardou.</p>
+  <div class="gwrap">${grafico(ps)}</div>
+</section>
 
-<section class="b"><h2>Estudo diário</h2>
-<p class="sub">Todo dia ele reestuda o último ano. Esta é a estratégia que a demo usa agora: <strong>${pr.descricaoAtual}</strong>.</p>
-<div class="t"><table><thead><tr><th>Dia</th><th>Estratégia aprendida</th><th>Lucro no último ano</th><th>Acerto</th></tr></thead><tbody>${diario}</tbody></table></div></section>
+<section class="b">
+  <h2>MÃªs a mÃªs</h2>
+  <p class="sub">LÃ­der Ã© quem recebeu mais dinheiro naquele mÃªs. Melhor do mÃªs Ã© quem mais ganhou no fim.</p>
+  <div class="t"><table><thead><tr><th>MÃªs</th><th>LÃ­der (mais dinheiro)</th><th>Melhor do mÃªs</th><th>Equipe ganhou</th><th>Mercado</th><th>Dinheiro da equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>
+</section>
 
-<p class="aviso">Isto é uma simulação com dinheiro fictício, usando taxas de 0,1% por operação. Resultado passado não garante resultado futuro. "Aprender" aqui significa escolher a melhor regra dentre ${pr.combinacoesTestadas.toLocaleString('pt-BR')} com base no ano anterior; o bot não prevê o futuro.</p>
+<section class="b">
+  <h2>Como o estudo funciona</h2>
+  <div class="passos3">
+    <div><b>1. Estuda o passado</b>Todo mÃªs, cada bot olha o Ãºltimo ano e testa centenas de regras do seu caminho para achar a melhor.</div>
+    <div><b>2. Opera sem ver o futuro</b>Usa essa regra no mÃªs seguinte, que ele nunca viu. Ã‰ isso que torna o teste honesto.</div>
+    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos Ãºltimos 3 meses recebe mais dinheiro. Depois avanÃ§a um mÃªs e repete.</div>
+  </div>
+</section>
+
+<p class="aviso">Tudo aqui Ã© simulaÃ§Ã£o com dinheiro de mentira, jÃ¡ descontando as taxas da corretora (0,1% por operaÃ§Ã£o). Resultado passado nÃ£o garante resultado futuro. Os bots nÃ£o preveem o futuro: eles escolhem a regra que funcionou melhor no Ãºltimo ano.</p>
 </div></body></html>`;
 }
 

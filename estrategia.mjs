@@ -141,16 +141,29 @@ export function combinacoes() {
 export const FIXA = { rapida: 9, lenta: 21, rsiMax: 70, rsiCompra: 30, rsiVenda: 60,
   estrategia: 'rompimento', janela: 10, stop: 0.02, alvo: 0, movel: 0, tendencia: true };
 
+// Os 3 bots da equipe: cada um só pode usar a sua família de estratégia
+export const BOTS = [
+  { id: 'surfista', nome: 'Surfista', cor: '#e0a84a', familia: 'rompimento',
+    ideia: 'Compra quando o preço bate a máxima recente e vai junto com a alta.' },
+  { id: 'cruzador', nome: 'Cruzador', cor: '#5b9bd5', familia: 'medias',
+    ideia: 'Compra quando a média curta do preço passa por cima da média longa.' },
+  { id: 'pechincheiro', nome: 'Pechincheiro', cor: '#c792ea', familia: 'reversao',
+    ideia: 'Compra depois de uma queda forte, apostando que o preço volta.' },
+];
+// Fatia do dinheiro da equipe por posição no ranking dos últimos 3 meses
+export const PESOS = [0.5, 0.3, 0.2];
+
 const pctTxt = (x) => String(+(x * 100).toFixed(1)).replace('.', ',') + '%';
+// Descrição em português simples
 export function descrever(c) {
-  const nome = c.estrategia === 'rompimento' ? `Seguir tendência: compra ao romper a máxima de ${c.janela} dias`
-    : c.estrategia === 'medias' ? `Cruzamento de médias ${c.rapida}/${c.lenta}`
-    : `Volta à média: compra quando o RSI volta acima de ${c.rsiCompra}, vende acima de ${c.rsiVenda}`;
+  const regra = c.estrategia === 'rompimento' ? `Compra quando o preço passa da máxima dos últimos ${c.janela} dias`
+    : c.estrategia === 'medias' ? `Compra quando a média de ${c.rapida} dias passa por cima da média de ${c.lenta} dias`
+    : `Compra quando o preço para de cair (RSI volta acima de ${c.rsiCompra}) e vende quando ele se recupera (RSI acima de ${c.rsiVenda})`;
   const prot = [];
-  if (c.stop) prot.push(`stop ${pctTxt(c.stop)}`);
-  if (c.movel) prot.push(`stop móvel ${pctTxt(c.movel)}`);
-  if (c.alvo) prot.push(`alvo ${pctTxt(c.alvo)}`);
-  if (c.tendencia) prot.push('só a favor da tendência');
-  return nome + (prot.length ? ' · ' + prot.join(' · ') : ' · sem proteção');
+  if (c.tendencia) prot.push('só compra se a moeda estiver subindo no longo prazo');
+  if (c.stop) prot.push(`vende se cair ${pctTxt(c.stop)} do preço de compra`);
+  if (c.movel) prot.push(`vende se cair ${pctTxt(c.movel)} do ponto mais alto`);
+  if (c.alvo) prot.push(`embolsa o lucro em +${pctTxt(c.alvo)}`);
+  return regra + (prot.length ? '; ' + prot.join('; ') : '') + '.';
 }
 export const chave = (c) => JSON.stringify([c.estrategia, c.rapida, c.lenta, c.rsiCompra, c.rsiVenda, c.janela, c.stop, c.alvo, c.movel, c.tendencia]);
