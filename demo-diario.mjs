@@ -51,9 +51,21 @@ async function main() {
   const valor = (id) => MOEDAS.reduce((s, par) => { const c = estado.bots[id].moedas[par]; return s + c.usdt + c.moeda * agora[par]; }, 0);
   const valores = Object.fromEntries(BOTS.map((b) => [b.id, +valor(b.id).toFixed(2)]));
   const guardar = MOEDAS.reduce((s, par) => s + POR_MOEDA * (1 - TAXA) / estado.precoInicial[par] * agora[par], 0);
+  // Dois cenários ao vivo, os dois começando com US$ 3.000:
+  //  "sozinhos" = cada bot com seus US$ 1.000, sem trocar dinheiro (é a soma dos 3)
+  //  "equipe"   = o dinheiro acompanha os pesos do estudo (50/30/20 para o melhor dos últimos 3 meses)
+  const inicialTotal = POR_BOT * BOTS.length;
+  const pesos = prog?.pesosAtuais || Object.fromEntries(BOTS.map((b) => [b.id, 1 / BOTS.length]));
+  estado.cenarios ??= { equipe: inicialTotal };
+  if (estado.ultimoValor) {
+    const fator = BOTS.reduce((s, b) => s + pesos[b.id] * (valores[b.id] / estado.ultimoValor[b.id]), 0);
+    estado.cenarios.equipe = +(estado.cenarios.equipe * fator).toFixed(2);
+  }
+  estado.ultimoValor = valores;
+  estado.cenarios.sozinhos = +BOTS.reduce((s, b) => s + valores[b.id], 0).toFixed(2);
   const hoje = new Date().toISOString().slice(0, 10);
   estado.historico = estado.historico.filter((h) => h.data !== hoje);
-  estado.historico.push({ data: hoje, ...valores, guardar: +guardar.toFixed(2) });
+  estado.historico.push({ data: hoje, ...valores, guardar: +guardar.toFixed(2), ...estado.cenarios });
   estado.atualizadoEm = new Date().toISOString();
 
   writeFileSync(ARQ, JSON.stringify(estado, null, 2));
@@ -77,7 +89,7 @@ function relatorio(e, agora, valores, guardar, prog) {
       <p class="estado">${cmp.length ? `Comprado em: <strong>${cmp.join(', ')}</strong>` : 'Esperando: está sem nenhuma moeda agora.'}</p>
       <p class="regra">${prog?.atuais?.[b.id]?.descricao || ''}</p></article>`;
   }).join('');
-  const total = BOTS.reduce((s, b) => s + valores[b.id], 0);
+  const total = BOTS.reduce((s, b) => s + valores[b.id], 0), total0 = POR_BOT * BOTS.length;
   const ops = e.operacoes.slice().reverse().map((o) => `<tr><td>${o.data}</td>
     <td><span class="dot" style="background:${BOT[o.bot].cor}"></span>${BOT[o.bot].nome}</td><td>${o.par.replace('USDT', '')}</td>
     <td>${o.tipo === 'COMPRA' ? '<span class="pos">comprou</span>' : '<span class="neg">vendeu</span>'}</td>
@@ -111,11 +123,13 @@ th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px
 </style></head><body><div class="w">
 <nav><a class="at" href="./">Diário da Demo</a><a href="sala.html">Sala dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
 <header><h1>Diário da Demo</h1><p class="sub">Os 3 bots operando ao vivo com dinheiro de mentira desde ${e.inicio.split('-').reverse().join('/')}. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em ${horario} (Brasília).</p></header>
+<section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos 3 bots, começando com US$ 3.000 nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
 <div class="resp">
-  <div><div class="r">A equipe começou com</div><div class="v">${us(POR_BOT * BOTS.length)}</div></div>
-  <div><div class="r">Hoje tem</div><div class="v ${cls(total - POR_BOT * BOTS.length)}">${us(total, 2)}</div><div class="${cls(total - POR_BOT * BOTS.length)}">${sinal(total - POR_BOT * BOTS.length)}</div></div>
-  <div><div class="r">Se cada um só tivesse guardado as moedas</div><div class="v ${cls(guardar - POR_BOT)}">${us(guardar * BOTS.length, 2)}</div><div class="${cls(guardar - POR_BOT)}">${sinal((guardar - POR_BOT) * BOTS.length)}</div></div>
+  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">50% / 30% / 20% conforme os últimos 3 meses</span></div><div class="v ${cls(e.cenarios.equipe - total0)}">${us(e.cenarios.equipe, 2)}</div><div class="${cls(e.cenarios.equipe - total0)}">${sinal(e.cenarios.equipe - total0)}</div></div>
+  <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v ${cls(total - total0)}">${us(total, 2)}</div><div class="${cls(total - total0)}">${sinal(total - total0)}</div></div>
+  <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v ${cls(guardar - POR_BOT)}">${us(guardar * BOTS.length, 2)}</div><div class="${cls(guardar - POR_BOT)}">${sinal((guardar - POR_BOT) * BOTS.length)}</div></div>
 </div>
+<p class="sub" style="margin-top:-8px">${Math.abs(e.cenarios.equipe - total) < 1 ? 'Por enquanto os dois cenários estão empatados.' : e.cenarios.equipe > total ? `Por enquanto, dar mais para quem vai melhor está ganhando por ${us(e.cenarios.equipe - total, 2)}.` : `Por enquanto, cada um por si está ganhando por ${us(total - e.cenarios.equipe, 2)}.`} No estudo dos últimos 4,5 anos eles ficaram quase empatados. Veja na <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.</p>
 <section><h2>Como cada bot está</h2><div class="bots" style="margin-top:12px">${cards}</div></section>
 <section class="b"><h2>Compras e vendas</h2><div class="t"><table><thead><tr><th>Dia</th><th>Bot</th><th>Moeda</th><th>O que fez</th><th>Preço (US$)</th><th>Resultado</th></tr></thead><tbody>${ops}</tbody></table></div></section>
 </div></body></html>`;

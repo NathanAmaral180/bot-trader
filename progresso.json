@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-01T03:06:46.634Z",
+ "geradoEm": "2026-12-01T03:12:32.765Z",
  "combinacoesTestadas": 1224,
  "atuais": {
   "surfista": {
@@ -137,7 +137,8 @@
     "mercado": 885.7,
     "surfista": 1000,
     "cruzador": 1000,
-    "pechincheiro": 1013
+    "pechincheiro": 1013,
+    "sozinhos": 1004.33
    }
   },
   {
@@ -220,7 +221,8 @@
     "mercado": 1127.85,
     "surfista": 1000,
     "cruzador": 1000,
-    "pechincheiro": 1013
+    "pechincheiro": 1013,
+    "sozinhos": 1004.33
    }
   },
   {
@@ -303,7 +305,8 @@
     "mercado": 954.75,
     "surfista": 1000,
     "cruzador": 1007.7,
-    "pechincheiro": 1024.55
+    "pechincheiro": 1024.55,
+    "sozinhos": 1010.75
    }
   },
   {
@@ -386,7 +389,8 @@
     "mercado": 950.14,
     "surfista": 1004.7,
     "cruzador": 989.56,
-    "pechincheiro": 1026.8
+    "pechincheiro": 1026.8,
+    "sozinhos": 1007.02
    }
   },
   {
@@ -469,7 +473,8 @@
     "mercado": 1111.49,
     "surfista": 983.3,
     "cruzador": 990.25,
-    "pechincheiro": 1033.48
+    "pechincheiro": 1033.48,
+    "sozinhos": 1002.34
    }
   },
   {
@@ -552,7 +557,8 @@
     "mercado": 978.32,
     "surfista": 983.3,
     "cruzador": 970.45,
-    "pechincheiro": 1039.57
+    "pechincheiro": 1039.57,
+    "sozinhos": 997.77
    }
   },
   {
@@ -635,7 +641,8 @@
     "mercado": 891.18,
     "surfista": 983.3,
     "cruzador": 971.71,
-    "pechincheiro": 1022.73
+    "pechincheiro": 1022.73,
+    "sozinhos": 992.58
    }
   },
   {
@@ -718,7 +725,8 @@
     "mercado": 1206.15,
     "surfista": 992.64,
     "cruzador": 976.28,
-    "pechincheiro": 1022.73
+    "pechincheiro": 1022.73,
+    "sozinhos": 997.22
    }
   },
   {
@@ -801,7 +809,8 @@
     "mercado": 1110.72,
     "surfista": 997.31,
     "cruzador": 962.02,
-    "pechincheiro": 1022.43
+    "pechincheiro": 1022.43,
+    "sozinhos": 993.92
    }
   },
   {
@@ -884,7 +893,8 @@
     "mercado": 1335.65,
     "surfista": 1012.07,
     "cruzador": 951.44,
-    "pechincheiro": 1031.22
+    "pechincheiro": 1031.22,
+    "sozinhos": 998.24
    }
   },
   {
@@ -967,7 +977,8 @@
     "mercado": 1332.88,
     "surfista": 1008.63,
     "cruzador": 945.45,
-    "pechincheiro": 1033.49
+    "pechincheiro": 1033.49,
+    "sozinhos": 995.85
    }
   },
   {
@@ -1050,7 +1061,8 @@
     "mercado": 1257.41,
     "surfista": 1008.63,
     "cruzador": 932.02,
-    "pechincheiro": 1034.21
+    "pechincheiro": 1034.21,
+    "sozinhos": 991.62
    }
   },
   {
@@ -1133,7 +1145,8 @@
     "mercado": 1209.42,
     "surfista": 1013.37,
     "cruzador": 932.58,
-    "pechincheiro": 1060.07
+    "pechincheiro": 1060.07,
+    "sozinhos": 1002
    }
   },
   {
@@ -1216,7 +1229,8 @@
     "mercado": 1345.86,
     "surfista": 990.26,
     "cruzador": 914.21,
-    "pechincheiro": 1054.02
+    "pechincheiro": 1054.02,
+    "sozinhos": 986.17
    }
   },
   {
@@ -1299,7 +1313,8 @@
     "mercado": 1158.94,
     "surfista": 990.26,
     "cruzador": 908.36,
-    "pechincheiro": 986.04
+    "pechincheiro": 986.04,
+    "sozinhos": 961.55
    }
   },
   {
@@ -1382,7 +1397,8 @@
     "mercado": 1218.61,
     "surfista": 994.92,
     "cruzador": 894.55,
-    "pechincheiro": 1011.08
+    "pechincheiro": 1011.08,
+    "sozinhos": 966.85
    }
   },
   {
@@ -1465,7 +1481,8 @@
     "mercado": 1506.77,
     "surfista": 1004.47,
     "cruzador": 922.91,
-    "pechincheiro": 1094.09
+    "pechincheiro": 1094.09,
+    "sozinhos": 1007.16
    }
   },
   {
@@ -1548,7 +1565,8 @@
     "mercado": 1809.66,
     "surfista": 975.24,
     "cruzador": 937.21,
-    "pechincheiro": 1094.42
+    "pechincheiro": 1094.42,
+    "sozinhos": 1002.29
    }
   },
   {
@@ -1631,7 +1649,8 @@
     "mercado": 2226.21,
     "surfista": 1113.82,
     "cruzador": 987.26,
-    "pechincheiro": 1095.74
+    "pechincheiro": 1095.74,
+    "sozinhos": 1065.61
    }
   },
   {
@@ -1714,7 +1733,8 @@
     "mercado": 2025.07,
     "surfista": 1072.5,
     "cruzador": 920.92,
-    "pechincheiro": 1091.68
+    "pechincheiro": 1091.68,
+    "sozinhos": 1028.36
    }
   },
   {
@@ -1797,7 +1817,8 @@
     "mercado": 2890.07,
     "surfista": 1393.6,
     "cruzador": 1055.46,
-    "pechincheiro": 1112.53
+    "pechincheiro": 1112.53,
+    "sozinhos": 1187.2
    }
   },
   {
@@ -1880,7 +1901,8 @@
     "mercado": 3745.23,
     "surfista": 1502.58,
     "cruzador": 1100.85,
-    "pechincheiro": 1112.53
+    "pechincheiro": 1112.53,
+    "sozinhos": 1238.65
    }
   },
   {
@@ -1963,7 +1985,8 @@
     "mercado": 3036.87,
     "surfista": 1502.58,
     "cruzador": 1085.44,
-    "pechincheiro": 1080.71
+    "pechincheiro": 1080.71,
+    "sozinhos": 1222.91
    }
   },
   {
@@ -2046,7 +2069,8 @@
     "mercado": 3521.49,
     "surfista": 1469.67,
     "cruzador": 1116.05,
-    "pechincheiro": 1134.75
+    "pechincheiro": 1134.75,
+    "sozinhos": 1240.16
    }
   },
   {
@@ -2129,7 +2153,8 @@
     "mercado": 3103.6,
     "surfista": 1455.12,
     "cruzador": 1116.05,
-    "pechincheiro": 1048.06
+    "pechincheiro": 1048.06,
+    "sozinhos": 1206.41
    }
   },
   {
@@ -2212,7 +2237,8 @@
     "mercado": 3391.48,
     "surfista": 1466.04,
     "cruzador": 1149.75,
-    "pechincheiro": 1066.29
+    "pechincheiro": 1066.29,
+    "sozinhos": 1227.36
    }
   },
   {
@@ -2295,7 +2321,8 @@
     "mercado": 2871.58,
     "surfista": 1466.04,
     "cruzador": 1111.12,
-    "pechincheiro": 1042.3
+    "pechincheiro": 1042.3,
+    "sozinhos": 1206.49
    }
   },
   {
@@ -2378,7 +2405,8 @@
     "mercado": 3211.22,
     "surfista": 1611.18,
     "cruzador": 1169.01,
-    "pechincheiro": 1143.51
+    "pechincheiro": 1143.51,
+    "sozinhos": 1307.9
    }
   },
   {
@@ -2461,7 +2489,8 @@
     "mercado": 3235.72,
     "surfista": 1630.19,
     "cruzador": 1189.7,
-    "pechincheiro": 1132.19
+    "pechincheiro": 1132.19,
+    "sozinhos": 1317.36
    }
   },
   {
@@ -2544,7 +2573,8 @@
     "mercado": 5399.87,
     "surfista": 2436.31,
     "cruzador": 1208.14,
-    "pechincheiro": 1159.36
+    "pechincheiro": 1159.36,
+    "sozinhos": 1601.27
    }
   },
   {
@@ -2627,7 +2657,8 @@
     "mercado": 5407.37,
     "surfista": 2428.27,
     "cruzador": 1208.14,
-    "pechincheiro": 1161.56
+    "pechincheiro": 1161.56,
+    "sozinhos": 1599.33
    }
   },
   {
@@ -2710,7 +2741,8 @@
     "mercado": 6373.33,
     "surfista": 2327.74,
     "cruzador": 1222.52,
-    "pechincheiro": 1205.93
+    "pechincheiro": 1205.93,
+    "sozinhos": 1585.4
    }
   },
   {
@@ -2793,7 +2825,8 @@
     "mercado": 4843.41,
     "surfista": 2327.74,
     "cruzador": 1150.51,
-    "pechincheiro": 1044.94
+    "pechincheiro": 1044.94,
+    "sozinhos": 1507.73
    }
   },
   {
@@ -2876,7 +2909,8 @@
     "mercado": 4569.63,
     "surfista": 2327.74,
     "cruzador": 1152.81,
-    "pechincheiro": 962.39
+    "pechincheiro": 962.39,
+    "sozinhos": 1480.98
    }
   },
   {
@@ -2959,7 +2993,8 @@
     "mercado": 4486.99,
     "surfista": 2303.77,
     "cruzador": 1164.8,
-    "pechincheiro": 1003.39
+    "pechincheiro": 1003.39,
+    "sozinhos": 1490.65
    }
   },
   {
@@ -3042,7 +3077,8 @@
     "mercado": 5338.22,
     "surfista": 2480.24,
     "cruzador": 1168.29,
-    "pechincheiro": 1003.39
+    "pechincheiro": 1003.39,
+    "sozinhos": 1550.64
    }
   },
   {
@@ -3125,7 +3161,8 @@
     "mercado": 4799.29,
     "surfista": 2403.1,
     "cruzador": 1147.03,
-    "pechincheiro": 966.46
+    "pechincheiro": 966.46,
+    "sozinhos": 1505.53
    }
   },
   {
@@ -3208,7 +3245,8 @@
     "mercado": 6360.25,
     "surfista": 2714.06,
     "cruzador": 1183.39,
-    "pechincheiro": 973.33
+    "pechincheiro": 973.33,
+    "sozinhos": 1623.59
    }
   },
   {
@@ -3291,7 +3329,8 @@
     "mercado": 6833.72,
     "surfista": 2643.5,
     "cruzador": 1232.86,
-    "pechincheiro": 1002.62
+    "pechincheiro": 1002.62,
+    "sozinhos": 1626.33
    }
   },
   {
@@ -3374,7 +3413,8 @@
     "mercado": 6898.67,
     "surfista": 2659.89,
     "cruzador": 1203.64,
-    "pechincheiro": 1002.62
+    "pechincheiro": 1002.62,
+    "sozinhos": 1622.05
    }
   },
   {
@@ -3457,7 +3497,8 @@
     "mercado": 6222.52,
     "surfista": 2609.62,
     "cruzador": 1023.46,
-    "pechincheiro": 1017.26
+    "pechincheiro": 1017.26,
+    "sozinhos": 1550.11
    }
   },
   {
@@ -3540,7 +3581,8 @@
     "mercado": 4598.86,
     "surfista": 2561.86,
     "cruzador": 1019.67,
-    "pechincheiro": 1003.33
+    "pechincheiro": 1003.33,
+    "sozinhos": 1528.28
    }
   },
   {
@@ -3623,7 +3665,8 @@
     "mercado": 4650.72,
     "surfista": 2561.86,
     "cruzador": 1018.14,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1523.33
    }
   },
   {
@@ -3706,7 +3749,8 @@
     "mercado": 4593.64,
     "surfista": 2499.86,
     "cruzador": 1014.37,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1501.4
    }
   },
   {
@@ -3789,7 +3833,8 @@
     "mercado": 3236.4,
     "surfista": 2499.86,
     "cruzador": 1014.37,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1501.4
    }
   },
   {
@@ -3872,7 +3917,8 @@
     "mercado": 3242.87,
     "surfista": 2478.11,
     "cruzador": 988.51,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1485.53
    }
   },
   {
@@ -3955,7 +4001,8 @@
     "mercado": 3417.29,
     "surfista": 2478.11,
     "cruzador": 984.85,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1484.31
    }
   },
   {
@@ -4038,7 +4085,8 @@
     "mercado": 3419.68,
     "surfista": 2478.11,
     "cruzador": 991.54,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1486.55
    }
   },
   {
@@ -4121,7 +4169,8 @@
     "mercado": 2803.77,
     "surfista": 2478.11,
     "cruzador": 991.54,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1486.55
    }
   },
   {
@@ -4204,7 +4253,8 @@
     "mercado": 2764.64,
     "surfista": 2478.11,
     "cruzador": 991.54,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1486.55
    }
   },
   {
@@ -4287,7 +4337,8 @@
     "mercado": 2727.59,
     "surfista": 2478.11,
     "cruzador": 988.47,
-    "pechincheiro": 989.98
+    "pechincheiro": 989.98,
+    "sozinhos": 1485.52
    }
   },
   {
@@ -4370,7 +4421,8 @@
     "mercado": 3098.88,
     "surfista": 2600.04,
     "cruzador": 988.47,
-    "pechincheiro": 988.3
+    "pechincheiro": 988.3,
+    "sozinhos": 1525.6
    }
   },
   {
@@ -4453,7 +4505,8 @@
     "mercado": 2903.99,
     "surfista": 2543.62,
     "cruzador": 977.6,
-    "pechincheiro": 990.87
+    "pechincheiro": 990.87,
+    "sozinhos": 1504.03
    }
   },
   {
@@ -4536,7 +4589,8 @@
     "mercado": 2189.15,
     "surfista": 2543.62,
     "cruzador": 979.75,
-    "pechincheiro": 786.95
+    "pechincheiro": 786.95,
+    "sozinhos": 1436.77
    }
   }
  ],

@@ -91,6 +91,8 @@ async function main() {
     const antes = din.equipe;
     din.equipe *= 1 + equipeLucro / 100; din.mercado *= 1 + hold / 100;
     for (const b of BOTS) din[b.id] *= 1 + bots[b.id].lucro / 100;
+    // Cenário 2 "cada um por si": US$ 1.000 dividido igual no começo e nunca mais mexido
+    din.sozinhos = BOTS.reduce((s, b) => s + din[b.id], 0) / BOTS.length;
     const vencedor = BOTS.reduce((m, b) => (bots[b.id].lucro > bots[m.id].lucro ? b : m)).id;
     const lider = Object.entries(pesos).sort((a, b) => b[1] - a[1])[0][0];
     passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
@@ -147,6 +149,7 @@ function grafico(ps) {
   const series = [
     { k: 'mercado', nome: 'Só guardar', cor: '#6b7785', larg: 1.5, tr: '5 4' },
     ...BOTS.map((b) => ({ k: b.id, nome: b.nome, cor: b.cor, larg: 1.6 })),
+    { k: 'sozinhos', nome: 'Cada um por si', cor: '#9fd3c7', larg: 2.4, tr: '2 3' },
     { k: 'equipe', nome: 'Equipe', cor: '#f2f5f8', larg: 3.2 },
   ];
   const pts = [{ dinheiro: Object.fromEntries(series.map((s) => [s.k, INICIAL])) }, ...ps];
@@ -207,6 +210,23 @@ function pagina(pr) {
     <td>${us(p.dinheiro.equipe)}</td></tr>`;
   }).join('');
 
+  // Os dois cenários de divisão do dinheiro
+  const qSo = piorQueda(ps, 'sozinhos');
+  const difCen = d.equipe - d.sozinhos;
+  const ganhaCen = Math.abs(difCen) < 15 ? null : difCen > 0 ? 'equipe' : 'sozinhos';
+  const cenario = (k, titulo, explica, q) => `<div class="cen${ganhaCen === k ? ' ganha' : ''}">
+    ${ganhaCen === k ? '<span class="cen-selo">GANHANDO</span>' : ''}
+    <h3>${titulo}</h3><p class="mudo">${explica}</p>
+    <div class="lin"><span>Começou com</span><span>${us(INICIAL)}</span></div>
+    <div class="lin"><span>Hoje tem</span><span class="${cls(d[k] - INICIAL)}">${us(d[k])}</span></div>
+    <div class="lin"><span>Ganhou</span><span class="${cls(d[k] - INICIAL)}">${sinal(d[k] - INICIAL)}</span></div>
+    <div class="lin"><span>Pior momento</span><span class="neg">−${us(q.perda)}</span></div></div>`;
+  const textoCen = ganhaCen === null
+    ? `Até agora os dois jeitos estão praticamente empatados (diferença de ${us(Math.abs(difCen))}).`
+    : ganhaCen === 'equipe'
+      ? `Até agora, dar mais dinheiro para quem vai melhor está ganhando por ${us(difCen)}.`
+      : `Até agora, deixar cada um por si está ganhando por ${us(-difCen)}.`;
+
   const veredito = ganhoEquipe > ganhoMercado
     ? `A equipe ganhou mais do que simplesmente guardar as moedas.`
     : ganhoEquipe > 0
@@ -258,6 +278,10 @@ th{position:sticky;top:0;background:var(--painel);text-align:left;font:500 12px 
 td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 .chip{font:700 10px 'IBM Plex Mono',monospace;padding:2px 6px;border-radius:4px;background:rgba(224,168,74,.15);color:var(--ouro);margin-left:4px}
+.cens{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:720px){.cens{grid-template-columns:1fr}}
+.cen{position:relative;border:1px solid var(--linha);border-radius:10px;padding:16px 18px}.cen h3{margin-bottom:2px}.cen p{margin:0 0 8px;font-size:14px}
+.cen.ganha{border:2px solid var(--alta)}.cen-selo{position:absolute;top:-11px;right:14px;background:var(--alta);color:#0f1419;font:800 11px Sora,sans-serif;letter-spacing:.06em;padding:3px 9px;border-radius:4px}
+.lin{display:flex;justify-content:space-between;gap:12px;font:15px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;margin-top:6px}.lin span:first-child{font-family:Inter,sans-serif;color:var(--suave)}
 .aviso{font-size:13px;color:var(--suave);border:1px dashed var(--linha);border-radius:8px;padding:12px 16px;margin:0}
 </style></head><body><div class="w">
 <nav><a href="./">Diário da Demo</a><a href="sala.html">Sala dos Bots</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
@@ -280,6 +304,17 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
     <div><div class="r">Pior momento de quem só guardou</div><div class="v neg">−${us(qMe.perda)}</div><div class="mudo">caiu de ${us(qMe.de.v)} para ${us(qMe.ate.v)} (${mes(qMe.de.d)} → ${mes(qMe.ate.d)})</div></div>
   </div>
   <p class="sub">Maior valor que a equipe já teve: ${us(maxEq)}.</p>
+</section>
+
+<section class="b">
+  <h2>Qual é o melhor jeito de dividir o dinheiro?</h2>
+  <p class="sub">Os mesmos 3 bots, com as mesmas regras, rodando em dois cenários ao mesmo tempo. Só muda quem fica com o dinheiro.</p>
+  <div class="cens">
+    ${cenario('equipe', 'Dar mais para quem vai melhor', 'Todo mês o melhor dos últimos 3 meses recebe 50%, o 2º 30% e o 3º 20%.', qEq)}
+    ${cenario('sozinhos', 'Cada um por si', 'Cada bot recebe US$ 333 no começo e se vira com isso, sem nunca trocar dinheiro.', qSo)}
+  </div>
+  <p class="frase" style="margin-top:14px">${textoCen}</p>
+  <p class="sub">Esse placar não tem fim: todo mês entra mais um mês no estudo e os dois cenários continuam correndo.</p>
 </section>
 
 <section class="b">
