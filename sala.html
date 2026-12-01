@@ -191,7 +191,8 @@ const cv = $('cena'), ctx = cv.getContext('2d');
 const fundo = document.createElement('canvas'), fctx = fundo.getContext('2d');
 let DPR = 1;
 function dimensionar() {
-  DPR = Math.min(2.5, (window.devicePixelRatio || 1) * cv.clientWidth / W);
+  const largura = cv.clientWidth || $('palco').clientWidth || W;
+  DPR = Math.max(.5, Math.min(2.5, (window.devicePixelRatio || 1) * largura / W));
   for (const c of [cv, fundo]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
   desenharFundo();
 }
@@ -703,7 +704,7 @@ function mudarModo(m) {
 $('modoReplay').addEventListener('click', () => mudarModo('replay'));
 $('modoVivo').addEventListener('click', () => mudarModo('vivo'));
 setInterval(() => { if (modo === 'vivo') carregarVivo(); }, 30000);
-addEventListener('resize', () => dimensionar());
+new ResizeObserver(() => dimensionar()).observe($('palco'));
 
 (async function iniciar() {
   cartoes();
