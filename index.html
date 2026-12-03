@@ -21,16 +21,30 @@ h1{font:800 26px Sora,sans-serif;margin:0}h2{font:700 18px Sora,sans-serif;margi
 .t{overflow-x:auto;margin-top:10px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px 8px;border-bottom:1px solid var(--linha)}td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.dias{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.dia{border:1px solid var(--linha);border-radius:10px;background:#131a24}
+.dia summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 14px;font-variant-numeric:tabular-nums}
+.dia-data{font:700 16px Sora,sans-serif}.dia[open] summary{border-bottom:1px solid var(--linha)}
+.dia-bots{list-style:none;margin:0;padding:10px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:700px){.dia-bots{grid-template-columns:1fr}}
+.dia-bots li{border-left:3px solid var(--c);padding:2px 0 2px 10px}.dia-bots li b{color:var(--c);margin-right:8px}.dia-bots li span{font:600 13px 'IBM Plex Mono',monospace}
+.dia-bots li p{margin:4px 0 0;font-size:14px}.troca{color:var(--ouro)}.dia-rodape{margin:0;padding:0 14px 12px;font-size:13px}
 </style></head><body><div class="w">
 <nav><a class="at" href="./">Diário da Demo</a><a href="sala.html">Escritório dos Bots</a><a href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
-<header><h1>Diário da Demo</h1><p class="sub">Os 4 bots operando ao vivo com dinheiro de mentira desde 30/11/2026. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em 03/12/2026, 15:45 (Brasília).</p></header>
+<header><h1>Diário da Demo</h1><p class="sub">Os 4 bots operando ao vivo com dinheiro de mentira desde 30/11/2026. Cada um começou com US$ 1.000. Atualizado a cada hora, última vez em 03/12/2026, 18:58 (Brasília).</p></header>
+<section class="b"><h2>O que eles fizeram, dia a dia</h2>
+<p class="sub">Cada dia fecha às 21h (horário de Brasília), quando os bots tomam as decisões. Toque num dia para ver os detalhes.</p>
+<div class="dias"><details class="dia" open><summary><span class="dia-data">02/12/2026</span><span>Equipe US$ 3.982,58</span><span class="neg">−0,41% no dia</span><span class="mudo">humor 12 · medo extremo</span></summary>
+    <ul class="dia-bots"><li style="--c:#ff8a4c"><b>Surfista</b><span class="pos">US$ 1.000,02 · +0%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li><li style="--c:#4cc3ff"><b>Cruzador</b><span class="pos">US$ 1.000,02 · +0%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li><li style="--c:#b78cff"><b>Pechincheiro</b><span class="pos">US$ 1.000,02 · +0%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li><li style="--c:#ff7eb6"><b>Leitor</b><span class="neg">US$ 982,52 · −1,65%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li></ul>
+    <p class="mudo dia-rodape">Desde o início: equipe −0,44% · só guardar −1,52%</p></details><details class="dia"><summary><span class="dia-data">01/12/2026</span><span>Equipe US$ 3.999,06</span><span class="neg">−0,02% no dia</span><span class="mudo">humor 12 · medo extremo</span></summary>
+    <ul class="dia-bots"><li style="--c:#ff8a4c"><b>Surfista</b><span class="pos">US$ 1.000,02 · +0%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li><li style="--c:#4cc3ff"><b>Cruzador</b><span class="pos">US$ 1.000,02 · +0%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li><li style="--c:#b78cff"><b>Pechincheiro</b><span class="pos">US$ 1.000,02 · +0%</span><p>Não comprou nem vendeu: a regra não deu sinal.</p></li><li style="--c:#ff7eb6"><b>Leitor</b><span class="neg">US$ 999,00 · −0,1%</span><p>Comprou BTC a US$ 59.696,32. Comprou ETH a US$ 1.663,52. Comprou SOL a US$ 72,49. Comprou BNB a US$ 565,92. Comprou XRP a US$ 0,9474. Comprou DOGE a US$ 0,0587.</p></li></ul>
+    <p class="mudo dia-rodape">Desde o início: equipe −0,02% · só guardar +0,13%</p></details></div></section>
 <section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos 4 bots, começando com US$ 4.000 nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
 <div class="resp">
-  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">40% / 30% / 20% / 10% conforme os últimos 3 meses</span></div><div class="v neg">US$ 3.929,54</div><div class="neg">−US$ 70,46</div></div>
-  <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v neg">US$ 3.912,06</div><div class="neg">−US$ 87,94</div></div>
-  <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v neg">US$ 3.656,21</div><div class="neg">−US$ 343,79</div></div>
+  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">40% / 30% / 20% / 10% conforme os últimos 3 meses</span></div><div class="v neg">US$ 3.953,75</div><div class="neg">−US$ 46,25</div></div>
+  <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v neg">US$ 3.940,16</div><div class="neg">−US$ 59,84</div></div>
+  <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v neg">US$ 3.768,77</div><div class="neg">−US$ 231,23</div></div>
 </div>
-<p class="sub" style="margin-top:-8px">Por enquanto, dar mais para quem vai melhor está ganhando por US$ 17,48. No estudo dos últimos 4,5 anos eles ficaram quase empatados. Veja na <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.</p>
+<p class="sub" style="margin-top:-8px">Por enquanto, dar mais para quem vai melhor está ganhando por US$ 13,59. No estudo dos últimos 4,5 anos eles ficaram quase empatados. Veja na <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.</p>
 <section><h2>Como cada bot está</h2><div class="bots" style="margin-top:12px"><article class="bot" style="--c:#ff8a4c">
       <div class="topo"><span class="pos-n">1º</span><h3>Surfista</h3><span class="peso">10% na equipe</span></div>
       <div class="grande pos">US$ 1.000,00</div>
@@ -48,8 +62,8 @@ th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px
       <p class="estado">Esperando: está sem nenhuma moeda agora.</p>
       <p class="regra">Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.</p></article><article class="bot" style="--c:#ff7eb6">
       <div class="topo"><span class="pos-n">4º</span><h3>Leitor</h3><span class="peso">20% na equipe</span></div>
-      <div class="grande neg">US$ 912,06</div>
-      <div class="neg">perdeu US$ 87,94</div>
+      <div class="grande neg">US$ 940,16</div>
+      <div class="neg">perdeu US$ 59,84</div>
       <p class="estado">Comprado em: <strong>BTC, ETH, SOL, BNB, XRP, DOGE</strong></p>
       <p class="regra">Compra quando o Índice de Medo e Ganância cai para 15 ou menos (medo) e vende quando sobe para 50 ou mais.</p></article></div></section>
 <section class="b"><h2>Compras e vendas</h2><div class="t"><table><thead><tr><th>Dia</th><th>Bot</th><th>Moeda</th><th>O que fez</th><th>Preço (US$)</th><th>Resultado</th></tr></thead><tbody><tr><td>2026-12-01</td>

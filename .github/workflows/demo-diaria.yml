@@ -1,10 +1,13 @@
-# Roda a demo do bot de hora em hora e reestuda o mercado uma vez por dia.
+# Roda a demo dos bots e reestuda o mercado uma vez por dia.
 # Nenhuma ordem real é enviada: só dados públicos e dinheiro fictício.
+# Obs.: o GitHub pode atrasar ou pular agendamentos. Quando isso acontece, a próxima execução
+# recupera os dias perdidos, então nenhuma decisão se perde.
 name: Demo diária do bot
 
 on:
   schedule:
-    - cron: '7 * * * *'     # todo hora, no minuto 7
+    - cron: '7 * * * *'     # pedido de hora em hora (o GitHub pode rodar menos vezes)
+    - cron: '20 0 * * *'    # logo depois do fechamento do dia (21h20 em Brasília)
   workflow_dispatch:        # permite rodar na mão pela aba Actions
     inputs:
       estudar:
@@ -14,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: demo
@@ -29,14 +33,15 @@ jobs:
         with:
           node-version: '22'
 
-      # O estudo roda uma vez por dia (logo após fechar a vela diária) ou quando pedido na mão
+      # Estuda se ainda não estudou hoje (em qualquer horário) ou quando pedido na mão
       - name: Estudar o mercado
         run: |
-          HORA=$(date -u +%H)
-          if [ "${{ inputs.estudar }}" = "true" ] || [ "$HORA" = "00" ] || [ ! -f progresso.json ]; then
+          HOJE=$(date -u +%Y-%m-%d)
+          FEITO=$(node -e "try{console.log(require('./progresso.json').geradoEm.slice(0,10))}catch(e){console.log('nunca')}")
+          if [ "${{ inputs.estudar }}" = "true" ] || [ "$FEITO" != "$HOJE" ]; then
             node estudo.mjs
           else
-            echo "Estudo de hoje já feito; pulando."
+            echo "Estudo de hoje já feito ($FEITO); pulando."
           fi
 
       - name: Atualizar carteira fictícia
@@ -44,6 +49,19 @@ jobs:
 
       - name: Publicar relatório como página inicial
         run: cp relatorio.html index.html
+
+      # Abre um "resumo do dia" no repositório. O GitHub avisa o dono do repositório.
+      - name: Avisar o resumo do dia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f resumo-pendente.md ]; then
+            gh label create "resumo do dia" --color FFC857 --description "Resumo diário dos bots" 2>/dev/null || true
+            gh issue create --title "$(cat resumo-titulo.txt)" --body-file resumo-pendente.md --label "resumo do dia" --assignee "${{ github.repository_owner }}"
+            rm -f resumo-pendente.md resumo-titulo.txt
+          else
+            echo "Nenhum dia novo para resumir."
+          fi
 
       - name: Salvar resultado no repositório
         run: |
