@@ -8,42 +8,42 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "ETHUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "SOLUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "BNBUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "XRPUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "DOGEUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         }
       }
     },
@@ -54,42 +54,42 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "ETHUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "SOLUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "BNBUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "XRPUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "DOGEUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         }
       }
     },
@@ -100,42 +100,42 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "ETHUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "SOLUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "BNBUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "XRPUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         },
         "DOGEUSDT": {
           "usdt": 166.66666666666666,
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1796256000000
+          "ultimaVela": 1796342400000
         }
       }
     },
@@ -146,7 +146,7 @@
           "moeda": 0.002789116649066475,
           "entrada": 59696.32,
           "topo": 60751.05,
-          "ultimaVela": 1796256000000,
+          "ultimaVela": 1796342400000,
           "iEntrada": 297
         },
         "ETHUSDT": {
@@ -154,7 +154,7 @@
           "moeda": 0.10008896797153025,
           "entrada": 1663.52,
           "topo": 1698.48,
-          "ultimaVela": 1796256000000,
+          "ultimaVela": 1796342400000,
           "iEntrada": 297
         },
         "SOLUSDT": {
@@ -162,7 +162,7 @@
           "moeda": 2.2968685335908403,
           "entrada": 72.49,
           "topo": 73.75,
-          "ultimaVela": 1796256000000,
+          "ultimaVela": 1796342400000,
           "iEntrada": 297
         },
         "BNBUSDT": {
@@ -170,7 +170,7 @@
           "moeda": 0.2942111959287532,
           "entrada": 565.92,
           "topo": 574.35,
-          "ultimaVela": 1796256000000,
+          "ultimaVela": 1796342400000,
           "iEntrada": 297
         },
         "XRPUSDT": {
@@ -178,7 +178,7 @@
           "moeda": 175.74414186193792,
           "entrada": 0.9474,
           "topo": 0.9574,
-          "ultimaVela": 1796256000000,
+          "ultimaVela": 1796342400000,
           "iEntrada": 297
         },
         "DOGEUSDT": {
@@ -186,7 +186,7 @@
           "moeda": 2835.0076621828707,
           "entrada": 0.05873,
           "topo": 0.06035,
-          "ultimaVela": 1796256000000,
+          "ultimaVela": 1796342400000,
           "iEntrada": 297
         }
       }
@@ -276,6 +276,16 @@
       "guardar": 871.16,
       "equipe": 3863.64,
       "sozinhos": 3869.36
+    },
+    {
+      "data": "2026-12-05",
+      "surfista": 1000,
+      "cruzador": 1000,
+      "pechincheiro": 1000,
+      "leitor": 761.08,
+      "guardar": 762.76,
+      "equipe": 3719.27,
+      "sozinhos": 3761.08
     }
   ],
   "precoInicial": {
@@ -287,16 +297,16 @@
     "DOGEUSDT": 0.05933
   },
   "cenarios": {
-    "equipe": 3863.64,
-    "sozinhos": 3869.36
+    "equipe": 3719.27,
+    "sozinhos": 3761.08
   },
   "ultimoValor": {
     "surfista": 1000,
     "cruzador": 1000,
     "pechincheiro": 1000,
-    "leitor": 869.36
+    "leitor": 761.08
   },
-  "atualizadoEm": "2026-12-04T18:56:18.187Z",
+  "atualizadoEm": "2026-12-05T01:43:38.636Z",
   "dias": {
     "2026-12-01": {
       "data": "2026-12-01",
@@ -453,7 +463,59 @@
         "leitor": "Compra quando o Índice de Medo e Ganância cai para 15 ou menos (medo) e vende quando sobe para 50 ou mais."
       },
       "humor": 13
+    },
+    "2026-12-04": {
+      "data": "2026-12-04",
+      "valores": {
+        "surfista": {
+          "BTCUSDT": 166.67,
+          "ETHUSDT": 166.67,
+          "SOLUSDT": 166.67,
+          "BNBUSDT": 166.67,
+          "XRPUSDT": 166.67,
+          "DOGEUSDT": 166.67
+        },
+        "cruzador": {
+          "BTCUSDT": 166.67,
+          "ETHUSDT": 166.67,
+          "SOLUSDT": 166.67,
+          "BNBUSDT": 166.67,
+          "XRPUSDT": 166.67,
+          "DOGEUSDT": 166.67
+        },
+        "pechincheiro": {
+          "BTCUSDT": 166.67,
+          "ETHUSDT": 166.67,
+          "SOLUSDT": 166.67,
+          "BNBUSDT": 166.67,
+          "XRPUSDT": 166.67,
+          "DOGEUSDT": 166.67
+        },
+        "leitor": {
+          "BTCUSDT": 126.9,
+          "ETHUSDT": 141.57,
+          "SOLUSDT": 132.32,
+          "BNBUSDT": 126.65,
+          "XRPUSDT": 129.28,
+          "DOGEUSDT": 133.36
+        }
+      },
+      "guardar": {
+        "BTCUSDT": 127.08,
+        "ETHUSDT": 141.4,
+        "SOLUSDT": 132.18,
+        "BNBUSDT": 129.21,
+        "XRPUSDT": 129.88,
+        "DOGEUSDT": 132.01
+      },
+      "regras": {
+        "surfista": "Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+        "cruzador": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
+        "pechincheiro": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+        "leitor": "Compra quando o Índice de Medo e Ganância cai para 15 ou menos (medo) e vende quando sobe para 50 ou mais."
+      },
+      "humor": 6
     }
   },
-  "ultimoAviso": "2026-12-03"
+  "ultimoAviso": "2026-12-04"
 }
