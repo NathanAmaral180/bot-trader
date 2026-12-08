@@ -40,13 +40,13 @@
   "regras": 252,
   "meses": 54,
   "dinheiro": {
-   "equipe": 1371.26,
-   "sozinhos": 1638.63,
-   "surfista": 2369.13,
-   "cruzador": 2482.13,
-   "pechincheiro": 693.43,
-   "leitor": 1009.83
+   "equipe": 1256.56,
+   "sozinhos": 1419.72,
+   "surfista": 2255.93,
+   "cruzador": 2041.81,
+   "pechincheiro": 702.43,
+   "leitor": 678.72
   },
-  "quedaEquipe": 13.9
+  "quedaEquipe": 22
  }
 ]
