@@ -6,26 +6,30 @@
 //     Assim o caminho que está dando certo "puxa" mais dinheiro, mas nenhum bot para de explorar.
 //  3. Todos operam o mês seguinte sem conhecer o futuro. Depois avança um mês e repete.
 //
+// O estudo funciona igual à demo ao vivo: as compras continuam abertas quando o mês vira, a regra só muda
+// na virada do mês (de 30 dias, contados a partir de INICIO) e o dinheiro é conferido todos os dias.
+//
 // Gera progresso.json (usado pela demo) e evolucao.html.  Uso: node estudo.mjs
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOEDAS, BOTS, PESOS, LIVROS, buscarVelas, buscarHumor, anexarHumor, simular, nota, combinacoes, descrever, chave } from './estrategia.mjs';
+import { MOEDAS, BOTS, PESOS, TAXA, DIA, buscarVelas, buscarHumor, anexarHumor, passo, simular, nota, combinacoes, descrever, chave } from './estrategia.mjs';
 
 const PASTA = dirname(fileURLToPath(import.meta.url));
 const ARQ = join(PASTA, 'progresso.json');
 const VERS = join(PASTA, 'versoes.json');
 // Cada mudança grande nos bots vira uma "versão", para comparar se melhorou ou piorou
-const VERSAO = { id: 'v3', nome: 'Menos opções, regras mais simples',
-  descricao: 'Mesmos 4 bots e 8 livros, mas sem alvo de lucro e sem stop móvel: só a regra do livro, o stop simples e o filtro de tendência. Menos chance de escolher uma regra que só teve sorte.' };
+const VERSAO = { id: 'v4', nome: 'Estudo igual à vida real',
+  descricao: 'Mesmos bots e mesmas regras da versão 3. Agora quem compra com uma regra vende com a mesma regra, a regra só muda uma vez por mês e o estudo funciona igual à demo ao vivo.' };
 const SO_TESTE = !!process.env.TESTE;   // TESTE=1 só mostra o resultado, sem gravar nada
 const PAG = join(PASTA, 'evolucao.html');
 const JANELA = +(process.env.JANELA || 3);
 const ESCOLHA = process.env.ESCOLHA || 'ano';           // testado: 'trimestres' piorou (veja versoes.json)
 const MARGEM = +(process.env.MARGEM ?? 0);            // testado: 1 piorou um pouco
 const SIMPLES = process.env.SIMPLES !== '0';          // versão 3: regras simples
-const DIA = 86400000, TREINO = 365, TESTE = 30, AQUEC = 200, HISTORICO = 2200, INICIAL = 1000;
+const TREINO = 365, TESTE = 30, AQUEC = 200, INICIAL = 1000;
+const INICIO = Date.parse('2022-07-08T00:00:00Z');    // data fixa: assim os meses do estudo não mudam de lugar a cada dia
 
 const data = (t) => new Date(t).toISOString().slice(0, 10);
 
@@ -41,16 +45,18 @@ async function main() {
   const t0 = Date.now();
   const series = {};
   const humor = await buscarHumor();
-  for (const par of MOEDAS) series[par] = anexarHumor((await buscarVelas(par, HISTORICO)).fechadas, humor);
+  const historico = Math.ceil((Date.now() - INICIO) / DIA) + TREINO + AQUEC + 5;
+  for (const par of MOEDAS) series[par] = anexarHumor((await buscarVelas(par, historico)).fechadas, humor);
   const indice = Object.fromEntries(MOEDAS.map((p) => [p, new Map(series[p].map((v, i) => [v.t, i]))]));
   const btc = series.BTCUSDT;
   // SIMPLES=1: só a regra do livro + stop simples + filtro de tendência (sem alvo de lucro e sem stop móvel)
   const todas = combinacoes().filter((c) => !SIMPLES || (c.alvo === 0 && c.movel === 0));
   const listaDe = Object.fromEntries(BOTS.map((b) => [b.id, todas.filter((c) => b.familias.includes(c.estrategia))]));
 
+  // velas de cada moeda entre `ini` e `fim` (sem incluir o dia `fim`)
   const moedasNo = (ini, fim) => MOEDAS.map((par) => {
-    const a = indice[par].get(ini), b = indice[par].get(fim);
-    return a != null && b != null && a >= AQUEC ? { par, a, b } : null;
+    const a = indice[par].get(ini), u = indice[par].get(fim - DIA);
+    return a != null && u != null && a >= AQUEC ? { par, a, b: u + 1 } : null;
   }).filter(Boolean);
 
   // Como cada regra é avaliada no ano de estudo:
@@ -129,86 +135,102 @@ async function main() {
     return { config: melhor, treino: stats, extra };
   }
 
-  function operar(c, ini, fim) {
-    let lucro = 0, hold = 0, ganhas = 0, fechadas = 0;
-    const moedas = moedasNo(ini, fim);
-    for (const m of moedas) {
-      const s = simular(series[m.par], c, m.a, m.b + 1);
-      lucro += s.lucro; ganhas += s.ganhas; fechadas += s.fechadas;
-      hold += (series[m.par][m.b].close / series[m.par][m.a].close - 1) * 100;
-    }
-    return { lucro: lucro / moedas.length, hold: hold / moedas.length, ganhas, fechadas };
-  }
-
-  // ---------- Caminhada mês a mês ----------
-  const passos = [];
-  const din = { equipe: INICIAL, mercado: INICIAL, ...Object.fromEntries(BOTS.map((b) => [b.id, INICIAL])) };
+  // ---------- Caminhada: mês a mês para estudar, dia a dia para operar ----------
+  const ultimoDia = btc.at(-1).t;
+  const preco = (par, t) => series[par][indice[par].get(t)].close;
+  const novaCarteira = () => Object.fromEntries(MOEDAS.map((p) => [p, { usdt: INICIAL / MOEDAS.length, moeda: 0, entrada: 0, topo: 0, tEntrada: 0, regra: null }]));
+  const carteiras = Object.fromEntries(BOTS.map((b) => [b.id, novaCarteira()]));
+  const investido = (id, t) => MOEDAS.reduce((s, p) => s + carteiras[id][p].moeda * preco(p, t), 0);
+  const valorBot = (id, t) => investido(id, t) + MOEDAS.reduce((s, p) => s + carteiras[id][p].usdt, 0);
+  // "Só guardar": compra as 6 moedas em partes iguais no primeiro dia e nunca mais mexe
+  const guardado = Object.fromEntries(MOEDAS.map((p) => [p, INICIAL / MOEDAS.length * (1 - TAXA) / preco(p, INICIO)]));
+  const passos = [], serie = [];     // serie: quanto cada um tem no fechamento de cada dia
+  const din = { equipe: INICIAL, mercado: INICIAL, ...Object.fromEntries(BOTS.map((b) => [b.id, INICIAL])), sozinhos: INICIAL };
+  let fatias = null;                 // quanto do dinheiro da equipe está com cada bot
   const anterior = {};
-  for (let inicio = btc[AQUEC + TREINO].t; inicio + TESTE * DIA <= btc.at(-1).t; inicio += TESTE * DIA) {
-    const fim = inicio + (TESTE - 1) * DIA;
+  let atuais, pesosAtuais, desde;
+
+  for (let inicio = INICIO; inicio <= ultimoDia + DIA; inicio += TESTE * DIA) {
+    const fim = Math.min(inicio + (TESTE - 1) * DIA, ultimoDia);
     const pesos = calcularPesos(passos.slice(-JANELA));
+    const estudos = Object.fromEntries(BOTS.map((b) => [b.id, aprender(listaDe[b.id], inicio - TREINO * DIA, inicio, anterior[b.id])]));
+    const nomeRegra = (c) => (c ? descrever(c) : 'Ficou parado: nenhuma regra funcionou no último ano.');
+    // o que cada bot usa a partir deste mês (no fim do laço, é o que vale hoje)
+    desde = data(inicio); pesosAtuais = pesos;
+    atuais = Object.fromEntries(BOTS.map((b) => [b.id, { config: estudos[b.id].config, descricao: nomeRegra(estudos[b.id].config) }]));
+    if (inicio > ultimoDia) break;   // o mês começa amanhã: a regra já está escolhida, mas ainda não há dias para operar
+
+    // A equipe redivide o dinheiro na virada do mês, pagando taxa sobre o que estava investido e mudou de mãos
+    const antes = { ...din };
+    const custo = fatias ? BOTS.reduce((s, b) => s + Math.abs(din.equipe * pesos[b.id] - fatias[b.id]) * investido(b.id, inicio - DIA) / din[b.id] * TAXA, 0) : 0;
+    fatias = Object.fromEntries(BOTS.map((b) => [b.id, (din.equipe - custo) * pesos[b.id]]));
+
+    const conta = Object.fromEntries(BOTS.map((b) => [b.id, { ganhas: 0, fechadas: 0 }]));
+    for (let t = inicio; t <= fim; t += DIA) {
+      for (const b of BOTS) {
+        for (const par of MOEDAS) passo(carteiras[b.id][par], series[par], indice[par].get(t), estudos[b.id].config, (o) => {
+          if (o.res == null) return;
+          conta[b.id].fechadas++; if (o.res > 0) conta[b.id].ganhas++;
+        });
+        const agora = valorBot(b.id, t);
+        fatias[b.id] *= agora / din[b.id]; din[b.id] = agora;
+      }
+      din.equipe = BOTS.reduce((s, b) => s + fatias[b.id], 0);
+      // Cenário 2 "cada um por si": US$ 1.000 dividido igual no começo e nunca mais mexido
+      din.sozinhos = BOTS.reduce((s, b) => s + din[b.id], 0) / BOTS.length;
+      din.mercado = MOEDAS.reduce((s, p) => s + guardado[p] * preco(p, t), 0);
+      serie.push({ d: data(t), ...din });
+    }
+
+    const variou = (k) => +((din[k] / antes[k] - 1) * 100).toFixed(2);
     const bots = {};
-    let hold = 0;
     for (const b of BOTS) {
-      const ap = aprender(listaDe[b.id], inicio - TREINO * DIA, inicio, anterior[b.id]);
-      const r = ap.config ? operar(ap.config, inicio, fim) : { lucro: 0, hold: operar(todas[0], inicio, fim).hold, ganhas: 0, fechadas: 0 };
-      hold = r.hold;
-      bots[b.id] = { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Ficou parado: nenhuma regra funcionou no último ano.',
+      const ap = estudos[b.id];
+      bots[b.id] = { config: ap.config, descricao: nomeRegra(ap.config),
         mudou: !!anterior[b.id] && !!ap.config && chave(anterior[b.id]) !== chave(ap.config),
-        lucro: +r.lucro.toFixed(2), ganhas: r.ganhas, fechadas: r.fechadas,
+        lucro: variou(b.id), ...conta[b.id],
         treino: ap.treino ? { lucro: +ap.treino.lucro.toFixed(1), acerto: ap.treino.fechadas ? Math.round(ap.treino.ganhas / ap.treino.fechadas * 100) : null } : null,
         estudo: ap.extra };
       if (ap.config) anterior[b.id] = ap.config;
     }
-    const equipeLucro = BOTS.reduce((s, b) => s + pesos[b.id] * bots[b.id].lucro, 0);
-    const antes = din.equipe;
-    din.equipe *= 1 + equipeLucro / 100; din.mercado *= 1 + hold / 100;
-    for (const b of BOTS) din[b.id] *= 1 + bots[b.id].lucro / 100;
-    // Cenário 2 "cada um por si": US$ 1.000 dividido igual no começo e nunca mais mexido
-    din.sozinhos = BOTS.reduce((s, b) => s + din[b.id], 0) / BOTS.length;
     const vencedor = BOTS.reduce((m, b) => (bots[b.id].lucro > bots[m.id].lucro ? b : m)).id;
     const lider = Object.entries(pesos).sort((a, b) => b[1] - a[1])[0][0];
-    // como cada moeda foi no ano estudado (para os pensamentos no arquivo de preços)
     // humor das pessoas no ano estudado (Índice de Medo e Ganância)
-    const fgAno = series.BTCUSDT.filter((v) => v.t >= inicio - TREINO * DIA && v.t < inicio && v.fg != null).map((v) => v.fg);
+    const fgAno = btc.filter((v) => v.t >= inicio - TREINO * DIA && v.t < inicio && v.fg != null).map((v) => v.fg);
     const humorAno = fgAno.length ? { media: Math.round(fgAno.reduce((a, b) => a + b, 0) / fgAno.length),
       medoExtremo: fgAno.filter((x) => x <= 25).length, euforia: fgAno.filter((x) => x >= 75).length, dias: fgAno.length } : null;
-    const anoMercado = Object.fromEntries(moedasNo(inicio - TREINO * DIA, inicio).map((m) => [m.par.replace('USDT', ''),
-      { de: series[m.par][m.a].close, ate: series[m.par][m.b].close, pct: +((series[m.par][m.b].close / series[m.par][m.a].close - 1) * 100).toFixed(1) }]));
-    passos.push({ inicio: data(inicio), fim: data(fim), bots, pesos, anoMercado, humorAno, lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
-      equipe: +equipeLucro.toFixed(2), ganhoEquipe: +(din.equipe - antes).toFixed(2), mercado: +hold.toFixed(2),
+    // como cada moeda foi no ano estudado (para os pensamentos no arquivo de preços)
+    const anoMercado = Object.fromEntries(moedasNo(inicio - TREINO * DIA, inicio).map((m) => {
+      const de = series[m.par][m.a].close, ate = series[m.par][m.b - 1].close;
+      return [m.par.replace('USDT', ''), { de, ate, pct: +((ate / de - 1) * 100).toFixed(1) }];
+    }));
+    passos.push({ inicio: data(inicio), fim: data(fim), parcial: fim < inicio + (TESTE - 1) * DIA, bots, pesos, anoMercado, humorAno,
+      lider: pesos[lider] > 1 / BOTS.length ? lider : null, vencedor,
+      equipe: variou('equipe'), ganhoEquipe: +(din.equipe - antes.equipe).toFixed(2), mercado: variou('mercado'),
       dinheiro: Object.fromEntries(Object.entries(din).map(([k, v]) => [k, +v.toFixed(2)])) });
   }
-
-  // ---------- O que cada bot usa a partir de hoje ----------
-  const hoje = btc.at(-1).t;
-  const atuais = Object.fromEntries(BOTS.map((b) => {
-    const ap = aprender(listaDe[b.id], hoje - TREINO * DIA, hoje, passos.at(-1)?.bots[b.id]?.config);
-    return [b.id, { config: ap.config, descricao: ap.config ? descrever(ap.config) : 'Parado' }];
-  }));
-  const pesosAtuais = calcularPesos(passos.slice(-JANELA));
+  const quedas = Object.fromEntries(['equipe', 'sozinhos', 'mercado', ...BOTS.map((b) => b.id)].map((k) => [k, piorQueda(serie, k)]));
 
   const antigo = existsSync(ARQ) ? JSON.parse(readFileSync(ARQ, 'utf8')) : {};
-  const diario = (antigo.diario || []).filter((d) => d.data !== data(hoje) && d.bots);
-  diario.push({ data: data(hoje), pesos: pesosAtuais, bots: Object.fromEntries(BOTS.map((b) => [b.id, atuais[b.id].descricao])) });
+  const diario = (antigo.diario || []).filter((d) => d.data !== data(ultimoDia) && d.bots);
+  diario.push({ data: data(ultimoDia), pesos: pesosAtuais, bots: Object.fromEntries(BOTS.map((b) => [b.id, atuais[b.id].descricao])) });
 
   const progresso = { geradoEm: new Date().toISOString(), combinacoesTestadas: todas.length,
-    atuais, pesosAtuais, passos, diario,
+    desde, atuais, pesosAtuais, passos, quedas, diario,
     // humor diário desde um ano antes do primeiro mês estudado (para o gráfico do Leitor no Escritório)
     humor: series.BTCUSDT.filter((v) => v.fg != null && v.t >= new Date(passos[0].inicio).getTime() - TREINO * DIA).map((v) => [data(v.t), v.fg]) };
   // registra o resultado desta versão
-  if (SO_TESTE) { const d = passos.at(-1).dinheiro; console.log(`[teste ESCOLHA=${ESCOLHA} MARGEM=${MARGEM} SIMPLES=${SIMPLES} regras=${todas.length}] equipe ${d.equipe} | sozinhos ${d.sozinhos} | ` + BOTS.map((b) => `${b.nome} ${d[b.id]}`).join(' | ')); return; }
+  if (SO_TESTE) { const d = passos.at(-1).dinheiro; console.log(`[teste ESCOLHA=${ESCOLHA} MARGEM=${MARGEM} SIMPLES=${SIMPLES} regras=${todas.length}] equipe ${d.equipe} (queda ${quedas.equipe.pct}%) | sozinhos ${d.sozinhos} (queda ${quedas.sozinhos.pct}%) | mercado ${d.mercado} (queda ${quedas.mercado.pct}%) | ` + BOTS.map((b) => `${b.nome} ${d[b.id]}`).join(' | ')); return; }
   const versoes = existsSync(VERS) ? JSON.parse(readFileSync(VERS, 'utf8')) : [];
   const dFim = passos.at(-1).dinheiro;
-  let pico = INICIAL, qEq = 0; for (const p of passos) { pico = Math.max(pico, p.dinheiro.equipe); qEq = Math.max(qEq, 1 - p.dinheiro.equipe / pico); }
   const minha = { ...VERSAO, data: (versoes.find((v) => v.id === VERSAO.id)?.data) || data(Date.now()), regras: todas.length, meses: passos.length,
-    dinheiro: { equipe: dFim.equipe, sozinhos: dFim.sozinhos, ...Object.fromEntries(BOTS.map((b) => [b.id, dFim[b.id]])) }, quedaEquipe: +(qEq * 100).toFixed(1) };
+    dinheiro: { equipe: dFim.equipe, sozinhos: dFim.sozinhos, ...Object.fromEntries(BOTS.map((b) => [b.id, dFim[b.id]])) }, quedaEquipe: quedas.equipe.pct };
   const iv = versoes.findIndex((v) => v.id === VERSAO.id);
   if (iv >= 0) versoes[iv] = minha; else versoes.push(minha);
   writeFileSync(VERS, JSON.stringify(versoes, null, 1));
   progresso.versoes = versoes;
   writeFileSync(ARQ, JSON.stringify(progresso, null, 1));
-  writeFileSync(PAG, pagina(progresso));
+  writeFileSync(PAG, pagina(progresso, serie));
 
   const d = passos.at(-1).dinheiro;
   console.log(`Estudo: ${passos.length} meses, ${((Date.now() - t0) / 1000).toFixed(0)}s. US$ 1.000 viraram:`);
@@ -226,18 +248,20 @@ const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'o
 const mes = (d) => `${MESES[+d.slice(5, 7) - 1]}/${d.slice(2, 4)}`;
 const BOT = Object.fromEntries(BOTS.map((b) => [b.id, b]));
 
-// pior queda: do maior valor até o menor valor depois dele
-function piorQueda(ps, k) {
-  let topo = { v: INICIAL, d: ps[0].inicio }, pior = { de: topo, ate: topo, perda: 0 };
-  for (const p of ps) {
-    const v = p.dinheiro[k];
-    if (v > topo.v) topo = { v, d: p.fim };
-    if (topo.v - v > pior.perda) pior = { de: topo, ate: { v, d: p.fim }, perda: topo.v - v };
+// pior queda (em %) do maior valor até o menor valor depois dele, olhando todos os dias
+function piorQueda(serie, k) {
+  let topo = { v: INICIAL, d: serie[0].d }, pior = { de: topo, ate: topo, pct: 0 };
+  for (const s of serie) {
+    if (s[k] > topo.v) topo = { v: s[k], d: s.d };
+    const pct = (1 - s[k] / topo.v) * 100;
+    if (pct > pior.pct) pior = { de: topo, ate: { v: s[k], d: s.d }, pct };
   }
-  return pior;
+  return { ...pior, pct: +pior.pct.toFixed(1) };
 }
 
-function grafico(ps) {
+// Uma linha por semana, tirada do valor diário
+function grafico(serie) {
+  const ps = serie.filter((_, i) => i % 7 === 6 || i === serie.length - 1);
   const W = 900, H = 320, m = { l: 78, r: 150, t: 16, b: 30 };
   const series = [
     { k: 'mercado', nome: 'Só guardar', cor: '#6b7785', larg: 1.5, tr: '5 4' },
@@ -245,21 +269,21 @@ function grafico(ps) {
     { k: 'sozinhos', nome: 'Cada um por si', cor: '#9fd3c7', larg: 2.4, tr: '2 3' },
     { k: 'equipe', nome: 'Equipe', cor: '#f2f5f8', larg: 3.2 },
   ];
-  const pts = [{ dinheiro: Object.fromEntries(series.map((s) => [s.k, INICIAL])) }, ...ps];
-  const max = Math.max(...pts.flatMap((p) => series.map((s) => p.dinheiro[s.k])));
+  const pts = [Object.fromEntries(series.map((s) => [s.k, INICIAL])), ...ps];
+  const max = Math.max(...pts.flatMap((p) => series.map((s) => p[s.k])));
   const passo = max > 4000 ? 1000 : max > 2000 ? 500 : 250;
   const topo = Math.ceil(max / passo) * passo;
   const x = (i) => m.l + (i / (pts.length - 1)) * (W - m.l - m.r);
   const y = (v) => m.t + (1 - v / topo) * (H - m.t - m.b);
   const ticks = []; for (let t = 0; t <= topo; t += passo) ticks.push(t);
-  const anos = []; ps.forEach((p, i) => { if (!i || p.inicio.slice(0, 4) !== ps[i - 1].inicio.slice(0, 4)) anos.push({ i: i + 1, a: p.inicio.slice(0, 4) }); });
+  const anos = []; ps.forEach((p, i) => { if (!i || p.d.slice(0, 4) !== ps[i - 1].d.slice(0, 4)) anos.push({ i: i + 1, a: p.d.slice(0, 4) }); });
   // rótulos no fim das linhas, sem sobrepor
-  const rot = series.map((s) => ({ ...s, v: pts.at(-1).dinheiro[s.k], y: y(pts.at(-1).dinheiro[s.k]) })).sort((a, b) => a.y - b.y);
+  const rot = series.map((s) => ({ ...s, v: pts.at(-1)[s.k], y: y(pts.at(-1)[s.k]) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < rot.length; i++) if (rot[i].y - rot[i - 1].y < 16) rot[i].y = rot[i - 1].y + 16;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quanto US$ 1.000 virou com cada bot">
   ${ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" class="${t === INICIAL ? 'base' : 'grade'}"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end" class="eixo">${us(t)}</text>`).join('')}
   ${anos.map((a) => `<text x="${x(a.i)}" y="${H - 8}" class="eixo">${a.a}</text>`).join('')}
-  ${series.map((s) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.dinheiro[s.k]).toFixed(1)}`).join('')}" fill="none" stroke="${s.cor}" stroke-width="${s.larg}"${s.tr ? ` stroke-dasharray="${s.tr}"` : ''} stroke-linejoin="round"/>`).join('')}
+  ${series.map((s) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[s.k]).toFixed(1)}`).join('')}" fill="none" stroke="${s.cor}" stroke-width="${s.larg}"${s.tr ? ` stroke-dasharray="${s.tr}"` : ''} stroke-linejoin="round"/>`).join('')}
   ${rot.map((r) => `<text x="${W - m.r + 8}" y="${r.y + 4}" class="rot" fill="${r.cor}">${r.nome} ${us(r.v)}</text>`).join('')}
   </svg>`;
 }
@@ -271,45 +295,47 @@ function secaoVersoes(vs) {
   const linhas = vs.map((v) => { const m = melhor(v); return `<tr><td><strong>${v.nome}</strong><br><span class="mudo" style="white-space:normal">${v.descricao}</span></td>
     <td>${v.regras.toLocaleString('pt-BR')}</td><td class="${cls(v.dinheiro.equipe - INICIAL)}">${us(v.dinheiro.equipe)}</td>
     <td class="${cls(v.dinheiro.sozinhos - INICIAL)}">${us(v.dinheiro.sozinhos)}</td><td>${nomes[m[0]]} (${us(m[1])})</td><td class="neg">−${v.quedaEquipe.toLocaleString('pt-BR')}%</td></tr>`; }).join('');
-  const [a, b] = vs.slice(-2), dif = b.dinheiro.equipe - a.dinheiro.equipe;
+  const [a, b] = vs.slice(-2), dif = b.dinheiro.equipe - a.dinheiro.equipe, perto = Math.abs(dif) < INICIAL * 0.05;
   return `<section class="b"><h2>As versões dos bots</h2>
   <p class="sub">Toda vez que os bots ganham coisas novas para estudar, o estudo inteiro roda de novo. Assim dá para ver se a mudança ajudou de verdade.</p>
   <div class="t"><table><thead><tr><th>Versão</th><th>Regras</th><th>Equipe</th><th>Cada um por si</th><th>Melhor bot</th><th>Pior queda da equipe</th></tr></thead><tbody>${linhas}</tbody></table></div>
-  <p class="frase" style="margin-top:12px">${dif >= 0 ? `A versão nova rendeu ${us(dif)} a mais para a equipe.` : `A versão nova rendeu ${us(-dif)} a menos para a equipe. Mais opções nem sempre ajudam: alguns bots passaram a escolher regras que brilharam no ano anterior e falharam no mês seguinte.`}</p></section>`;
+  <p class="frase" style="margin-top:12px">${perto ? 'As duas últimas versões estão praticamente empatadas: a diferença é pequena demais para dizer que uma é melhor.' : dif >= 0 ? `A versão nova rendeu ${us(dif)} a mais para a equipe.` : `A versão nova rendeu ${us(-dif)} a menos para a equipe. `}</p>
+  <p class="sub">As versões antigas foram medidas de novo em 28/12/2026, do mesmo jeito que a versão 4, para a comparação ser justa. Por isso os números delas são diferentes dos que apareciam antes. A versão 3 foi escolhida olhando estes mesmos anos, então o teste que mais vale daqui para a frente é a <a href="./" style="color:var(--ouro)">demo ao vivo</a>.</p></section>`;
 }
 
-function pagina(pr) {
+function pagina(pr, serie) {
   const ps = pr.passos, ult = ps.at(-1), d = ult.dinheiro;
   const ganhoEquipe = d.equipe - INICIAL, ganhoMercado = d.mercado - INICIAL;
-  const qEq = piorQueda(ps, 'equipe'), qMe = piorQueda(ps, 'mercado');
-  const maxEq = Math.max(...ps.map((p) => p.dinheiro.equipe));
-  const anosTxt = (ps.length / 12).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  const qEq = pr.quedas.equipe, qMe = pr.quedas.mercado;
+  const maxEq = Math.max(...serie.map((s) => s.equipe));
+  const cheios = ps.filter((p) => !p.parcial);   // meses completos, para as médias
+  const anosTxt = (serie.length / 365.25).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
   // Está evoluindo? ganho médio por mês (em US$ a cada US$ 1.000) no 1º ano x último ano
   const mediaMes = (xs) => xs.reduce((s, p) => s + p.equipe, 0) / xs.length * 10;
-  const ini = mediaMes(ps.slice(0, 12)), fim = mediaMes(ps.slice(-12));
-  const mercIni = ps.slice(0, 12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
-  const mercFim = ps.slice(-12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
+  const ini = mediaMes(cheios.slice(0, 12)), fim = mediaMes(cheios.slice(-12));
+  const mercIni = cheios.slice(0, 12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
+  const mercFim = cheios.slice(-12).reduce((s, p) => s + p.mercado, 0) / 12 * 10;
   const dif = fim - ini;
   const evol = dif > 2 ? { txt: 'SIM, EVOLUIU', c: 'pos' } : dif < -2 ? { txt: 'NÃO, PIOROU', c: 'neg' } : { txt: 'FICOU IGUAL', c: 'neutro' };
   const escala = Math.max(Math.abs(ini), Math.abs(fim), Math.abs(mercIni), Math.abs(mercFim), 1);
   const barra = (v, rot, cor) => `<div class="barra"><span class="br-rot">${rot}</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="${v >= 0 ? 'left:50%' : `right:50%`};width:${Math.abs(v) / escala * 50}%;background:${cor}"></span></span><span class="br-num ${cls(v)}">${sinal(v)}</span></div>`;
 
   // Ranking
-  const meses = Object.fromEntries(BOTS.map((b) => [b.id, ps.filter((p) => p.vencedor === b.id).length]));
+  const meses = Object.fromEntries(BOTS.map((b) => [b.id, cheios.filter((p) => p.vencedor === b.id).length]));
   const ranking = BOTS.slice().sort((a, b) => d[b.id] - d[a.id]);
   const cards = ranking.map((b, i) => `<article class="bot" style="--c:${b.cor}">
     <div class="bot-topo"><span class="pos-n">${i + 1}º</span><h3>${b.nome}</h3><span class="peso">${Math.round(pr.pesosAtuais[b.id] * 100)}% do dinheiro hoje</span></div>
     <p class="ideia">${b.ideia}</p>
     <div class="bot-num"><span class="grande ${cls(d[b.id] - INICIAL)}">${us(d[b.id])}</span><span class="mudo">começou com ${us(INICIAL)} · ${sinal(d[b.id] - INICIAL)}</span></div>
-    <p class="mudo pq">Foi o melhor do mês ${meses[b.id]} vezes em ${ps.length}.</p>
+    <p class="mudo pq">Foi o melhor do mês ${meses[b.id]} vezes em ${cheios.length}.</p>
     <p class="regra"><strong>Regra que está usando agora:</strong> ${pr.atuais[b.id].descricao}</p>
   </article>`).join('');
 
   const linhas = ps.slice().reverse().map((p, i, arr) => {
     const prox = arr[i + 1];
     const trocou = prox && p.lider && prox.lider && p.lider !== prox.lider;
-    return `<tr><td>${mes(p.inicio)}</td>
+    return `<tr><td>${mes(p.inicio)}${p.parcial ? ' <span class="mudo">(em andamento)</span>' : ''}</td>
     <td>${p.lider ? `<span class="dot" style="background:${BOT[p.lider].cor}"></span>${BOT[p.lider].nome}${trocou ? ' <span class="chip">NOVO LÍDER</span>' : ''}` : '<span class="mudo">dividido igual</span>'}</td>
     <td><span class="dot" style="background:${BOT[p.vencedor].cor}"></span>${BOT[p.vencedor].nome}</td>
     <td class="${cls(p.ganhoEquipe)}">${sinal(p.ganhoEquipe)}</td>
@@ -318,16 +344,16 @@ function pagina(pr) {
   }).join('');
 
   // Os dois cenários de divisão do dinheiro
-  const qSo = piorQueda(ps, 'sozinhos');
+  const qSo = pr.quedas.sozinhos;
   const difCen = d.equipe - d.sozinhos;
-  const ganhaCen = Math.abs(difCen) < 15 ? null : difCen > 0 ? 'equipe' : 'sozinhos';
+  const ganhaCen = Math.abs(difCen) < INICIAL * 0.05 ? null : difCen > 0 ? 'equipe' : 'sozinhos';
   const cenario = (k, titulo, explica, q) => `<div class="cen${ganhaCen === k ? ' ganha' : ''}">
     ${ganhaCen === k ? '<span class="cen-selo">GANHANDO</span>' : ''}
     <h3>${titulo}</h3><p class="mudo">${explica}</p>
     <div class="lin"><span>Começou com</span><span>${us(INICIAL)}</span></div>
     <div class="lin"><span>Hoje tem</span><span class="${cls(d[k] - INICIAL)}">${us(d[k])}</span></div>
     <div class="lin"><span>Ganhou</span><span class="${cls(d[k] - INICIAL)}">${sinal(d[k] - INICIAL)}</span></div>
-    <div class="lin"><span>Pior momento</span><span class="neg">−${us(q.perda)}</span></div></div>`;
+    <div class="lin"><span>Pior momento</span><span class="neg">−${us(q.de.v - q.ate.v)} (−${q.pct.toLocaleString('pt-BR')}%)</span></div></div>`;
   const textoCen = ganhaCen === null
     ? `Até agora os dois jeitos estão praticamente empatados (diferença de ${us(Math.abs(difCen))}).`
     : ganhaCen === 'equipe'
@@ -337,7 +363,7 @@ function pagina(pr) {
   const veredito = ganhoEquipe > ganhoMercado
     ? `A equipe ganhou mais do que simplesmente guardar as moedas.`
     : ganhoEquipe > 0
-      ? `A equipe deu lucro, mas ganhou menos do que simplesmente guardar as moedas. Em troca, perdeu muito menos nas quedas.`
+      ? `A equipe deu lucro, mas ganhou menos do que simplesmente guardar as moedas. ${qEq.pct < qMe.pct ? `Em compensação, a pior queda dela foi de ${qEq.pct.toLocaleString('pt-BR')}%, contra ${qMe.pct.toLocaleString('pt-BR')}% de quem só guardou.` : ''}`
       : `A equipe ainda não deu lucro.`;
 
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -360,7 +386,7 @@ h1{font:800 26px Sora,sans-serif;margin:0;letter-spacing:-.01em}h2{font:700 18px
 .resp .r{font-size:13px;color:var(--suave)}.resp .v{font:700 30px Sora,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}
 .frase{font:600 19px/1.45 Sora,sans-serif;margin:0;max-width:60ch}
 .comp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(max-width:720px){.comp{grid-template-columns:1fr}}
-.comp div{border:1px solid var(--linha);border-radius:8px;padding:12px 14px}.comp .r{font-size:13px;color:var(--suave)}.comp .v{font:600 20px 'IBM Plex Mono',monospace}
+.comp>div{border:1px solid var(--linha);border-radius:8px;padding:12px 14px}.comp .r{font-size:13px;color:var(--suave)}.comp .v{font:600 20px 'IBM Plex Mono',monospace}
 /* evoluiu? */
 .selo{display:inline-block;font:800 14px Sora,sans-serif;letter-spacing:.04em;padding:4px 12px;border-radius:6px;border:2px solid currentColor;margin:10px 0 6px}
 .barras{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -400,7 +426,7 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
   <div class="resp">
     <div><div class="r">A equipe começou com</div><div class="v">${us(INICIAL)}</div><div class="mudo">em ${mes(ps[0].inicio)}</div></div>
     <div><div class="r">Hoje tem</div><div class="v ${cls(ganhoEquipe)}">${us(d.equipe)}</div><div class="${cls(ganhoEquipe)}">${ganhoEquipe >= 0 ? 'ganhou' : 'perdeu'} ${us(Math.abs(ganhoEquipe))} (${pct(ganhoEquipe / 10)})</div></div>
-    <div><div class="r">Pior momento</div><div class="v neg">−${us(qEq.perda)}</div><div class="mudo">caiu de ${us(qEq.de.v)} para ${us(qEq.ate.v)} (${mes(qEq.de.d)} → ${mes(qEq.ate.d)})</div></div>
+    <div><div class="r">Pior momento</div><div class="v neg">−${qEq.pct.toLocaleString('pt-BR')}%</div><div class="mudo">caiu de ${us(qEq.de.v)} para ${us(qEq.ate.v)} (${mes(qEq.de.d)} → ${mes(qEq.ate.d)})</div></div>
   </div>
 </section>
 
@@ -408,9 +434,9 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
   <p class="frase">${veredito}</p>
   <div class="comp">
     <div><div class="r">Se tivesse só comprado e guardado as moedas</div><div class="v ${cls(ganhoMercado)}">${us(d.mercado)}</div><div class="mudo">${ganhoMercado >= 0 ? 'ganharia' : 'perderia'} ${us(Math.abs(ganhoMercado))}</div></div>
-    <div><div class="r">Pior momento de quem só guardou</div><div class="v neg">−${us(qMe.perda)}</div><div class="mudo">caiu de ${us(qMe.de.v)} para ${us(qMe.ate.v)} (${mes(qMe.de.d)} → ${mes(qMe.ate.d)})</div></div>
+    <div><div class="r">Pior momento de quem só guardou</div><div class="v neg">−${qMe.pct.toLocaleString('pt-BR')}%</div><div class="mudo">caiu de ${us(qMe.de.v)} para ${us(qMe.ate.v)} (${mes(qMe.de.d)} → ${mes(qMe.ate.d)})</div></div>
   </div>
-  <p class="sub">Maior valor que a equipe já teve: ${us(maxEq)}.</p>
+  <p class="sub">"Só guardar" é comprar as 6 moedas em partes iguais no primeiro dia e nunca mais mexer. Maior valor que a equipe já teve: ${us(maxEq)}.</p>
 </section>
 
 <section class="b">
@@ -421,7 +447,7 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
     ${cenario('sozinhos', 'Cada um por si', `Cada bot recebe ${us(INICIAL / BOTS.length)} no começo e se vira com isso, sem nunca trocar dinheiro.`, qSo)}
   </div>
   <p class="frase" style="margin-top:14px">${textoCen}</p>
-  <p class="sub">Esse placar não tem fim: todo mês entra mais um mês no estudo e os dois cenários continuam correndo.</p>
+  <p class="sub">Esse placar não tem fim: todo mês entram mais dias no estudo e os dois cenários continuam correndo.</p>
 </section>
 
 ${secaoVersoes(pr.versoes || [])}
@@ -448,7 +474,7 @@ ${secaoVersoes(pr.versoes || [])}
 <section class="b">
   <h2>Quanto US$ 1.000 virou</h2>
   <p class="sub">A linha branca grossa é a equipe. A tracejada cinza é quem só comprou e guardou.</p>
-  <div class="gwrap">${grafico(ps)}</div>
+  <div class="gwrap">${grafico(serie)}</div>
 </section>
 
 <section class="b">
@@ -462,7 +488,7 @@ ${secaoVersoes(pr.versoes || [])}
   <div class="passos3">
     <div><b>1. Estuda o passado</b>Todo mês, cada bot olha o último ano e testa centenas de regras do seu caminho para achar a melhor.</div>
     <div><b>2. Opera sem ver o futuro</b>Usa essa regra no mês seguinte, que ele nunca viu. É isso que torna o teste honesto.</div>
-    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos últimos 3 meses recebe mais dinheiro. Depois avança um mês e repete.</div>
+    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos últimos 3 meses recebe mais dinheiro. Depois avança um mês e repete. As compras continuam abertas na virada, como na demo ao vivo.</div>
   </div>
 </section>
 

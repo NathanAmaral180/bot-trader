@@ -2,6 +2,7 @@
 // Cada "família" de regra vem de um método conhecido de livros e artigos (veja LIVROS).
 
 export const TAXA = 0.001;               // 0,1% por operação
+export const DIA = 86400000;             // um dia em milissegundos
 export const MOEDAS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'DOGEUSDT'];
 
 const FONTES = [
@@ -114,14 +115,18 @@ function martelo(velas, i) {
 }
 
 // ---------- Uma vela de decisão ----------
-// carteira: { usdt, moeda, entrada, topo, iEntrada }. Chama aoOperar({ tipo, preco, res }) quando opera.
-export function passo(carteira, velas, i, c, aoOperar) {
+// carteira: { usdt, moeda, entrada, topo, tEntrada, regra }. Chama aoOperar({ tipo, preco, res }) quando opera.
+// Quem comprou com uma regra vende com a mesma regra: trocar de regra só vale para as compras novas.
+// `regraAtual` pode ser null (bot parado): ele não compra, mas continua cuidando do que já tem.
+export function passo(carteira, velas, i, regraAtual, aoOperar) {
+  const c = carteira.moeda > 0 ? (carteira.regra || regraAtual) : regraAtual;
+  if (!c) return;
   const ind = indicadores(velas), v = velas[i], p = v.close, r = ind.rsi, e = c.estrategia;
   const resultado = (saida) => ((saida / carteira.entrada) * (1 - TAXA) ** 2 - 1) * 100;
   const vender = (preco, tipo) => {
     carteira.usdt = carteira.moeda * preco * (1 - TAXA);
     aoOperar({ tipo, preco, res: resultado(preco) });
-    carteira.moeda = 0;
+    carteira.moeda = 0; carteira.regra = null;
   };
   if (carteira.moeda > 0) {
     const nivelMovel = carteira.topo * (1 - c.movel);
@@ -132,7 +137,7 @@ export function passo(carteira, velas, i, c, aoOperar) {
     else if (e === 'momentum') sair = i >= c.olhar && p < velas[i - c.olhar].close;
     else if (e === 'macd') { const m = ind.macd(c.mRap, c.mLen, 9); sair = m.linha[i] != null && m.linha[i] < m.sinal[i]; }
     else if (e === 'bollinger') { const b = ind.bollinger(20, c.bk); sair = (c.bSaida === 'meio' ? b.meio[i] : b.alto[i]) != null && p > (c.bSaida === 'meio' ? b.meio[i] : b.alto[i]); }
-    else if (e === 'velas') sair = i - carteira.iEntrada >= c.segurar;
+    else if (e === 'velas') sair = v.t - carteira.tEntrada >= c.segurar * DIA;
     else if (e === 'humor') sair = v.fg != null && v.fg >= c.fgVenda;
     if (c.stop > 0 && v.low <= carteira.entrada * (1 - c.stop)) vender(Math.min(v.open, carteira.entrada * (1 - c.stop)), 'STOP');
     else if (c.movel > 0 && v.low <= nivelMovel) vender(Math.min(v.open, nivelMovel), 'STOP');
@@ -155,7 +160,7 @@ export function passo(carteira, velas, i, c, aoOperar) {
   else if (e === 'velas') entrar = i >= 1 && (c.padrao === 'engolfo' ? engolfoDeAlta(velas, i) : martelo(velas, i));
   else if (e === 'humor') entrar = v.fg != null && v.fg <= c.fgCompra;
   if (entrar) {
-    carteira.moeda = carteira.usdt * (1 - TAXA) / p; carteira.entrada = p; carteira.topo = p; carteira.iEntrada = i; carteira.usdt = 0;
+    carteira.moeda = carteira.usdt * (1 - TAXA) / p; carteira.entrada = p; carteira.topo = p; carteira.tEntrada = v.t; carteira.regra = c; carteira.usdt = 0;
     aoOperar({ tipo: 'COMPRA', preco: p });
   }
 }
@@ -163,7 +168,7 @@ export function passo(carteira, velas, i, c, aoOperar) {
 // Simula de `de` até `ate` (exclusivo). Começa e termina sem posição aberta.
 // Se `diario` for uma lista, cada venda é anotada nela ({ t, res }).
 export function simular(velas, c, de, ate, diario) {
-  const cart = { usdt: 1000, moeda: 0, entrada: 0, topo: 0, iEntrada: 0 };
+  const cart = { usdt: 1000, moeda: 0, entrada: 0, topo: 0, tEntrada: 0, regra: null };
   let pico = 1000, queda = 0, fechadas = 0, ganhas = 0;
   for (let i = Math.max(de, 1); i < ate; i++) {
     passo(cart, velas, i, c, (o) => {

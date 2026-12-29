@@ -7,7 +7,8 @@ Nada aqui usa dinheiro real nem se conecta a uma conta. Tudo usa preços públic
 | Arquivo | O que é |
 |---|---|
 | `painel.html` | Mesa de Treino: backtest visual, otimizador e teste em todas as moedas |
-| `demo-diario.mjs` | Roda a estratégia escolhida uma vez por dia com US$ 1.000 fictícios em 6 moedas |
+| `estudo.mjs` | Estuda o passado, escolhe a regra de cada bot (uma vez por mês) e gera `progresso.json` e `evolucao.html` |
+| `demo-diario.mjs` | Roda os 4 bots ao vivo com dinheiro fictício, usando as regras do estudo |
 | `relatorio.html` / `index.html` | Diário da Demo, gerado pelo script |
 | `carteira-demo.json` | Estado da carteira fictícia (não apague, ou a demo recomeça) |
 | `.github/workflows/demo-diaria.yml` | Faz o GitHub rodar a demo sozinho todo dia |

@@ -18,7 +18,7 @@ h1{font:800 26px Sora,sans-serif;margin:0;letter-spacing:-.01em}h2{font:700 18px
 .resp .r{font-size:13px;color:var(--suave)}.resp .v{font:700 30px Sora,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0}
 .frase{font:600 19px/1.45 Sora,sans-serif;margin:0;max-width:60ch}
 .comp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(max-width:720px){.comp{grid-template-columns:1fr}}
-.comp div{border:1px solid var(--linha);border-radius:8px;padding:12px 14px}.comp .r{font-size:13px;color:var(--suave)}.comp .v{font:600 20px 'IBM Plex Mono',monospace}
+.comp>div{border:1px solid var(--linha);border-radius:8px;padding:12px 14px}.comp .r{font-size:13px;color:var(--suave)}.comp .v{font:600 20px 'IBM Plex Mono',monospace}
 /* evoluiu? */
 .selo{display:inline-block;font:800 14px Sora,sans-serif;letter-spacing:.04em;padding:4px 12px;border-radius:6px;border:2px solid currentColor;margin:10px 0 6px}
 .barras{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -52,23 +52,23 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
 <nav><a href="./">Diário da Demo</a><a href="sala.html">Escritório dos Bots</a><a class="at" href="evolucao.html">Evolução</a><a href="painel.html">Mesa de Treino</a></nav>
 
 <header><h1>Evolução dos Bots</h1>
-<p class="sub">Simulação com dinheiro de mentira, desde jul/22 (4,5 anos), em 6 criptomoedas. Atualizada em 28/12/2026.</p></header>
+<p class="sub">Simulação com dinheiro de mentira, desde jul/22 (4,5 anos), em 6 criptomoedas. Atualizada em 29/12/2026.</p></header>
 
 <section>
   <div class="resp">
     <div><div class="r">A equipe começou com</div><div class="v">US$ 1.000</div><div class="mudo">em jul/22</div></div>
-    <div><div class="r">Hoje tem</div><div class="v pos">US$ 1.604</div><div class="pos">ganhou US$ 604 (+60,4%)</div></div>
-    <div><div class="r">Pior momento</div><div class="v neg">−US$ 405</div><div class="mudo">caiu de US$ 2.009 para US$ 1.604 (set/25 → nov/26)</div></div>
+    <div><div class="r">Hoje tem</div><div class="v pos">US$ 1.527</div><div class="pos">ganhou US$ 527 (+52,7%)</div></div>
+    <div><div class="r">Pior momento</div><div class="v neg">−31,4%</div><div class="mudo">caiu de US$ 2.189 para US$ 1.501 (jan/25 → fev/26)</div></div>
   </div>
 </section>
 
 <section class="b">
-  <p class="frase">A equipe deu lucro, mas ganhou menos do que simplesmente guardar as moedas. Em troca, perdeu muito menos nas quedas.</p>
+  <p class="frase">A equipe deu lucro, mas ganhou menos do que simplesmente guardar as moedas. Em compensação, a pior queda dela foi de 31,4%, contra 72,6% de quem só guardou.</p>
   <div class="comp">
-    <div><div class="r">Se tivesse só comprado e guardado as moedas</div><div class="v pos">US$ 2.997</div><div class="mudo">ganharia US$ 1.997</div></div>
-    <div><div class="r">Pior momento de quem só guardou</div><div class="v neg">−US$ 4.815</div><div class="mudo">caiu de US$ 7.812 para US$ 2.997 (set/25 → dez/26)</div></div>
+    <div><div class="r">Se tivesse só comprado e guardado as moedas</div><div class="v pos">US$ 1.670</div><div class="mudo">ganharia US$ 670</div></div>
+    <div><div class="r">Pior momento de quem só guardou</div><div class="v neg">−72,6%</div><div class="mudo">caiu de US$ 5.568 para US$ 1.525 (out/25 → dez/26)</div></div>
   </div>
-  <p class="sub">Maior valor que a equipe já teve: US$ 2.009.</p>
+  <p class="sub">"Só guardar" é comprar as 6 moedas em partes iguais no primeiro dia e nunca mais mexer. Maior valor que a equipe já teve: US$ 2.189.</p>
 </section>
 
 <section class="b">
@@ -79,71 +79,74 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
     
     <h3>Dar mais para quem vai melhor</h3><p class="mudo">Todo mês o melhor dos últimos 3 meses recebe 40%, o 2º 30%, o 3º 20% e o 4º 10%.</p>
     <div class="lin"><span>Começou com</span><span>US$ 1.000</span></div>
-    <div class="lin"><span>Hoje tem</span><span class="pos">US$ 1.604</span></div>
-    <div class="lin"><span>Ganhou</span><span class="pos">+US$ 604</span></div>
-    <div class="lin"><span>Pior momento</span><span class="neg">−US$ 405</span></div></div>
-    <div class="cen ganha">
-    <span class="cen-selo">GANHANDO</span>
+    <div class="lin"><span>Hoje tem</span><span class="pos">US$ 1.527</span></div>
+    <div class="lin"><span>Ganhou</span><span class="pos">+US$ 527</span></div>
+    <div class="lin"><span>Pior momento</span><span class="neg">−US$ 688 (−31,4%)</span></div></div>
+    <div class="cen">
+    
     <h3>Cada um por si</h3><p class="mudo">Cada bot recebe US$ 250 no começo e se vira com isso, sem nunca trocar dinheiro.</p>
     <div class="lin"><span>Começou com</span><span>US$ 1.000</span></div>
-    <div class="lin"><span>Hoje tem</span><span class="pos">US$ 1.759</span></div>
-    <div class="lin"><span>Ganhou</span><span class="pos">+US$ 759</span></div>
-    <div class="lin"><span>Pior momento</span><span class="neg">−US$ 356</span></div></div>
+    <div class="lin"><span>Hoje tem</span><span class="pos">US$ 1.511</span></div>
+    <div class="lin"><span>Ganhou</span><span class="pos">+US$ 511</span></div>
+    <div class="lin"><span>Pior momento</span><span class="neg">−US$ 644 (−30,1%)</span></div></div>
   </div>
-  <p class="frase" style="margin-top:14px">Até agora, deixar cada um por si está ganhando por US$ 155.</p>
-  <p class="sub">Esse placar não tem fim: todo mês entra mais um mês no estudo e os dois cenários continuam correndo.</p>
+  <p class="frase" style="margin-top:14px">Até agora os dois jeitos estão praticamente empatados (diferença de US$ 16).</p>
+  <p class="sub">Esse placar não tem fim: todo mês entram mais dias no estudo e os dois cenários continuam correndo.</p>
 </section>
 
 <section class="b"><h2>As versões dos bots</h2>
   <p class="sub">Toda vez que os bots ganham coisas novas para estudar, o estudo inteiro roda de novo. Assim dá para ver se a mudança ajudou de verdade.</p>
   <div class="t"><table><thead><tr><th>Versão</th><th>Regras</th><th>Equipe</th><th>Cada um por si</th><th>Melhor bot</th><th>Pior queda da equipe</th></tr></thead><tbody><tr><td><strong>3 bots, 3 livros</strong><br><span class="mudo" style="white-space:normal">Surfista (Regra das Tartarugas), Cruzador (médias) e Pechincheiro (RSI). 1.224 regras.</span></td>
-    <td>1.224</td><td class="pos">US$ 1.460</td>
-    <td class="pos">US$ 1.437</td><td>Surfista (US$ 2.544)</td><td class="neg">−14,2%</td></tr><tr><td><strong>4 bots, 8 livros</strong><br><span class="mudo" style="white-space:normal">Entrou o Leitor (Índice de Medo e Ganância). Surfista ganhou Momentum, Cruzador ganhou MACD, Pechincheiro ganhou Bandas de Bollinger e padrões de velas.</span></td>
-    <td>3.024</td><td class="pos">US$ 1.190</td>
-    <td class="pos">US$ 1.295</td><td>Surfista (US$ 2.047)</td><td class="neg">−22,5%</td></tr><tr><td><strong>Menos opções, regras mais simples</strong><br><span class="mudo" style="white-space:normal">Mesmos 4 bots e 8 livros, mas sem alvo de lucro e sem stop móvel: só a regra do livro, o stop simples e o filtro de tendência. Menos chance de escolher uma regra que só teve sorte.</span></td>
-    <td>252</td><td class="pos">US$ 1.604</td>
-    <td class="pos">US$ 1.759</td><td>Cruzador (US$ 2.410)</td><td class="neg">−20,2%</td></tr></tbody></table></div>
-  <p class="frase" style="margin-top:12px">A versão nova rendeu US$ 414 a mais para a equipe.</p></section>
+    <td>1.224</td><td class="pos">US$ 1.006</td>
+    <td class="pos">US$ 1.120</td><td>Surfista (US$ 1.820)</td><td class="neg">−35%</td></tr><tr><td><strong>4 bots, 8 livros</strong><br><span class="mudo" style="white-space:normal">Entrou o Leitor (Índice de Medo e Ganância). Surfista ganhou Momentum, Cruzador ganhou MACD, Pechincheiro ganhou Bandas de Bollinger e padrões de velas.</span></td>
+    <td>3.024</td><td class="pos">US$ 1.026</td>
+    <td class="pos">US$ 1.197</td><td>Surfista (US$ 1.808)</td><td class="neg">−37,1%</td></tr><tr><td><strong>Menos opções, regras mais simples</strong><br><span class="mudo" style="white-space:normal">Mesmos 4 bots e 8 livros, mas sem alvo de lucro e sem stop móvel: só a regra do livro, o stop simples e o filtro de tendência. Menos chance de escolher uma regra que só teve sorte.</span></td>
+    <td>252</td><td class="pos">US$ 1.562</td>
+    <td class="pos">US$ 1.499</td><td>Cruzador (US$ 1.925)</td><td class="neg">−30,4%</td></tr><tr><td><strong>Estudo igual à vida real</strong><br><span class="mudo" style="white-space:normal">Mesmos bots e mesmas regras da versão 3. Agora quem compra com uma regra vende com a mesma regra, a regra só muda uma vez por mês e o estudo funciona igual à demo ao vivo.</span></td>
+    <td>252</td><td class="pos">US$ 1.527</td>
+    <td class="pos">US$ 1.511</td><td>Surfista (US$ 1.902)</td><td class="neg">−31,4%</td></tr></tbody></table></div>
+  <p class="frase" style="margin-top:12px">As duas últimas versões estão praticamente empatadas: a diferença é pequena demais para dizer que uma é melhor.</p>
+  <p class="sub">As versões antigas foram medidas de novo em 28/12/2026, do mesmo jeito que a versão 4, para a comparação ser justa. Por isso os números delas são diferentes dos que apareciam antes. A versão 3 foi escolhida olhando estes mesmos anos, então o teste que mais vale daqui para a frente é a <a href="./" style="color:var(--ouro)">demo ao vivo</a>.</p></section>
 
 <section class="b">
   <h2>Ele está evoluindo?</h2>
   <div class="selo neg">NÃO, PIOROU</div>
   <p class="sub" style="margin-top:0">Quanto a equipe ganhava por mês, em média, a cada US$ 1.000. Comparando o primeiro ano com o último ano.</p>
   <div class="barras">
-    <div class="barra"><span class="br-rot">Equipe no 1º ano</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="left:50%;width:9.82926829268293%;background:#8b98a6"></span></span><span class="br-num pos">+US$ 7</span></div>
-    <div class="barra"><span class="br-rot">Equipe no último ano</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="right:50%;width:13.365853658536592%;background:#f2f5f8"></span></span><span class="br-num neg">−US$ 9</span></div>
-    <div class="barra"><span class="br-rot"><span class="mudo">Mercado no 1º ano</span></span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="left:50%;width:50%;background:#3a4654"></span></span><span class="br-num pos">+US$ 34</span></div>
-    <div class="barra"><span class="br-rot"><span class="mudo">Mercado no último ano</span></span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="right:50%;width:41.000000000000014%;background:#3a4654"></span></span><span class="br-num neg">−US$ 28</span></div>
+    <div class="barra"><span class="br-rot">Equipe no 1º ano</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="left:50%;width:3.699788583509514%;background:#8b98a6"></span></span><span class="br-num pos">+US$ 3</span></div>
+    <div class="barra"><span class="br-rot">Equipe no último ano</span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="right:50%;width:8.706515471843167%;background:#f2f5f8"></span></span><span class="br-num neg">−US$ 8</span></div>
+    <div class="barra"><span class="br-rot"><span class="mudo">Mercado no 1º ano</span></span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="left:50%;width:29.329233134729964%;background:#3a4654"></span></span><span class="br-num pos">+US$ 25</span></div>
+    <div class="barra"><span class="br-rot"><span class="mudo">Mercado no último ano</span></span><span class="br-trilho"><span class="br-meio"></span><span class="br-val" style="right:50%;width:50%;background:#3a4654"></span></span><span class="br-num neg">−US$ 43</span></div>
   </div>
-  <p class="sub">No último ano a equipe ganha US$ 16 a menos por mês do que no começo. No último ano ela foi melhor que o mercado, que caiu.</p>
+  <p class="sub">No último ano a equipe ganha US$ 11 a menos por mês do que no começo. No último ano ela foi melhor que o mercado, que caiu.</p>
 </section>
 
 <section>
   <h2>A corrida dos bots</h2>
   <p class="sub">Cada bot segue um caminho diferente e estuda sozinho para melhorar nele. Todo mês, quem foi melhor nos últimos 3 meses recebe 40% do dinheiro da equipe, o 2º 30%, o 3º 20% e o 4º 10%. Assim o caminho que está dando certo puxa os outros, mas ninguém para de tentar.</p>
-  <div class="bots" style="margin-top:14px"><article class="bot" style="--c:#4cc3ff">
-    <div class="bot-topo"><span class="pos-n">1º</span><h3>Cruzador</h3><span class="peso">30% do dinheiro hoje</span></div>
-    <p class="ideia">Usa médias do preço: compra quando a média curta passa por cima da longa.</p>
-    <div class="bot-num"><span class="grande pos">US$ 2.410</span><span class="mudo">começou com US$ 1.000 · +US$ 1.410</span></div>
-    <p class="mudo pq">Foi o melhor do mês 14 vezes em 54.</p>
-    <p class="regra"><strong>Regra que está usando agora:</strong> Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.</p>
-  </article><article class="bot" style="--c:#ff8a4c">
-    <div class="bot-topo"><span class="pos-n">2º</span><h3>Surfista</h3><span class="peso">20% do dinheiro hoje</span></div>
+  <div class="bots" style="margin-top:14px"><article class="bot" style="--c:#ff8a4c">
+    <div class="bot-topo"><span class="pos-n">1º</span><h3>Surfista</h3><span class="peso">20% do dinheiro hoje</span></div>
     <p class="ideia">Segue a tendência: compra quando o preço bate a máxima recente ou ganha força.</p>
-    <div class="bot-num"><span class="grande pos">US$ 2.155</span><span class="mudo">começou com US$ 1.000 · +US$ 1.155</span></div>
-    <p class="mudo pq">Foi o melhor do mês 20 vezes em 54.</p>
+    <div class="bot-num"><span class="grande pos">US$ 1.902</span><span class="mudo">começou com US$ 1.000 · +US$ 902</span></div>
+    <p class="mudo pq">Foi o melhor do mês 19 vezes em 54.</p>
     <p class="regra"><strong>Regra que está usando agora:</strong> Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.</p>
+  </article><article class="bot" style="--c:#4cc3ff">
+    <div class="bot-topo"><span class="pos-n">2º</span><h3>Cruzador</h3><span class="peso">30% do dinheiro hoje</span></div>
+    <p class="ideia">Usa médias do preço: compra quando a média curta passa por cima da longa.</p>
+    <div class="bot-num"><span class="grande pos">US$ 1.806</span><span class="mudo">começou com US$ 1.000 · +US$ 806</span></div>
+    <p class="mudo pq">Foi o melhor do mês 10 vezes em 54.</p>
+    <p class="regra"><strong>Regra que está usando agora:</strong> Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.</p>
   </article><article class="bot" style="--c:#b78cff">
     <div class="bot-topo"><span class="pos-n">3º</span><h3>Pechincheiro</h3><span class="peso">40% do dinheiro hoje</span></div>
     <p class="ideia">Compra depois de quedas fortes, apostando que o preço volta.</p>
-    <div class="bot-num"><span class="grande pos">US$ 1.450</span><span class="mudo">começou com US$ 1.000 · +US$ 450</span></div>
-    <p class="mudo pq">Foi o melhor do mês 11 vezes em 54.</p>
+    <div class="bot-num"><span class="grande pos">US$ 1.429</span><span class="mudo">começou com US$ 1.000 · +US$ 429</span></div>
+    <p class="mudo pq">Foi o melhor do mês 12 vezes em 54.</p>
     <p class="regra"><strong>Regra que está usando agora:</strong> Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.</p>
   </article><article class="bot" style="--c:#ff7eb6">
     <div class="bot-topo"><span class="pos-n">4º</span><h3>Leitor</h3><span class="peso">10% do dinheiro hoje</span></div>
     <p class="ideia">Estuda o humor das pessoas: compra no medo e vende na euforia.</p>
-    <div class="bot-num"><span class="grande pos">US$ 1.019</span><span class="mudo">começou com US$ 1.000 · +US$ 19</span></div>
-    <p class="mudo pq">Foi o melhor do mês 9 vezes em 54.</p>
+    <div class="bot-num"><span class="grande neg">US$ 906</span><span class="mudo">começou com US$ 1.000 · −US$ 94</span></div>
+    <p class="mudo pq">Foi o melhor do mês 13 vezes em 54.</p>
     <p class="regra"><strong>Regra que está usando agora:</strong> Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.</p>
   </article></div>
 </section>
@@ -152,286 +155,291 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
   <h2>Quanto US$ 1.000 virou</h2>
   <p class="sub">A linha branca grossa é a equipe. A tracejada cinza é quem só comprou e guardou.</p>
   <div class="gwrap"><svg viewBox="0 0 900 320" role="img" aria-label="Quanto US$ 1.000 virou com cada bot">
-  <line x1="78" x2="750" y1="290" y2="290" class="grade"/><text x="70" y="294" text-anchor="end" class="eixo">US$ 0</text><line x1="78" x2="750" y1="255.75" y2="255.75" class="base"/><text x="70" y="259.75" text-anchor="end" class="eixo">US$ 1.000</text><line x1="78" x2="750" y1="221.5" y2="221.5" class="grade"/><text x="70" y="225.5" text-anchor="end" class="eixo">US$ 2.000</text><line x1="78" x2="750" y1="187.25" y2="187.25" class="grade"/><text x="70" y="191.25" text-anchor="end" class="eixo">US$ 3.000</text><line x1="78" x2="750" y1="153" y2="153" class="grade"/><text x="70" y="157" text-anchor="end" class="eixo">US$ 4.000</text><line x1="78" x2="750" y1="118.75" y2="118.75" class="grade"/><text x="70" y="122.75" text-anchor="end" class="eixo">US$ 5.000</text><line x1="78" x2="750" y1="84.5" y2="84.5" class="grade"/><text x="70" y="88.5" text-anchor="end" class="eixo">US$ 6.000</text><line x1="78" x2="750" y1="50.25" y2="50.25" class="grade"/><text x="70" y="54.25" text-anchor="end" class="eixo">US$ 7.000</text><line x1="78" x2="750" y1="16" y2="16" class="grade"/><text x="70" y="20" text-anchor="end" class="eixo">US$ 8.000</text>
-  <text x="90.44444444444444" y="312" class="eixo">2022</text><text x="165.1111111111111" y="312" class="eixo">2023</text><text x="326.8888888888889" y="312" class="eixo">2024</text><text x="476.2222222222222" y="312" class="eixo">2025</text><text x="625.5555555555555" y="312" class="eixo">2026</text>
-  <path d="M78.0,255.8L90.4,250.6L102.9,255.5L115.3,250.9L127.8,240.9L140.2,253.8L152.7,257.8L165.1,246.0L177.6,251.0L190.0,244.0L202.4,244.6L214.9,244.9L227.3,246.8L239.8,241.4L252.2,248.4L264.7,247.1L277.1,240.0L289.6,232.1L302.0,217.4L314.4,222.1L326.9,206.9L339.3,176.9L351.8,194.6L364.2,182.9L376.7,197.9L389.1,188.7L401.6,197.4L414.0,195.3L426.4,187.5L438.9,89.7L451.3,85.5L463.8,60.7L476.2,105.2L488.7,137.0L501.1,141.6L513.6,105.2L526.0,130.5L538.4,47.1L550.9,56.1L563.3,22.4L575.8,57.7L588.2,99.8L600.7,121.6L613.1,105.9L625.6,162.4L638.0,157.8L650.4,150.8L662.9,148.9L675.3,167.7L687.8,171.5L700.2,172.3L712.7,137.2L725.1,130.8L737.6,163.2L750.0,187.3" fill="none" stroke="#6b7785" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M78.0,255.8L90.4,255.8L102.9,255.8L115.3,255.8L127.8,256.0L140.2,256.0L152.7,256.0L165.1,252.0L177.6,252.3L190.0,252.5L202.4,252.5L214.9,253.1L227.3,252.3L239.8,253.6L252.2,254.1L264.7,254.1L277.1,251.1L289.6,251.1L302.0,251.0L314.4,252.7L326.9,245.6L339.3,245.6L351.8,246.1L364.2,243.8L376.7,244.9L389.1,242.7L401.6,244.2L414.0,246.0L426.4,246.1L438.9,219.8L451.3,219.4L463.8,219.1L476.2,219.1L488.7,219.1L501.1,219.3L513.6,214.1L526.0,214.6L538.4,207.4L550.9,205.8L563.3,205.9L575.8,207.0L588.2,208.5L600.7,208.5L613.1,208.8L625.6,214.3L638.0,214.3L650.4,214.3L662.9,214.3L675.3,214.3L687.8,214.3L700.2,214.3L712.7,214.6L725.1,216.2L737.6,216.2L750.0,216.2" fill="none" stroke="#ff8a4c" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,255.8L90.4,255.8L102.9,255.8L115.3,255.8L127.8,255.9L140.2,256.5L152.7,256.8L165.1,257.2L177.6,257.7L190.0,253.2L202.4,253.1L214.9,253.8L227.3,250.7L239.8,247.2L252.2,249.0L264.7,248.8L277.1,240.9L289.6,241.6L302.0,237.5L314.4,240.5L326.9,235.4L339.3,232.2L351.8,237.3L364.2,234.2L376.7,235.4L389.1,233.5L401.6,233.8L414.0,227.9L426.4,223.5L438.9,189.0L451.3,190.0L463.8,188.8L476.2,192.2L488.7,205.7L501.1,201.0L513.6,199.5L526.0,200.8L538.4,198.4L550.9,197.4L563.3,194.5L575.8,198.5L588.2,203.5L600.7,204.8L613.1,205.1L625.6,205.1L638.0,207.0L650.4,206.1L662.9,207.3L675.3,207.3L687.8,207.3L700.2,207.3L712.7,206.5L725.1,207.4L737.6,207.4L750.0,207.4" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,255.8L90.4,255.8L102.9,255.8L115.3,255.8L127.8,255.8L140.2,254.3L152.7,254.3L165.1,254.1L177.6,255.8L190.0,250.9L202.4,252.9L214.9,252.9L227.3,251.8L239.8,251.8L252.2,251.9L264.7,251.1L277.1,250.2L289.6,250.2L302.0,250.2L314.4,251.0L326.9,251.0L339.3,251.3L351.8,251.6L364.2,250.3L376.7,253.4L389.1,253.4L401.6,253.8L414.0,252.7L426.4,250.2L438.9,239.2L451.3,232.8L463.8,234.5L476.2,235.5L488.7,237.1L501.1,238.1L513.6,232.8L526.0,234.8L538.4,226.0L550.9,223.3L563.3,222.9L575.8,225.5L588.2,229.1L600.7,229.5L613.1,229.5L625.6,240.1L638.0,240.1L650.4,240.1L662.9,240.1L675.3,240.1L687.8,240.1L700.2,240.1L712.7,240.1L725.1,239.4L737.6,240.3L750.0,240.3" fill="none" stroke="#b78cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,255.8L90.4,255.8L102.9,255.8L115.3,255.9L127.8,256.4L140.2,255.3L152.7,255.3L165.1,255.3L177.6,255.3L190.0,255.3L202.4,255.3L214.9,255.3L227.3,255.3L239.8,255.3L252.2,255.3L264.7,255.3L277.1,255.3L289.6,255.3L302.0,255.3L314.4,255.3L326.9,255.3L339.3,255.3L351.8,255.3L364.2,255.3L376.7,255.3L389.1,255.3L401.6,249.9L414.0,246.4L426.4,246.4L438.9,246.4L451.3,246.4L463.8,246.4L476.2,246.4L488.7,249.7L501.1,247.1L513.6,247.1L526.0,247.1L538.4,247.1L550.9,247.1L563.3,247.1L575.8,246.5L588.2,251.2L600.7,254.1L613.1,254.1L625.6,254.1L638.0,254.1L650.4,254.1L662.9,254.1L675.3,254.1L687.8,254.1L700.2,254.1L712.7,254.1L725.1,254.1L737.6,255.1L750.0,255.1" fill="none" stroke="#ff7eb6" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,255.8L90.4,255.8L102.9,255.8L115.3,255.8L127.8,256.0L140.2,255.5L152.7,255.6L165.1,254.7L177.6,255.3L190.0,252.9L202.4,253.4L214.9,253.8L227.3,252.5L239.8,252.0L252.2,252.5L264.7,252.3L277.1,249.4L289.6,249.5L302.0,248.5L314.4,249.9L326.9,246.8L339.3,246.1L351.8,247.5L364.2,245.9L376.7,247.2L389.1,246.2L401.6,245.4L414.0,243.3L426.4,241.5L438.9,223.6L451.3,222.1L463.8,222.2L476.2,223.3L488.7,227.9L501.1,226.4L513.6,223.4L526.0,224.3L538.4,219.7L550.9,218.4L563.3,217.6L575.8,219.4L588.2,223.1L600.7,224.2L613.1,224.4L625.6,228.4L638.0,228.9L650.4,228.6L662.9,228.9L675.3,228.9L687.8,228.9L700.2,228.9L712.7,228.8L725.1,229.3L737.6,229.8L750.0,229.8" fill="none" stroke="#9fd3c7" stroke-width="2.4" stroke-dasharray="2 3" stroke-linejoin="round"/><path d="M78.0,255.8L90.4,255.8L102.9,255.8L115.3,255.8L127.8,256.0L140.2,255.5L152.7,255.5L165.1,254.7L177.6,255.3L190.0,253.9L202.4,254.2L214.9,254.6L227.3,253.0L239.8,252.0L252.2,252.7L264.7,252.4L277.1,249.0L289.6,249.2L302.0,247.8L314.4,249.5L326.9,247.1L339.3,246.3L351.8,247.7L364.2,246.0L376.7,247.4L389.1,246.3L401.6,245.6L414.0,242.8L426.4,241.2L438.9,228.0L451.3,226.5L463.8,226.6L476.2,227.4L488.7,230.0L501.1,228.8L513.6,225.7L526.0,226.6L538.4,223.4L550.9,221.8L563.3,221.2L575.8,223.0L588.2,227.7L600.7,228.5L613.1,228.6L625.6,233.5L638.0,234.0L650.4,233.8L662.9,234.1L675.3,234.1L687.8,234.1L700.2,234.1L712.7,234.0L725.1,234.2L737.6,235.1L750.0,235.1" fill="none" stroke="#f2f5f8" stroke-width="3.2" stroke-linejoin="round"/>
-  <text x="758" y="191.34727" class="rot" fill="#6b7785">Só guardar US$ 2.997</text><text x="758" y="211.44345750000002" class="rot" fill="#4cc3ff">Cruzador US$ 2.410</text><text x="758" y="227.44345750000002" class="rot" fill="#ff8a4c">Surfista US$ 2.155</text><text x="758" y="243.44345750000002" class="rot" fill="#9fd3c7">Cada um por si US$ 1.759</text><text x="758" y="259.4434575" class="rot" fill="#f2f5f8">Equipe US$ 1.604</text><text x="758" y="275.4434575" class="rot" fill="#b78cff">Pechincheiro US$ 1.450</text><text x="758" y="291.4434575" class="rot" fill="#ff7eb6">Leitor US$ 1.019</text>
+  <line x1="78" x2="750" y1="290" y2="290" class="grade"/><text x="70" y="294" text-anchor="end" class="eixo">US$ 0</text><line x1="78" x2="750" y1="244.33333333333334" y2="244.33333333333334" class="base"/><text x="70" y="248.33333333333334" text-anchor="end" class="eixo">US$ 1.000</text><line x1="78" x2="750" y1="198.66666666666669" y2="198.66666666666669" class="grade"/><text x="70" y="202.66666666666669" text-anchor="end" class="eixo">US$ 2.000</text><line x1="78" x2="750" y1="153" y2="153" class="grade"/><text x="70" y="157" text-anchor="end" class="eixo">US$ 3.000</text><line x1="78" x2="750" y1="107.33333333333334" y2="107.33333333333334" class="grade"/><text x="70" y="111.33333333333334" text-anchor="end" class="eixo">US$ 4.000</text><line x1="78" x2="750" y1="61.66666666666666" y2="61.66666666666666" class="grade"/><text x="70" y="65.66666666666666" text-anchor="end" class="eixo">US$ 5.000</text><line x1="78" x2="750" y1="16" y2="16" class="grade"/><text x="70" y="20" text-anchor="end" class="eixo">US$ 6.000</text>
+  <text x="80.87179487179488" y="312" class="eixo">2022</text><text x="152.66666666666666" y="312" class="eixo">2023</text><text x="302" y="312" class="eixo">2024</text><text x="451.33333333333337" y="312" class="eixo">2025</text><text x="600.6666666666666" y="312" class="eixo">2026</text>
+  <path d="M78.0,244.3L80.9,246.0L83.7,239.1L86.6,237.5L89.5,238.7L92.4,234.7L95.2,236.5L98.1,239.8L101.0,243.6L103.8,243.1L106.7,244.9L109.6,242.3L112.5,241.4L115.3,240.8L118.2,243.2L121.1,244.7L123.9,239.4L126.8,233.1L129.7,243.8L132.6,247.6L135.4,246.3L138.3,244.0L141.2,244.4L144.1,247.2L146.9,250.1L149.8,251.5L152.7,250.0L155.5,244.9L158.4,241.5L161.3,238.7L164.2,237.2L167.0,241.4L169.9,239.5L172.8,238.8L175.6,240.3L178.5,246.1L181.4,240.2L184.3,235.4L187.1,234.7L190.0,233.8L192.9,230.5L195.7,233.6L198.6,233.5L201.5,234.6L204.4,238.2L207.2,237.1L210.1,238.0L213.0,236.0L215.8,237.9L218.7,242.6L221.6,238.6L224.5,239.1L227.3,239.2L230.2,227.1L233.1,229.4L235.9,230.9L238.8,233.2L241.7,233.0L244.6,240.8L247.4,240.7L250.3,241.3L253.2,241.3L256.1,242.2L258.9,242.1L261.8,241.2L264.7,240.7L267.5,243.0L270.4,240.3L273.3,232.8L276.2,230.1L279.0,223.8L281.9,223.4L284.8,223.0L287.6,222.1L290.5,214.2L293.4,212.3L296.3,208.8L299.1,205.6L302.0,206.7L304.9,204.9L307.7,210.3L310.6,215.4L313.5,211.4L316.4,208.0L319.2,198.3L322.1,199.6L325.0,183.8L327.8,167.2L330.7,151.8L333.6,160.4L336.5,148.3L339.3,156.8L342.2,155.0L345.1,174.7L347.9,170.9L350.8,179.3L353.7,171.1L356.6,170.8L359.4,158.9L362.3,161.2L365.2,155.5L368.1,170.2L370.9,175.3L373.8,173.8L376.7,187.8L379.5,185.0L382.4,170.3L385.3,167.4L388.2,168.9L391.0,177.0L393.9,185.2L396.8,180.4L399.6,184.8L402.5,190.7L405.4,186.5L408.3,181.3L411.1,174.5L414.0,186.2L416.9,184.7L419.7,174.8L422.6,168.5L425.5,168.4L428.4,153.4L431.2,121.4L434.1,93.1L437.0,87.2L439.8,65.3L442.7,65.9L445.6,90.0L448.5,93.4L451.3,79.3L454.2,92.6L457.1,55.6L459.9,51.8L462.8,57.4L465.7,104.1L468.6,93.4L471.4,94.3L474.3,127.2L477.2,116.8L480.1,138.3L482.9,129.4L485.8,125.7L488.7,143.2L491.5,150.8L494.4,141.3L497.3,127.0L500.2,126.1L503.0,113.3L505.9,105.7L508.8,95.1L511.6,108.0L514.5,124.7L517.4,116.3L520.3,120.5L523.1,124.5L526.0,114.5L528.9,97.8L531.7,66.6L534.6,68.4L537.5,76.3L540.4,65.6L543.2,61.5L546.1,74.1L549.0,60.7L551.8,71.2L554.7,51.1L557.6,40.3L560.5,73.2L563.3,41.4L566.2,46.1L569.1,81.7L571.9,78.3L574.8,82.5L577.7,105.3L580.6,106.6L583.4,126.6L586.3,116.6L589.2,118.7L592.1,121.0L594.9,138.3L597.8,136.4L600.7,131.3L603.5,119.6L606.4,115.9L609.3,129.6L612.2,138.3L615.0,184.7L617.9,178.7L620.8,176.3L623.6,174.6L626.5,172.2L629.4,172.9L632.3,171.4L635.1,175.2L638.0,179.9L640.9,175.1L643.7,167.6L646.6,167.7L649.5,170.7L652.4,166.9L655.2,161.4L658.1,168.7L661.0,174.6L663.8,187.7L666.7,189.6L669.6,190.1L672.5,196.3L675.3,191.4L678.2,190.8L681.1,190.5L683.9,189.9L686.8,189.6L689.7,191.5L692.6,191.0L695.4,174.3L698.3,159.5L701.2,159.9L704.1,166.7L706.9,166.2L709.8,150.7L712.7,151.4L715.5,160.5L718.4,162.9L721.3,164.7L724.2,171.3L727.0,174.8L729.9,184.5L732.8,196.4L735.6,199.1L738.5,205.9L741.4,216.3L744.3,218.2L747.1,212.4L750.0,213.7" fill="none" stroke="#6b7785" stroke-width="1.5" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M78.0,244.3L80.9,244.3L83.7,244.3L86.6,244.3L89.5,244.3L92.4,244.3L95.2,244.3L98.1,244.3L101.0,244.3L103.8,244.3L106.7,244.3L109.6,244.3L112.5,244.3L115.3,244.3L118.2,244.3L121.1,244.3L123.9,244.5L126.8,244.7L129.7,244.8L132.6,244.8L135.4,244.8L138.3,244.8L141.2,244.8L144.1,244.8L146.9,244.8L149.8,244.8L152.7,244.8L155.5,244.9L158.4,242.0L161.3,239.9L164.2,239.5L167.0,242.2L169.9,240.3L172.8,239.4L175.6,240.4L178.5,244.4L181.4,244.5L184.3,243.8L187.1,243.7L190.0,244.4L192.9,243.6L195.7,243.9L198.6,243.9L201.5,243.9L204.4,244.3L207.2,244.4L210.1,244.6L213.0,244.7L215.8,245.0L218.7,245.0L221.6,244.1L224.5,244.0L227.3,244.2L230.2,243.9L233.1,244.7L235.9,245.2L238.8,245.7L241.7,245.7L244.6,245.7L247.4,245.7L250.3,246.4L253.2,246.4L256.1,246.4L258.9,246.5L261.8,246.5L264.7,246.4L267.5,246.9L270.4,246.8L273.3,242.6L276.2,240.4L279.0,237.1L281.9,234.5L284.8,235.4L287.6,235.3L290.5,232.1L293.4,233.4L296.3,233.9L299.1,232.5L302.0,233.4L304.9,234.0L307.7,235.9L310.6,237.2L313.5,237.6L316.4,236.2L319.2,231.5L322.1,232.4L325.0,221.7L327.8,210.6L330.7,199.8L333.6,205.3L336.5,196.3L339.3,203.1L342.2,202.8L345.1,209.9L347.9,207.8L350.8,208.1L353.7,207.6L356.6,209.6L359.4,204.4L362.3,206.3L365.2,202.5L368.1,212.0L370.9,212.5L373.8,212.5L376.7,212.5L379.5,212.5L382.4,210.6L385.3,210.2L388.2,212.0L391.0,218.8L393.9,222.1L396.8,222.1L399.6,222.4L402.5,224.8L405.4,224.9L408.3,224.7L411.1,224.2L414.0,227.3L416.9,226.9L419.7,226.2L422.6,225.7L425.5,225.4L428.4,223.1L431.2,208.9L434.1,196.4L437.0,194.0L439.8,185.1L442.7,185.5L445.6,193.1L448.5,193.4L451.3,191.9L454.2,195.1L457.1,186.0L459.9,185.8L462.8,187.9L465.7,202.1L468.6,201.8L471.4,201.6L474.3,202.6L477.2,202.6L480.1,202.6L482.9,202.6L485.8,202.6L488.7,202.6L491.5,202.8L494.4,202.8L497.3,202.8L500.2,203.3L503.0,202.8L505.9,200.1L508.8,197.1L511.6,199.0L514.5,201.8L517.4,199.5L520.3,200.5L523.1,202.4L526.0,202.3L528.9,201.7L531.7,194.4L534.6,196.1L537.5,197.1L540.4,193.2L543.2,193.7L546.1,196.6L549.0,194.6L551.8,197.8L554.7,192.2L557.6,189.4L560.5,191.3L563.3,187.3L566.2,183.9L569.1,187.8L571.9,188.4L574.8,191.1L577.7,193.7L580.6,194.1L583.4,194.4L586.3,194.4L589.2,194.4L592.1,194.4L594.9,194.4L597.8,194.4L600.7,194.4L603.5,194.4L606.4,194.8L609.3,195.2L612.2,201.0L615.0,201.0L617.9,201.0L620.8,201.0L623.6,201.0L626.5,201.0L629.4,201.0L632.3,201.0L635.1,201.0L638.0,201.0L640.9,201.0L643.7,201.0L646.6,201.0L649.5,201.0L652.4,201.0L655.2,201.0L658.1,201.0L661.0,201.0L663.8,201.0L666.7,201.0L669.6,201.0L672.5,201.0L675.3,201.0L678.2,201.0L681.1,201.0L683.9,201.0L686.8,201.0L689.7,201.0L692.6,201.0L695.4,201.0L698.3,201.3L701.2,201.3L704.1,201.3L706.9,201.3L709.8,202.8L712.7,203.1L715.5,203.1L718.4,203.1L721.3,203.1L724.2,203.1L727.0,203.1L729.9,203.1L732.8,203.1L735.6,203.1L738.5,203.1L741.4,203.1L744.3,203.1L747.1,203.1L750.0,203.1" fill="none" stroke="#ff8a4c" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,244.3L80.9,244.3L83.7,244.3L86.6,244.3L89.5,244.3L92.4,244.3L95.2,244.3L98.1,244.3L101.0,244.3L103.8,244.3L106.7,244.3L109.6,244.3L112.5,244.3L115.3,244.3L118.2,244.5L121.1,244.5L123.9,244.5L126.8,244.5L129.7,244.7L132.6,244.7L135.4,244.7L138.3,245.5L141.2,245.4L144.1,245.6L146.9,246.0L149.8,246.1L152.7,246.1L155.5,246.1L158.4,246.1L161.3,246.3L164.2,246.6L167.0,246.5L169.9,246.5L172.8,247.0L175.6,247.2L178.5,247.4L181.4,246.6L184.3,242.5L187.1,242.9L190.0,241.9L192.9,242.3L195.7,242.4L198.6,242.1L201.5,242.2L204.4,242.5L207.2,242.5L210.1,242.7L213.0,243.2L215.8,243.6L218.7,244.1L221.6,242.0L224.5,241.8L227.3,241.4L230.2,232.7L233.1,234.2L235.9,234.2L238.8,234.3L241.7,234.2L244.6,235.5L247.4,235.5L250.3,236.9L253.2,237.2L256.1,239.5L258.9,239.2L261.8,238.8L264.7,237.7L267.5,238.1L270.4,238.0L273.3,229.1L276.2,225.2L279.0,220.3L281.9,216.4L284.8,216.5L287.6,216.6L290.5,214.8L293.4,216.4L296.3,213.3L299.1,210.6L302.0,209.9L304.9,209.2L307.7,210.7L310.6,213.0L313.5,214.1L316.4,212.2L319.2,206.4L322.1,210.3L325.0,202.0L327.8,197.7L330.7,190.7L333.6,200.0L336.5,195.6L339.3,200.8L342.2,201.6L345.1,204.3L347.9,205.8L350.8,210.4L353.7,210.3L356.6,209.1L359.4,205.2L362.3,206.7L365.2,204.3L368.1,207.1L370.9,207.5L373.8,205.5L376.7,212.4L379.5,212.5L382.4,210.9L385.3,208.9L388.2,209.5L391.0,214.3L393.9,214.3L396.8,214.3L399.6,216.3L402.5,217.0L405.4,216.6L408.3,213.1L411.1,207.8L414.0,213.9L416.9,213.9L419.7,209.3L422.6,204.2L425.5,208.6L428.4,209.2L431.2,186.1L434.1,168.3L437.0,167.7L439.8,154.2L442.7,155.5L445.6,156.1L448.5,156.1L451.3,154.0L454.2,163.3L457.1,149.3L459.9,147.6L462.8,153.5L465.7,153.7L468.6,153.4L471.4,154.0L474.3,168.5L477.2,183.3L480.1,197.4L482.9,196.8L485.8,193.5L488.7,199.6L491.5,199.6L494.4,198.1L497.3,193.7L500.2,193.7L503.0,194.3L505.9,193.5L508.8,194.1L511.6,194.8L514.5,194.8L517.4,196.3L520.3,196.3L523.1,196.9L526.0,197.3L528.9,196.3L531.7,195.4L534.6,194.9L537.5,194.7L540.4,195.1L543.2,194.0L546.1,197.4L549.0,192.9L551.8,194.9L554.7,188.4L557.6,183.3L560.5,193.3L563.3,193.1L566.2,194.1L569.1,197.4L571.9,197.4L574.8,200.8L577.7,200.8L580.6,202.3L583.4,202.8L586.3,202.8L589.2,202.8L592.1,203.2L594.9,204.0L597.8,204.0L600.7,204.0L603.5,204.3L606.4,204.3L609.3,204.3L612.2,204.3L615.0,204.3L617.9,204.3L620.8,204.3L623.6,204.5L626.5,205.1L629.4,205.7L632.3,206.4L635.1,206.4L638.0,206.4L640.9,206.4L643.7,205.6L646.6,206.6L649.5,205.4L652.4,205.3L655.2,203.8L658.1,206.3L661.0,206.7L663.8,206.7L666.7,206.7L669.6,206.7L672.5,206.7L675.3,206.7L678.2,206.7L681.1,206.7L683.9,206.7L686.8,206.7L689.7,206.7L692.6,206.7L695.4,206.2L698.3,205.3L701.2,205.6L704.1,206.1L706.9,206.1L709.8,207.4L712.7,207.4L715.5,207.4L718.4,207.4L721.3,207.4L724.2,207.4L727.0,207.4L729.9,207.4L732.8,207.4L735.6,207.4L738.5,207.4L741.4,207.4L744.3,207.4L747.1,207.4L750.0,207.5" fill="none" stroke="#4cc3ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,244.3L80.9,244.3L83.7,244.3L86.6,244.3L89.5,244.3L92.4,244.3L95.2,244.3L98.1,244.3L101.0,244.3L103.8,244.3L106.7,244.3L109.6,244.3L112.5,244.3L115.3,244.3L118.2,244.3L121.1,244.3L123.9,244.3L126.8,244.3L129.7,244.3L132.6,244.3L135.4,244.1L138.3,242.4L141.2,242.4L144.1,242.4L146.9,242.4L149.8,242.4L152.7,242.4L155.5,242.1L158.4,242.0L161.3,241.6L164.2,242.2L167.0,242.5L169.9,242.7L172.8,243.3L175.6,244.3L178.5,244.5L181.4,240.5L184.3,239.2L187.1,240.0L190.0,239.4L192.9,239.3L195.7,240.5L198.6,241.3L201.5,242.2L204.4,242.6L207.2,243.0L210.1,243.6L213.0,242.8L215.8,242.6L218.7,242.6L221.6,242.4L224.5,242.1L227.3,241.8L230.2,241.0L233.1,241.4L235.9,241.5L238.8,241.5L241.7,241.5L244.6,242.3L247.4,242.1L250.3,242.4L253.2,242.3L256.1,243.0L258.9,243.1L261.8,242.4L264.7,241.6L267.5,242.3L270.4,241.9L273.3,240.0L276.2,240.0L279.0,240.0L281.9,240.0L284.8,240.0L287.6,240.0L290.5,240.0L293.4,240.0L296.3,240.0L299.1,240.0L302.0,240.0L304.9,240.8L307.7,240.8L310.6,241.2L313.5,241.4L316.4,241.4L319.2,241.4L322.1,241.4L325.0,241.4L327.8,241.4L330.7,241.4L333.6,241.5L336.5,241.8L339.3,241.8L342.2,241.8L345.1,242.8L347.9,242.0L350.8,243.5L353.7,242.1L356.6,241.8L359.4,238.6L362.3,238.7L365.2,238.8L368.1,241.1L370.9,242.7L373.8,241.9L376.7,247.0L379.5,246.0L382.4,241.4L385.3,239.7L388.2,240.8L391.0,242.6L393.9,242.6L396.8,242.8L399.6,243.0L402.5,244.3L405.4,243.6L408.3,242.5L411.1,241.4L414.0,242.0L416.9,241.7L419.7,239.2L422.6,237.7L425.5,237.8L428.4,235.7L431.2,230.9L434.1,225.6L437.0,224.7L439.8,217.7L442.7,213.8L445.6,214.7L448.5,215.5L451.3,213.5L454.2,214.6L457.1,214.0L459.9,216.3L462.8,217.5L465.7,218.5L468.6,216.9L471.4,216.7L474.3,220.7L477.2,221.3L480.1,221.2L482.9,218.8L485.8,218.9L488.7,221.2L491.5,223.0L494.4,222.1L497.3,220.1L500.2,219.3L503.0,218.2L505.9,214.9L508.8,212.8L511.6,215.1L514.5,216.5L517.4,216.8L520.3,216.8L523.1,218.3L526.0,217.2L528.9,213.0L531.7,205.4L534.6,204.9L537.5,206.7L540.4,205.3L543.2,202.9L546.1,205.8L549.0,207.4L551.8,209.6L554.7,205.5L557.6,203.2L560.5,207.3L563.3,205.0L566.2,207.9L569.1,209.7L571.9,209.3L574.8,207.0L577.7,210.1L580.6,211.7L583.4,214.2L586.3,214.0L589.2,214.5L592.1,214.5L594.9,214.5L597.8,214.5L600.7,214.5L603.5,214.5L606.4,214.5L609.3,214.9L612.2,216.4L615.0,234.4L617.9,230.8L620.8,228.6L623.6,227.1L626.5,227.0L629.4,227.0L632.3,227.0L635.1,227.0L638.0,227.0L640.9,227.0L643.7,227.0L646.6,227.0L649.5,227.0L652.4,227.0L655.2,227.0L658.1,227.0L661.0,227.0L663.8,227.0L666.7,227.0L669.6,227.0L672.5,227.0L675.3,227.0L678.2,227.0L681.1,227.0L683.9,227.0L686.8,227.0L689.7,227.0L692.6,227.0L695.4,227.0L698.3,227.0L701.2,227.0L704.1,227.0L706.9,227.0L709.8,224.0L712.7,224.0L715.5,224.0L718.4,224.1L721.3,224.1L724.2,224.0L727.0,224.7L729.9,224.8L732.8,224.8L735.6,224.8L738.5,224.8L741.4,224.8L744.3,224.8L747.1,224.8L750.0,224.8" fill="none" stroke="#b78cff" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,244.3L80.9,244.3L83.7,244.3L86.6,244.3L89.5,244.3L92.4,244.3L95.2,244.3L98.1,244.3L101.0,244.3L103.8,244.3L106.7,244.3L109.6,244.3L112.5,244.5L115.3,244.5L118.2,244.8L121.1,245.0L123.9,245.1L126.8,245.3L129.7,245.3L132.6,245.3L135.4,245.5L138.3,243.9L141.2,244.2L144.1,245.5L146.9,245.9L149.8,245.9L152.7,245.9L155.5,245.9L158.4,245.9L161.3,245.9L164.2,245.9L167.0,245.9L169.9,245.9L172.8,245.9L175.6,245.9L178.5,245.9L181.4,245.9L184.3,245.9L187.1,245.9L190.0,245.9L192.9,245.9L195.7,245.9L198.6,245.9L201.5,245.9L204.4,245.9L207.2,245.9L210.1,245.9L213.0,245.9L215.8,245.9L218.7,245.9L221.6,245.9L224.5,245.9L227.3,245.9L230.2,245.9L233.1,245.9L235.9,245.9L238.8,245.9L241.7,245.9L244.6,245.9L247.4,245.9L250.3,245.9L253.2,245.9L256.1,245.9L258.9,245.9L261.8,245.9L264.7,245.9L267.5,245.9L270.4,245.9L273.3,245.9L276.2,245.9L279.0,245.9L281.9,245.9L284.8,245.9L287.6,245.9L290.5,245.9L293.4,245.9L296.3,245.9L299.1,245.9L302.0,245.9L304.9,245.9L307.7,245.9L310.6,245.9L313.5,245.9L316.4,245.9L319.2,245.9L322.1,245.9L325.0,245.9L327.8,245.9L330.7,245.9L333.6,245.9L336.5,245.9L339.3,245.9L342.2,245.9L345.1,245.9L347.9,245.9L350.8,245.9L353.7,245.9L356.6,245.9L359.4,245.9L362.3,245.9L365.2,245.9L368.1,245.9L370.9,245.9L373.8,245.9L376.7,245.9L379.5,245.9L382.4,245.9L385.3,245.9L388.2,245.9L391.0,239.5L393.9,243.1L396.8,240.9L399.6,242.8L402.5,246.2L405.4,244.1L408.3,241.9L411.1,239.0L414.0,244.1L416.9,243.5L419.7,238.9L422.6,236.7L425.5,234.2L428.4,234.2L431.2,234.2L434.1,234.2L437.0,234.2L439.8,234.2L442.7,234.2L445.6,234.2L448.5,234.2L451.3,234.2L454.2,234.2L457.1,234.2L459.9,234.2L462.8,234.2L465.7,234.2L468.6,234.2L471.4,234.2L474.3,236.6L477.2,235.2L480.1,241.9L482.9,239.4L485.8,237.2L488.7,242.8L491.5,245.4L494.4,242.5L497.3,237.8L500.2,237.8L503.0,237.8L505.9,237.8L508.8,237.8L511.6,237.8L514.5,237.8L517.4,237.8L520.3,237.8L523.1,237.8L526.0,237.8L528.9,237.8L531.7,237.8L534.6,237.8L537.5,237.8L540.4,237.8L543.2,237.8L546.1,237.8L549.0,237.8L551.8,237.8L554.7,237.8L557.6,237.8L560.5,237.8L563.3,237.8L566.2,237.8L569.1,239.0L571.9,237.7L574.8,239.2L577.7,241.2L580.6,243.6L583.4,246.0L586.3,243.4L589.2,247.0L592.1,246.9L594.9,248.4L597.8,248.2L600.7,248.1L603.5,247.8L606.4,247.4L609.3,247.4L612.2,247.4L615.0,247.4L617.9,247.4L620.8,247.4L623.6,247.4L626.5,247.4L629.4,247.4L632.3,247.4L635.1,247.4L638.0,247.4L640.9,247.4L643.7,247.4L646.6,247.4L649.5,247.4L652.4,247.4L655.2,247.4L658.1,247.4L661.0,247.4L663.8,247.4L666.7,247.4L669.6,247.4L672.5,247.4L675.3,247.4L678.2,247.4L681.1,247.4L683.9,247.4L686.8,247.4L689.7,247.4L692.6,247.4L695.4,247.4L698.3,247.4L701.2,247.4L704.1,247.4L706.9,247.4L709.8,247.4L712.7,247.4L715.5,247.4L718.4,247.4L721.3,247.4L724.2,247.4L727.0,247.4L729.9,248.6L732.8,248.6L735.6,248.6L738.5,248.6L741.4,248.6L744.3,248.6L747.1,248.6L750.0,248.6" fill="none" stroke="#ff7eb6" stroke-width="1.6" stroke-linejoin="round"/><path d="M78.0,244.3L80.9,244.3L83.7,244.3L86.6,244.3L89.5,244.3L92.4,244.3L95.2,244.3L98.1,244.3L101.0,244.3L103.8,244.3L106.7,244.3L109.6,244.3L112.5,244.4L115.3,244.4L118.2,244.5L121.1,244.5L123.9,244.6L126.8,244.7L129.7,244.8L132.6,244.8L135.4,244.8L138.3,244.2L141.2,244.2L144.1,244.6L146.9,244.8L149.8,244.8L152.7,244.8L155.5,244.8L158.4,244.0L161.3,243.4L164.2,243.5L167.0,244.3L169.9,243.9L172.8,243.9L175.6,244.4L178.5,245.6L181.4,244.4L184.3,242.9L187.1,243.1L190.0,242.9L192.9,242.8L195.7,243.2L198.6,243.3L201.5,243.6L204.4,243.8L207.2,244.0L210.1,244.2L213.0,244.2L215.8,244.3L218.7,244.4L221.6,243.6L224.5,243.5L227.3,243.3L230.2,240.9L233.1,241.6L235.9,241.7L238.8,241.9L241.7,241.8L244.6,242.4L247.4,242.3L250.3,242.9L253.2,243.0L256.1,243.7L258.9,243.7L261.8,243.4L264.7,242.9L267.5,243.3L270.4,243.1L273.3,239.4L276.2,237.9L279.0,235.8L281.9,234.2L284.8,234.5L287.6,234.4L290.5,233.2L293.4,233.9L296.3,233.3L299.1,232.2L302.0,232.3L304.9,232.5L307.7,233.3L310.6,234.3L313.5,234.7L316.4,233.9L319.2,231.3L322.1,232.5L325.0,227.8L327.8,223.9L330.7,219.5L333.6,223.2L336.5,219.9L339.3,222.9L342.2,223.0L345.1,225.7L347.9,225.4L350.8,227.0L353.7,226.5L356.6,226.6L359.4,223.5L362.3,224.4L365.2,222.9L368.1,226.5L370.9,227.1L373.8,226.4L376.7,229.5L379.5,229.2L382.4,227.2L385.3,226.2L388.2,227.1L391.0,228.8L393.9,230.5L396.8,230.0L399.6,231.1L402.5,233.1L405.4,232.3L408.3,230.6L411.1,228.1L414.0,231.8L416.9,231.5L419.7,228.4L422.6,226.1L425.5,226.5L428.4,225.6L431.2,215.0L434.1,206.1L437.0,205.1L439.8,197.8L442.7,197.2L445.6,199.5L448.5,199.8L451.3,198.4L454.2,201.8L457.1,195.9L459.9,196.0L462.8,198.3L465.7,202.1L468.6,201.6L471.4,201.6L474.3,207.1L477.2,210.6L480.1,215.8L482.9,214.4L485.8,213.0L488.7,216.5L491.5,217.7L494.4,216.4L497.3,213.6L500.2,213.5L503.0,213.3L505.9,211.6L508.8,210.4L511.6,211.7L514.5,212.7L517.4,212.6L520.3,212.9L523.1,213.9L526.0,213.6L528.9,212.2L531.7,208.3L534.6,208.4L537.5,209.1L540.4,207.9L543.2,207.1L546.1,209.4L549.0,208.2L551.8,210.0L554.7,206.0L557.6,203.4L560.5,207.4L563.3,205.8L566.2,205.9L569.1,208.5L571.9,208.2L574.8,209.5L577.7,211.4L580.6,212.9L583.4,214.4L586.3,213.7L589.2,214.7L592.1,214.8L594.9,215.3L597.8,215.3L600.7,215.3L603.5,215.3L606.4,215.2L609.3,215.4L612.2,217.3L615.0,221.8L617.9,220.9L620.8,220.3L623.6,220.0L626.5,220.1L629.4,220.3L632.3,220.4L635.1,220.4L638.0,220.4L640.9,220.4L643.7,220.2L646.6,220.5L649.5,220.2L652.4,220.2L655.2,219.8L658.1,220.4L661.0,220.5L663.8,220.5L666.7,220.5L669.6,220.5L672.5,220.5L675.3,220.5L678.2,220.5L681.1,220.5L683.9,220.5L686.8,220.5L689.7,220.5L692.6,220.5L695.4,220.4L698.3,220.2L701.2,220.3L704.1,220.5L706.9,220.5L709.8,220.4L712.7,220.5L715.5,220.5L718.4,220.5L721.3,220.5L724.2,220.5L727.0,220.6L729.9,221.0L732.8,221.0L735.6,221.0L738.5,221.0L741.4,221.0L744.3,221.0L747.1,221.0L750.0,221.0" fill="none" stroke="#9fd3c7" stroke-width="2.4" stroke-dasharray="2 3" stroke-linejoin="round"/><path d="M78.0,244.3L80.9,244.3L83.7,244.3L86.6,244.3L89.5,244.3L92.4,244.3L95.2,244.3L98.1,244.3L101.0,244.3L103.8,244.3L106.7,244.3L109.6,244.3L112.5,244.4L115.3,244.4L118.2,244.5L121.1,244.5L123.9,244.6L126.8,244.6L129.7,244.7L132.6,244.7L135.4,244.6L138.3,244.1L141.2,244.2L144.1,244.6L146.9,244.8L149.8,244.8L152.7,244.8L155.5,244.7L158.4,243.7L161.3,243.0L164.2,243.1L167.0,244.2L169.9,243.6L172.8,243.5L175.6,244.2L178.5,245.8L181.4,244.8L184.3,243.0L187.1,243.2L190.0,243.2L192.9,243.1L195.7,243.6L198.6,243.7L201.5,244.0L204.4,244.2L207.2,244.4L210.1,244.6L213.0,244.6L215.8,244.7L218.7,244.9L221.6,243.9L224.5,243.8L227.3,243.6L230.2,240.1L233.1,241.0L235.9,241.1L238.8,241.4L241.7,241.3L244.6,242.0L247.4,242.0L250.3,242.6L253.2,242.7L256.1,243.7L258.9,243.7L261.8,243.3L264.7,242.7L267.5,243.1L270.4,242.9L273.3,238.9L276.2,237.0L279.0,234.3L281.9,232.2L284.8,232.5L287.6,232.5L290.5,230.9L293.4,231.8L296.3,231.0L299.1,229.7L302.0,229.8L304.9,230.0L307.7,231.0L310.6,232.2L313.5,232.7L316.4,231.7L319.2,228.3L322.1,229.9L325.0,223.8L327.8,218.3L330.7,212.4L333.6,216.7L336.5,212.2L339.3,215.7L342.2,215.8L345.1,219.0L347.9,218.6L350.8,220.1L353.7,219.6L356.6,220.0L359.4,216.7L362.3,217.7L365.2,215.9L368.1,220.7L370.9,221.6L373.8,220.9L376.7,224.3L379.5,223.9L382.4,221.4L385.3,220.3L388.2,221.9L391.0,224.4L393.9,225.9L396.8,225.6L399.6,227.7L402.5,230.3L405.4,228.9L408.3,226.7L411.1,223.8L414.0,228.0L416.9,227.5L419.7,223.3L422.6,220.7L425.5,220.4L428.4,219.8L431.2,211.4L434.1,204.3L437.0,204.2L439.8,196.2L442.7,195.6L445.6,198.0L448.5,198.3L451.3,196.8L454.2,200.5L457.1,194.0L459.9,194.0L462.8,196.5L465.7,200.7L468.6,200.1L471.4,200.1L474.3,206.1L477.2,209.0L480.1,213.9L482.9,211.8L485.8,210.5L488.7,214.6L491.5,216.6L494.4,214.8L497.3,211.4L500.2,211.1L503.0,210.6L505.9,208.6L508.8,207.2L511.6,208.7L514.5,210.0L517.4,209.7L520.3,210.0L523.1,211.2L526.0,210.7L528.9,208.7L531.7,204.0L534.6,204.3L537.5,205.3L540.4,203.8L543.2,202.8L546.1,205.1L549.0,204.8L551.8,206.7L554.7,203.0L557.6,200.8L560.5,204.5L563.3,202.5L566.2,202.9L569.1,205.4L571.9,205.4L574.8,207.4L577.7,209.6L580.6,211.3L583.4,212.6L586.3,212.1L589.2,212.9L592.1,212.9L594.9,213.4L597.8,213.4L600.7,213.4L603.5,213.4L606.4,213.4L609.3,213.6L612.2,216.0L615.0,221.5L617.9,220.4L620.8,219.3L623.6,219.2L626.5,219.3L629.4,219.5L632.3,219.8L635.1,219.8L638.0,219.8L640.9,219.8L643.7,219.6L646.6,219.8L649.5,219.5L652.4,219.5L655.2,219.1L658.1,219.7L661.0,219.7L663.8,219.7L666.7,219.7L669.6,219.7L672.5,219.7L675.3,219.7L678.2,219.7L681.1,219.7L683.9,219.7L686.8,219.7L689.7,219.7L692.6,219.7L695.4,219.7L698.3,219.7L701.2,219.7L704.1,219.8L706.9,219.8L709.8,219.3L712.7,219.3L715.5,219.3L718.4,219.4L721.3,219.4L724.2,219.3L727.0,219.6L729.9,220.3L732.8,220.3L735.6,220.3L738.5,220.3L741.4,220.3L744.3,220.3L747.1,220.3L750.0,220.3" fill="none" stroke="#f2f5f8" stroke-width="3.2" stroke-linejoin="round"/>
+  <text x="758" y="207.12716216267597" class="rot" fill="#ff8a4c">Surfista US$ 1.902</text><text x="758" y="223.12716216267597" class="rot" fill="#4cc3ff">Cruzador US$ 1.806</text><text x="758" y="239.12716216267597" class="rot" fill="#6b7785">Só guardar US$ 1.670</text><text x="758" y="255.12716216267597" class="rot" fill="#f2f5f8">Equipe US$ 1.527</text><text x="758" y="271.127162162676" class="rot" fill="#9fd3c7">Cada um por si US$ 1.511</text><text x="758" y="287.127162162676" class="rot" fill="#b78cff">Pechincheiro US$ 1.429</text><text x="758" y="303.127162162676" class="rot" fill="#ff7eb6">Leitor US$ 906</text>
   </svg></div>
 </section>
 
 <section class="b">
   <h2>Mês a mês</h2>
   <p class="sub">Líder é quem recebeu mais dinheiro naquele mês. Melhor do mês é quem mais ganhou no fim.</p>
-  <div class="t"><table><thead><tr><th>Mês</th><th>Líder (mais dinheiro)</th><th>Melhor do mês</th><th>Equipe ganhou</th><th>Mercado</th><th>Dinheiro da equipe</th></tr></thead><tbody><tr><td>nov/26</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
+  <div class="t"><table><thead><tr><th>Mês</th><th>Líder (mais dinheiro)</th><th>Melhor do mês</th><th>Equipe ganhou</th><th>Mercado</th><th>Dinheiro da equipe</th></tr></thead><tbody><tr><td>dez/26 <span class="mudo">(em andamento)</span></td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="neg">−US$ 1</td>
+    <td class="pos">+2,4%</td>
+    <td>US$ 1.527</td></tr><tr><td>nov/26</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td class="pos">+US$ 0</td>
-    <td class="neg">−19,1%</td>
-    <td>US$ 1.604</td></tr><tr><td>out/26</td>
+    <td class="neg">−26,5%</td>
+    <td>US$ 1.527</td></tr><tr><td>out/26</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 25</td>
-    <td class="neg">−20,4%</td>
-    <td>US$ 1.604</td></tr><tr><td>set/26</td>
+    <td class="neg">−US$ 20</td>
+    <td class="neg">−19,9%</td>
+    <td>US$ 1.527</td></tr><tr><td>set/26</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="neg">−US$ 6</td>
-    <td class="pos">+4,2%</td>
-    <td>US$ 1.629</td></tr><tr><td>ago/26</td>
+    <td class="pos">+US$ 9</td>
+    <td class="neg">−0,7%</td>
+    <td>US$ 1.547</td></tr><tr><td>ago/26</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 2</td>
-    <td class="pos">+29,8%</td>
-    <td>US$ 1.636</td></tr><tr><td>jul/26</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 0</td>
-    <td class="neg">−0,6%</td>
-    <td>US$ 1.634</td></tr><tr><td>jun/26</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 0</td>
-    <td class="neg">−3,2%</td>
-    <td>US$ 1.634</td></tr><tr><td>mai/26</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 0</td>
-    <td class="neg">−13,3%</td>
-    <td>US$ 1.634</td></tr><tr><td>abr/26</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 7</td>
-    <td class="pos">+1,3%</td>
-    <td>US$ 1.634</td></tr><tr><td>mar/26</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 5</td>
-    <td class="pos">+5,3%</td>
-    <td>US$ 1.641</td></tr><tr><td>fev/26</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 15</td>
-    <td class="pos">+3,6%</td>
-    <td>US$ 1.635</td></tr><tr><td>jan/26</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="neg">−US$ 142</td>
-    <td class="neg">−30,7%</td>
-    <td>US$ 1.650</td></tr><tr><td>dez/25</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="neg">−US$ 4</td>
-    <td class="pos">+9,3%</td>
-    <td>US$ 1.792</td></tr><tr><td>nov/25</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 24</td>
-    <td class="neg">−11,5%</td>
-    <td>US$ 1.796</td></tr><tr><td>out/25</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 136</td>
-    <td class="neg">−18,1%</td>
-    <td>US$ 1.820</td></tr><tr><td>set/25</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 53</td>
-    <td class="neg">−13,2%</td>
-    <td>US$ 1.956</td></tr><tr><td>ago/25</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 17</td>
-    <td class="pos">+14,4%</td>
-    <td>US$ 2.009</td></tr><tr><td>jul/25</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 47</td>
-    <td class="neg">−3,7%</td>
-    <td>US$ 1.992</td></tr><tr><td>jun/25</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 93</td>
-    <td class="pos">+52,3%</td>
-    <td>US$ 1.945</td></tr><tr><td>mai/25</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 27</td>
-    <td class="neg">−13,7%</td>
-    <td>US$ 1.852</td></tr><tr><td>abr/25</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 92</td>
-    <td class="pos">+24,5%</td>
-    <td>US$ 1.879</td></tr><tr><td>mar/25</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="pos">+US$ 35</td>
-    <td class="neg">−3%</td>
-    <td>US$ 1.787</td></tr><tr><td>fev/25</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 74</td>
-    <td class="neg">−17,2%</td>
-    <td>US$ 1.752</td></tr><tr><td>jan/25</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 25</td>
-    <td class="neg">−19,4%</td>
-    <td>US$ 1.827</td></tr><tr><td>dez/24</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td class="neg">−US$ 1</td>
-    <td class="pos">+12,1%</td>
-    <td>US$ 1.852</td></tr><tr><td>nov/24</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 43</td>
-    <td class="pos">+2,1%</td>
-    <td>US$ 1.853</td></tr><tr><td>out/24</td>
+    <td class="pos">+29,7%</td>
+    <td>US$ 1.538</td></tr><tr><td>jul/26</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="pos">+US$ 0</td>
+    <td class="neg">−1,2%</td>
+    <td>US$ 1.539</td></tr><tr><td>jun/26</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="pos">+US$ 0</td>
+    <td class="neg">−5,2%</td>
+    <td>US$ 1.539</td></tr><tr><td>mai/26</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="neg">−US$ 1</td>
+    <td class="neg">−13,6%</td>
+    <td>US$ 1.539</td></tr><tr><td>abr/26</td>
     <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 385</td>
-    <td class="pos">+95,4%</td>
-    <td>US$ 1.810</td></tr><tr><td>set/24</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 48</td>
-    <td class="pos">+8,2%</td>
-    <td>US$ 1.425</td></tr><tr><td>ago/24</td>
+    <td class="neg">−US$ 1</td>
+    <td class="neg">−2,2%</td>
+    <td>US$ 1.541</td></tr><tr><td>mar/26</td>
     <td><span class="dot" style="background:#ff7eb6"></span>Leitor <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 80</td>
-    <td class="pos">+2,3%</td>
-    <td>US$ 1.377</td></tr><tr><td>jul/24</td>
+    <td class="pos">+US$ 3</td>
+    <td class="pos">+2,9%</td>
+    <td>US$ 1.542</td></tr><tr><td>fev/26</td>
+    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="pos">+US$ 20</td>
-    <td class="neg">−8,6%</td>
-    <td>US$ 1.298</td></tr><tr><td>jun/24</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 32</td>
-    <td class="pos">+9,9%</td>
-    <td>US$ 1.277</td></tr><tr><td>mai/24</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 41</td>
-    <td class="neg">−14%</td>
-    <td>US$ 1.245</td></tr><tr><td>abr/24</td>
+    <td class="neg">−US$ 16</td>
+    <td class="pos">+2,1%</td>
+    <td>US$ 1.539</td></tr><tr><td>jan/26</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 51</td>
-    <td class="pos">+12,2%</td>
-    <td>US$ 1.286</td></tr><tr><td>mar/24</td>
+    <td class="neg">−US$ 122</td>
+    <td class="neg">−32,1%</td>
+    <td>US$ 1.555</td></tr><tr><td>dez/25</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 40</td>
-    <td class="neg">−15,7%</td>
-    <td>US$ 1.235</td></tr><tr><td>fev/24</td>
+    <td class="pos">+US$ 0</td>
+    <td class="pos">+14,7%</td>
+    <td>US$ 1.677</td></tr><tr><td>nov/25</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="neg">−US$ 35</td>
+    <td class="neg">−14,4%</td>
+    <td>US$ 1.677</td></tr><tr><td>out/25</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="neg">−US$ 144</td>
+    <td class="neg">−15,9%</td>
+    <td>US$ 1.712</td></tr><tr><td>set/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 78</td>
+    <td class="neg">−13,5%</td>
+    <td>US$ 1.856</td></tr><tr><td>ago/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
+    <td class="pos">+US$ 50</td>
+    <td class="pos">+9,3%</td>
+    <td>US$ 1.934</td></tr><tr><td>jul/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 31</td>
+    <td class="neg">−6,2%</td>
+    <td>US$ 1.884</td></tr><tr><td>jun/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="pos">+US$ 186</td>
+    <td class="pos">+48%</td>
+    <td>US$ 1.915</td></tr><tr><td>mai/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 85</td>
+    <td class="neg">−17,7%</td>
+    <td>US$ 1.729</td></tr><tr><td>abr/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="pos">+US$ 95</td>
+    <td class="pos">+20,1%</td>
+    <td>US$ 1.814</td></tr><tr><td>mar/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="pos">+US$ 2</td>
+    <td class="neg">−0,2%</td>
+    <td>US$ 1.720</td></tr><tr><td>fev/25</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="neg">−US$ 219</td>
+    <td class="neg">−13,8%</td>
+    <td>US$ 1.717</td></tr><tr><td>jan/25</td>
+    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 189</td>
+    <td class="neg">−21,8%</td>
+    <td>US$ 1.937</td></tr><tr><td>dez/24</td>
+    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="pos">+US$ 111</td>
+    <td class="pos">+20%</td>
+    <td>US$ 2.125</td></tr><tr><td>nov/24</td>
+    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="pos">+US$ 105</td>
+    <td class="neg">−3%</td>
+    <td>US$ 2.014</td></tr><tr><td>out/24</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="pos">+US$ 392</td>
+    <td class="pos">+70,5%</td>
+    <td>US$ 1.910</td></tr><tr><td>set/24</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="pos">+US$ 83</td>
+    <td class="pos">+6,5%</td>
+    <td>US$ 1.518</td></tr><tr><td>ago/24</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td class="pos">+US$ 21</td>
-    <td class="pos">+36,2%</td>
-    <td>US$ 1.275</td></tr><tr><td>jan/24</td>
+    <td class="neg">−0,8%</td>
+    <td>US$ 1.434</td></tr><tr><td>jul/24</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 126</td>
+    <td class="neg">−9,7%</td>
+    <td>US$ 1.414</td></tr><tr><td>jun/24</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="pos">+US$ 50</td>
+    <td class="pos">+13,9%</td>
+    <td>US$ 1.540</td></tr><tr><td>mai/24</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 122</td>
+    <td class="neg">−15,5%</td>
+    <td>US$ 1.490</td></tr><tr><td>abr/24</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
+    <td class="pos">+US$ 57</td>
+    <td class="pos">+12,6%</td>
+    <td>US$ 1.612</td></tr><tr><td>mar/24</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 149</td>
+    <td class="neg">−17%</td>
+    <td>US$ 1.555</td></tr><tr><td>fev/24</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="pos">+US$ 328</td>
+    <td class="pos">+44,1%</td>
+    <td>US$ 1.704</td></tr><tr><td>jan/24</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 71</td>
-    <td class="pos">+22,4%</td>
-    <td>US$ 1.253</td></tr><tr><td>dez/23</td>
+    <td class="pos">+US$ 111</td>
+    <td class="pos">+25,9%</td>
+    <td>US$ 1.377</td></tr><tr><td>dez/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 49</td>
-    <td class="neg">−6,6%</td>
-    <td>US$ 1.182</td></tr><tr><td>nov/23</td>
+    <td class="neg">−US$ 55</td>
+    <td class="neg">−7,3%</td>
+    <td>US$ 1.266</td></tr><tr><td>nov/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 41</td>
-    <td class="pos">+25,4%</td>
-    <td>US$ 1.232</td></tr><tr><td>out/23</td>
+    <td class="pos">+US$ 62</td>
+    <td class="pos">+24,8%</td>
+    <td>US$ 1.321</td></tr><tr><td>out/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 7</td>
-    <td class="pos">+15,9%</td>
-    <td>US$ 1.190</td></tr><tr><td>out/23</td>
+    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
+    <td class="pos">+US$ 129</td>
+    <td class="pos">+16%</td>
+    <td>US$ 1.259</td></tr><tr><td>out/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td class="pos">+US$ 100</td>
-    <td class="pos">+16,5%</td>
-    <td>US$ 1.197</td></tr><tr><td>set/23</td>
+    <td class="pos">+18%</td>
+    <td>US$ 1.130</td></tr><tr><td>set/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 8</td>
-    <td class="pos">+3,1%</td>
-    <td>US$ 1.097</td></tr><tr><td>ago/23</td>
+    <td class="neg">−US$ 8</td>
+    <td class="pos">+1,4%</td>
+    <td>US$ 1.030</td></tr><tr><td>ago/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 20</td>
-    <td class="neg">−14,3%</td>
-    <td>US$ 1.088</td></tr><tr><td>jul/23</td>
+    <td class="neg">−US$ 31</td>
+    <td class="neg">−17,8%</td>
+    <td>US$ 1.038</td></tr><tr><td>jul/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 27</td>
-    <td class="pos">+12,5%</td>
-    <td>US$ 1.109</td></tr><tr><td>jun/23</td>
+    <td class="pos">+US$ 33</td>
+    <td class="pos">+12%</td>
+    <td>US$ 1.069</td></tr><tr><td>jun/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="pos">+US$ 47</td>
+    <td class="pos">+US$ 38</td>
     <td class="neg">−4,2%</td>
-    <td>US$ 1.081</td></tr><tr><td>mai/23</td>
+    <td>US$ 1.035</td></tr><tr><td>mai/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="neg">−US$ 10</td>
-    <td class="neg">−0,8%</td>
-    <td>US$ 1.034</td></tr><tr><td>abr/23</td>
+    <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
+    <td class="neg">−US$ 13</td>
+    <td class="neg">−1,5%</td>
+    <td>US$ 997</td></tr><tr><td>abr/23</td>
     <td><span class="dot" style="background:#4cc3ff"></span>Cruzador <span class="chip">NOVO LÍDER</span></td>
-    <td><span class="dot" style="background:#4cc3ff"></span>Cruzador</td>
-    <td class="neg">−US$ 10</td>
-    <td class="neg">−1,3%</td>
-    <td>US$ 1.044</td></tr><tr><td>mar/23</td>
+    <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
+    <td class="neg">−US$ 30</td>
+    <td class="neg">−1,1%</td>
+    <td>US$ 1.010</td></tr><tr><td>mar/23</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 41</td>
-    <td class="pos">+18%</td>
-    <td>US$ 1.054</td></tr><tr><td>fev/23</td>
+    <td class="pos">+US$ 48</td>
+    <td class="pos">+19%</td>
+    <td>US$ 1.040</td></tr><tr><td>fev/23</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#ff7eb6"></span>Leitor</td>
-    <td class="neg">−US$ 19</td>
-    <td class="neg">−11,2%</td>
-    <td>US$ 1.013</td></tr><tr><td>jan/23</td>
+    <td class="neg">−US$ 34</td>
+    <td class="neg">−9,9%</td>
+    <td>US$ 993</td></tr><tr><td>jan/23</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="pos">+US$ 25</td>
-    <td class="pos">+36,4%</td>
-    <td>US$ 1.032</td></tr><tr><td>dez/22</td>
+    <td class="pos">+US$ 36</td>
+    <td class="pos">+34,2%</td>
+    <td>US$ 1.027</td></tr><tr><td>dez/22</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
-    <td class="neg">−US$ 1</td>
-    <td class="neg">−10,9%</td>
-    <td>US$ 1.007</td></tr><tr><td>nov/22</td>
+    <td class="neg">−US$ 16</td>
+    <td class="neg">−14,7%</td>
+    <td>US$ 990</td></tr><tr><td>nov/22</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro <span class="chip">NOVO LÍDER</span></td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
-    <td class="pos">+US$ 15</td>
-    <td class="neg">−26,3%</td>
-    <td>US$ 1.008</td></tr><tr><td>out/22</td>
+    <td class="pos">+US$ 13</td>
+    <td class="neg">−24,2%</td>
+    <td>US$ 1.006</td></tr><tr><td>out/22</td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td><span class="dot" style="background:#b78cff"></span>Pechincheiro</td>
     <td class="neg">−US$ 6</td>
-    <td class="pos">+25,6%</td>
+    <td class="pos">+22,5%</td>
     <td>US$ 993</td></tr><tr><td>set/22</td>
     <td><span class="mudo">dividido igual</span></td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td class="neg">−US$ 1</td>
-    <td class="pos">+13,1%</td>
+    <td class="pos">+6,6%</td>
     <td>US$ 999</td></tr><tr><td>ago/22</td>
     <td><span class="mudo">dividido igual</span></td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td class="pos">+US$ 0</td>
-    <td class="neg">−12,3%</td>
+    <td class="neg">−11,2%</td>
     <td>US$ 1.000</td></tr><tr><td>jul/22</td>
     <td><span class="mudo">dividido igual</span></td>
     <td><span class="dot" style="background:#ff8a4c"></span>Surfista</td>
     <td class="pos">+US$ 0</td>
-    <td class="pos">+15%</td>
+    <td class="pos">+14,9%</td>
     <td>US$ 1.000</td></tr></tbody></table></div>
 </section>
 
@@ -440,7 +448,7 @@ td{padding:8px;border-bottom:1px solid var(--linha);white-space:nowrap}
   <div class="passos3">
     <div><b>1. Estuda o passado</b>Todo mês, cada bot olha o último ano e testa centenas de regras do seu caminho para achar a melhor.</div>
     <div><b>2. Opera sem ver o futuro</b>Usa essa regra no mês seguinte, que ele nunca viu. É isso que torna o teste honesto.</div>
-    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos últimos 3 meses recebe mais dinheiro. Depois avança um mês e repete.</div>
+    <div><b>3. A equipe se ajusta</b>Quem foi melhor nos últimos 3 meses recebe mais dinheiro. Depois avança um mês e repete. As compras continuam abertas na virada, como na demo ao vivo.</div>
   </div>
 </section>
 

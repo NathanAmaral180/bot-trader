@@ -1,6 +1,7 @@
 {
- "geradoEm": "2026-12-28T05:59:19.075Z",
+ "geradoEm": "2026-12-29T00:31:41.015Z",
  "combinacoesTestadas": 252,
+ "desde": "2026-12-14",
  "atuais": {
   "surfista": {
    "config": {
@@ -81,6 +82,7 @@
   {
    "inicio": "2022-07-08",
    "fim": "2022-08-06",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -389,33 +391,33 @@
    "anoMercado": {
     "BTC": {
      "de": 32875.71,
-     "ate": 21594.75,
-     "pct": -34.3
+     "ate": 21624.98,
+     "pct": -34.2
     },
     "ETH": {
      "de": 2116.33,
-     "ate": 1214.04,
-     "pct": -42.6
+     "ate": 1237.49,
+     "pct": -41.5
     },
     "SOL": {
      "de": 33.142,
-     "ate": 38.12,
-     "pct": 15
+     "ate": 38.46,
+     "pct": 16
     },
     "BNB": {
      "de": 310.14,
-     "ate": 240.7,
-     "pct": -22.4
+     "ate": 241.4,
+     "pct": -22.2
     },
     "XRP": {
      "de": 0.6215,
-     "ate": 0.3402,
-     "pct": -45.3
+     "ate": 0.3422,
+     "pct": -44.9
     },
     "DOGE": {
      "de": 0.2069,
-     "ate": 0.06906,
-     "pct": -66.6
+     "ate": 0.07055,
+     "pct": -65.9
     }
    },
    "humorAno": {
@@ -428,10 +430,10 @@
    "vencedor": "surfista",
    "equipe": 0,
    "ganhoEquipe": 0,
-   "mercado": 15.03,
+   "mercado": 14.92,
    "dinheiro": {
     "equipe": 1000,
-    "mercado": 1150.32,
+    "mercado": 1149.17,
     "surfista": 1000,
     "cruzador": 1000,
     "pechincheiro": 1000,
@@ -442,6 +444,7 @@
   {
    "inicio": "2022-08-07",
    "fim": "2022-09-05",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -752,33 +755,33 @@
    "anoMercado": {
     "BTC": {
      "de": 44572.54,
-     "ate": 23174.39,
-     "pct": -48
+     "ate": 22954.21,
+     "pct": -48.5
     },
     "ETH": {
      "de": 3160.31,
-     "ate": 1700.19,
-     "pct": -46.2
+     "ate": 1690.6,
+     "pct": -46.5
     },
     "SOL": {
      "de": 39.469,
-     "ate": 40.6,
-     "pct": 2.9
+     "ate": 40.07,
+     "pct": 1.5
     },
     "BNB": {
      "de": 356.18,
-     "ate": 322.8,
-     "pct": -9.4
+     "ate": 315.2,
+     "pct": -11.5
     },
     "XRP": {
      "de": 0.8162,
-     "ate": 0.3722,
-     "pct": -54.4
+     "ate": 0.3715,
+     "pct": -54.5
     },
     "DOGE": {
      "de": 0.26189,
-     "ate": 0.06897,
-     "pct": -73.7
+     "ate": 0.06863,
+     "pct": -73.8
     }
    },
    "humorAno": {
@@ -791,10 +794,10 @@
    "vencedor": "surfista",
    "equipe": 0,
    "ganhoEquipe": 0,
-   "mercado": -12.33,
+   "mercado": -11.17,
    "dinheiro": {
     "equipe": 1000,
-    "mercado": 1008.53,
+    "mercado": 1020.82,
     "surfista": 1000,
     "cruzador": 1000,
     "pechincheiro": 1000,
@@ -805,6 +808,7 @@
   {
    "inicio": "2022-09-06",
    "fim": "2022-10-05",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -1046,7 +1050,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 20 ou menos (medo) e vende quando sobe para 75 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.45,
+     "lucro": -0.43,
      "ganhas": 0,
      "fechadas": 2,
      "treino": {
@@ -1113,33 +1117,33 @@
    "anoMercado": {
     "BTC": {
      "de": 52663.9,
-     "ate": 18790.61,
-     "pct": -64.3
+     "ate": 19796.84,
+     "pct": -62.4
     },
     "ETH": {
      "de": 3926.77,
-     "ate": 1559.01,
-     "pct": -60.3
+     "ate": 1617.8,
+     "pct": -58.8
     },
     "SOL": {
      "de": 164.22,
-     "ate": 30.88,
-     "pct": -81.2
+     "ate": 32.18,
+     "pct": -80.4
     },
     "BNB": {
      "de": 496.1,
-     "ate": 262.5,
-     "pct": -47.1
+     "ate": 276.9,
+     "pct": -44.2
     },
     "XRP": {
      "de": 1.3894,
-     "ate": 0.3212,
-     "pct": -76.9
+     "ate": 0.3329,
+     "pct": -76
     },
     "DOGE": {
      "de": 0.309,
-     "ate": 0.05889,
-     "pct": -80.9
+     "ate": 0.06275,
+     "pct": -79.7
     }
    },
    "humorAno": {
@@ -1151,21 +1155,22 @@
    "lider": null,
    "vencedor": "surfista",
    "equipe": -0.11,
-   "ganhoEquipe": -1.13,
-   "mercado": 13.08,
+   "ganhoEquipe": -1.09,
+   "mercado": 6.62,
    "dinheiro": {
-    "equipe": 998.88,
-    "mercado": 1140.44,
+    "equipe": 998.91,
+    "mercado": 1088.42,
     "surfista": 1000,
     "cruzador": 1000,
     "pechincheiro": 1000,
-    "leitor": 995.5,
-    "sozinhos": 998.88
+    "leitor": 995.66,
+    "sozinhos": 998.91
    }
   },
   {
    "inicio": "2022-10-06",
    "fim": "2022-11-04",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -1184,7 +1189,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.76,
+     "lucro": -0.74,
      "ganhas": 0,
      "fechadas": 2,
      "treino": {
@@ -1259,7 +1264,7 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.4,
+     "lucro": -0.38,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -1409,7 +1414,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 20 ou menos (medo) e vende quando sobe para 50 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.42,
+     "lucro": -1.65,
      "ganhas": 0,
      "fechadas": 4,
      "treino": {
@@ -1476,33 +1481,33 @@
    "anoMercado": {
     "BTC": {
      "de": 55315,
-     "ate": 19960.67,
-     "pct": -63.9
+     "ate": 20158.26,
+     "pct": -63.6
     },
     "ETH": {
      "de": 3574.89,
-     "ate": 1352.06,
+     "ate": 1352.2,
      "pct": -62.2
     },
     "SOL": {
      "de": 153.87,
-     "ate": 33.36,
-     "pct": -78.3
+     "ate": 34.04,
+     "pct": -77.9
     },
     "BNB": {
      "de": 434.9,
-     "ate": 287,
-     "pct": -34
+     "ate": 294.2,
+     "pct": -32.4
     },
     "XRP": {
      "de": 1.0765,
-     "ate": 0.4934,
-     "pct": -54.2
+     "ate": 0.4887,
+     "pct": -54.6
     },
     "DOGE": {
      "de": 0.2541,
-     "ate": 0.06345,
-     "pct": -75
+     "ate": 0.06478,
+     "pct": -74.5
     }
    },
    "humorAno": {
@@ -1513,22 +1518,23 @@
    },
    "lider": "surfista",
    "vencedor": "pechincheiro",
-   "equipe": -0.57,
-   "ganhoEquipe": -5.65,
-   "mercado": 25.62,
+   "equipe": -0.58,
+   "ganhoEquipe": -5.78,
+   "mercado": 22.49,
    "dinheiro": {
-    "equipe": 993.22,
-    "mercado": 1432.61,
-    "surfista": 992.4,
-    "cruzador": 996,
+    "equipe": 993.14,
+    "mercado": 1333.22,
+    "surfista": 992.6,
+    "cruzador": 996.18,
     "pechincheiro": 1000,
-    "leitor": 981.36,
-    "sozinhos": 992.44
+    "leitor": 979.21,
+    "sozinhos": 992
    }
   },
   {
    "inicio": "2022-11-05",
    "fim": "2022-12-04",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -1546,9 +1552,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 55 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0,
+     "lucro": -0.34,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 1,
      "treino": {
       "lucro": 8.2,
       "acerto": 0
@@ -1619,9 +1625,9 @@
      },
      "descricao": "Compra quando a média de 5 dias passa por cima da média de 20 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.75,
+     "lucro": -2.06,
      "ganhas": 0,
-     "fechadas": 6,
+     "fechadas": 7,
      "treino": {
       "lucro": 8.1,
       "acerto": 3
@@ -1767,7 +1773,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 20 ou menos (medo) e vende quando sobe para 50 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 3.38,
+     "lucro": 3.52,
      "ganhas": 0,
      "fechadas": 3,
      "treino": {
@@ -1834,33 +1840,33 @@
    "anoMercado": {
     "BTC": {
      "de": 60937.12,
-     "ate": 21299.37,
-     "pct": -65
+     "ate": 21148.52,
+     "pct": -65.3
     },
     "ETH": {
      "de": 4474.24,
-     "ate": 1626.98,
-     "pct": -63.6
+     "ate": 1644.78,
+     "pct": -63.2
     },
     "SOL": {
      "de": 236.06,
-     "ate": 36.9,
-     "pct": -84.4
+     "ate": 33.74,
+     "pct": -85.7
     },
     "BNB": {
      "de": 607.3,
-     "ate": 349.2,
-     "pct": -42.5
+     "ate": 354.6,
+     "pct": -41.6
     },
     "XRP": {
      "de": 1.1581,
-     "ate": 0.493,
-     "pct": -57.4
+     "ate": 0.5064,
+     "pct": -56.3
     },
     "DOGE": {
      "de": 0.2609,
-     "ate": 0.12445,
-     "pct": -52.3
+     "ate": 0.12613,
+     "pct": -51.7
     }
    },
    "humorAno": {
@@ -1871,22 +1877,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "pechincheiro",
-   "equipe": 1.48,
-   "ganhoEquipe": 14.71,
-   "mercado": -26.29,
+   "equipe": 1.33,
+   "ganhoEquipe": 13.23,
+   "mercado": -24.2,
    "dinheiro": {
-    "equipe": 1007.93,
-    "mercado": 1056.04,
-    "surfista": 992.4,
-    "cruzador": 978.57,
-    "pechincheiro": 1041.7,
-    "leitor": 1014.53,
-    "sozinhos": 1006.8
+    "equipe": 1006.37,
+    "mercado": 1010.6,
+    "surfista": 989.26,
+    "cruzador": 975.63,
+    "pechincheiro": 1041.74,
+    "leitor": 1013.7,
+    "sozinhos": 1005.08
    }
   },
   {
    "inicio": "2022-12-05",
    "fim": "2023-01-03",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -1979,9 +1986,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.09,
+     "lucro": -1.55,
      "ganhas": 0,
-     "fechadas": 3,
+     "fechadas": 4,
      "treino": {
       "lucro": -5.7,
       "acerto": 0
@@ -2127,9 +2134,9 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 20 ou menos (medo) e vende quando sobe para 50 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 0,
+     "lucro": -4.79,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 1,
      "treino": {
       "lucro": -2.9,
       "acerto": 0
@@ -2194,33 +2201,33 @@
    "anoMercado": {
     "BTC": {
      "de": 49396.33,
-     "ate": 16966.35,
-     "pct": -65.7
+     "ate": 17105.7,
+     "pct": -65.4
     },
     "ETH": {
      "de": 4196.44,
-     "ate": 1259.41,
-     "pct": -70
+     "ate": 1279.41,
+     "pct": -69.5
     },
     "SOL": {
      "de": 196.43,
-     "ate": 13.82,
+     "ate": 13.71,
      "pct": -93
     },
     "BNB": {
      "de": 557.8,
-     "ate": 288.4,
-     "pct": -48.3
+     "ate": 291.8,
+     "pct": -47.7
     },
     "XRP": {
      "de": 0.8045,
-     "ate": 0.3893,
+     "ate": 0.3895,
      "pct": -51.6
     },
     "DOGE": {
      "de": 0.1712,
-     "ate": 0.10149,
-     "pct": -40.7
+     "ate": 0.10406,
+     "pct": -39.2
     }
    },
    "humorAno": {
@@ -2231,22 +2238,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "surfista",
-   "equipe": -0.11,
-   "ganhoEquipe": -1.1,
-   "mercado": -10.91,
+   "equipe": -1.6,
+   "ganhoEquipe": -16.1,
+   "mercado": -14.72,
    "dinheiro": {
-    "equipe": 1006.83,
-    "mercado": 940.78,
-    "surfista": 992.4,
-    "cruzador": 967.9,
-    "pechincheiro": 1041.7,
-    "leitor": 1014.53,
-    "sozinhos": 1004.13
+    "equipe": 990.27,
+    "mercado": 861.88,
+    "surfista": 989.26,
+    "cruzador": 960.53,
+    "pechincheiro": 1041.74,
+    "leitor": 965.11,
+    "sozinhos": 989.16
    }
   },
   {
    "inicio": "2023-01-04",
    "fim": "2023-02-02",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -2264,7 +2272,7 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 55 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 11.67,
+     "lucro": 11.88,
      "ganhas": 0,
      "fechadas": 2,
      "treino": {
@@ -2339,7 +2347,7 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -1.12,
+     "lucro": -1.11,
      "ganhas": 0,
      "fechadas": 3,
      "treino": {
@@ -2414,7 +2422,7 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0.63,
+     "lucro": 0.52,
      "ganhas": 2,
      "fechadas": 7,
      "treino": {
@@ -2549,40 +2557,40 @@
    },
    "pesos": {
     "pechincheiro": 0.4,
-    "leitor": 0.3,
-    "surfista": 0.2,
+    "surfista": 0.3,
+    "leitor": 0.2,
     "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 45832.01,
-     "ate": 16850.36,
-     "pct": -63.2
+     "ate": 16675.18,
+     "pct": -63.6
     },
     "ETH": {
      "de": 3785.11,
-     "ate": 1256.9,
-     "pct": -66.8
+     "ate": 1214.55,
+     "pct": -67.9
     },
     "SOL": {
      "de": 167.72,
-     "ate": 13.43,
+     "ate": 13.37,
      "pct": -92
     },
     "BNB": {
      "de": 506.9,
-     "ate": 258.9,
-     "pct": -48.9
+     "ate": 246.1,
+     "pct": -51.4
     },
     "XRP": {
      "de": 0.8228,
-     "ate": 0.3472,
-     "pct": -57.8
+     "ate": 0.3436,
+     "pct": -58.2
     },
     "DOGE": {
      "de": 0.1684,
-     "ate": 0.07311,
-     "pct": -56.6
+     "ate": 0.07049,
+     "pct": -58.1
     }
    },
    "humorAno": {
@@ -2593,22 +2601,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "surfista",
-   "equipe": 2.47,
-   "ganhoEquipe": 24.91,
-   "mercado": 36.44,
+   "equipe": 3.66,
+   "ganhoEquipe": 36.24,
+   "mercado": 34.17,
    "dinheiro": {
-    "equipe": 1031.74,
-    "mercado": 1283.62,
-    "surfista": 1108.21,
-    "cruzador": 957.06,
-    "pechincheiro": 1048.26,
-    "leitor": 1014.53,
-    "sozinhos": 1032.02
+    "equipe": 1026.5,
+    "mercado": 1156.39,
+    "surfista": 1106.79,
+    "cruzador": 949.86,
+    "pechincheiro": 1047.1,
+    "leitor": 965.11,
+    "sozinhos": 1017.22
    }
   },
   {
    "inicio": "2023-02-03",
    "fim": "2023-03-04",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -2626,9 +2635,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -0.73,
+     "lucro": -4.43,
      "ganhas": 0,
-     "fechadas": 2,
+     "fechadas": 0,
      "treino": {
       "lucro": 19.7,
       "acerto": 8
@@ -2699,9 +2708,9 @@
      },
      "descricao": "Compra quando a média de 9 dias passa por cima da média de 21 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.46,
-     "ganhas": 0,
-     "fechadas": 4,
+     "lucro": -1.25,
+     "ganhas": 1,
+     "fechadas": 5,
      "treino": {
       "lucro": 22.2,
       "acerto": 14
@@ -2774,7 +2783,7 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -4.61,
+     "lucro": -4.62,
      "ganhas": 0,
      "fechadas": 13,
      "treino": {
@@ -2916,33 +2925,33 @@
    "anoMercado": {
     "BTC": {
      "de": 37311.61,
-     "ate": 23431.9,
-     "pct": -37.2
+     "ate": 23488.94,
+     "pct": -37
     },
     "ETH": {
      "de": 2695.46,
-     "ate": 1663.52,
-     "pct": -38.3
+     "ate": 1643.12,
+     "pct": -39
     },
     "SOL": {
      "de": 101.77,
-     "ate": 24.69,
-     "pct": -75.7
+     "ate": 24.32,
+     "pct": -76.1
     },
     "BNB": {
      "de": 372.3,
-     "ate": 332.2,
-     "pct": -10.8
+     "ate": 323.5,
+     "pct": -13.1
     },
     "XRP": {
      "de": 0.6102,
-     "ate": 0.4117,
-     "pct": -32.5
+     "ate": 0.4098,
+     "pct": -32.8
     },
     "DOGE": {
      "de": 0.1379,
-     "ate": 0.09293,
-     "pct": -32.6
+     "ate": 0.09099,
+     "pct": -34
     }
    },
    "humorAno": {
@@ -2953,22 +2962,23 @@
    },
    "lider": "surfista",
    "vencedor": "leitor",
-   "equipe": -1.82,
-   "ganhoEquipe": -18.79,
-   "mercado": -11.21,
+   "equipe": -3.29,
+   "ganhoEquipe": -33.74,
+   "mercado": -9.91,
    "dinheiro": {
-    "equipe": 1012.95,
-    "mercado": 1139.68,
-    "surfista": 1100.12,
-    "cruzador": 943.09,
-    "pechincheiro": 999.94,
-    "leitor": 1014.53,
-    "sozinhos": 1014.42
+    "equipe": 992.76,
+    "mercado": 1041.83,
+    "surfista": 1057.8,
+    "cruzador": 938,
+    "pechincheiro": 998.68,
+    "leitor": 965.11,
+    "sozinhos": 989.9
    }
   },
   {
    "inicio": "2023-03-05",
    "fim": "2023-04-03",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -2986,9 +2996,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.41,
-     "ganhas": 0,
-     "fechadas": 8,
+     "lucro": -5.44,
+     "ganhas": 3,
+     "fechadas": 11,
      "treino": {
       "lucro": 14.5,
       "acerto": 13
@@ -3061,7 +3071,7 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": 14.08,
+     "lucro": 13.78,
      "ganhas": 3,
      "fechadas": 5,
      "treino": {
@@ -3136,7 +3146,7 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 14.16,
+     "lucro": 14.18,
      "ganhas": 4,
      "fechadas": 16,
      "treino": {
@@ -3271,40 +3281,40 @@
    },
    "pesos": {
     "surfista": 0.4,
-    "leitor": 0.3,
-    "cruzador": 0.2,
-    "pechincheiro": 0.1
+    "cruzador": 0.3,
+    "pechincheiro": 0.2,
+    "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 39397.96,
-     "ate": 22430.24,
-     "pct": -43.1
+     "ate": 22346.57,
+     "pct": -43.3
     },
     "ETH": {
      "de": 2665.15,
-     "ate": 1564.58,
-     "pct": -41.3
+     "ate": 1566.73,
+     "pct": -41.2
     },
     "SOL": {
      "de": 89.63,
-     "ate": 20.97,
+     "ate": 20.98,
      "pct": -76.6
     },
     "BNB": {
      "de": 384.7,
-     "ate": 288.7,
-     "pct": -25
+     "ate": 289.6,
+     "pct": -24.7
     },
     "XRP": {
      "de": 0.754,
-     "ate": 0.3668,
-     "pct": -51.4
+     "ate": 0.3735,
+     "pct": -50.5
     },
     "DOGE": {
      "de": 0.125,
-     "ate": 0.07474,
-     "pct": -40.2
+     "ate": 0.07462,
+     "pct": -40.3
     }
    },
    "humorAno": {
@@ -3315,22 +3325,23 @@
    },
    "lider": "surfista",
    "vencedor": "pechincheiro",
-   "equipe": 4.07,
-   "ganhoEquipe": 41.21,
-   "mercado": 17.96,
+   "equipe": 4.79,
+   "ganhoEquipe": 47.59,
+   "mercado": 19,
    "dinheiro": {
-    "equipe": 1054.16,
-    "mercado": 1344.41,
-    "surfista": 1095.61,
-    "cruzador": 1075.88,
-    "pechincheiro": 1141.53,
-    "leitor": 1014.53,
-    "sozinhos": 1081.89
+    "equipe": 1040.36,
+    "mercado": 1239.73,
+    "surfista": 1000.27,
+    "cruzador": 1067.27,
+    "pechincheiro": 1140.27,
+    "leitor": 965.11,
+    "sozinhos": 1043.23
    }
   },
   {
    "inicio": "2023-04-04",
    "fim": "2023-05-03",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -3349,9 +3360,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 90 dias atrás e vende quando cai abaixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": 0.85,
+     "ganhas": 1,
+     "fechadas": 2,
      "treino": {
       "lucro": 5.9,
       "acerto": 14
@@ -3422,9 +3433,9 @@
      },
      "descricao": "Compra quando a média de 5 dias passa por cima da média de 20 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0.15,
-     "ganhas": 1,
-     "fechadas": 3,
+     "lucro": -1.85,
+     "ganhas": 4,
+     "fechadas": 6,
      "treino": {
       "lucro": 18.6,
       "acerto": 10
@@ -3497,9 +3508,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -5.17,
-     "ganhas": 0,
-     "fechadas": 15,
+     "lucro": -7.66,
+     "ganhas": 1,
+     "fechadas": 16,
      "treino": {
       "lucro": 31.2,
       "acerto": 11
@@ -3632,40 +3643,40 @@
    },
    "pesos": {
     "cruzador": 0.4,
-    "surfista": 0.3,
-    "pechincheiro": 0.2,
+    "pechincheiro": 0.3,
+    "surfista": 0.2,
     "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 46580.51,
-     "ate": 28165.47,
-     "pct": -39.5
+     "ate": 27800,
+     "pct": -40.3
     },
     "ETH": {
      "de": 3519.5,
-     "ate": 1870.37,
-     "pct": -46.9
+     "ate": 1810.51,
+     "pct": -48.6
     },
     "SOL": {
      "de": 132.14,
-     "ate": 20.92,
-     "pct": -84.2
+     "ate": 20.45,
+     "pct": -84.5
     },
     "BNB": {
      "de": 447.6,
-     "ate": 310.8,
-     "pct": -30.6
+     "ate": 308.8,
+     "pct": -31
     },
     "XRP": {
      "de": 0.826,
-     "ate": 0.5026,
-     "pct": -39.2
+     "ate": 0.4959,
+     "pct": -40
     },
     "DOGE": {
      "de": 0.1485,
-     "ate": 0.09512,
-     "pct": -35.9
+     "ate": 0.096,
+     "pct": -35.4
     }
    },
    "humorAno": {
@@ -3675,23 +3686,24 @@
     "dias": 365
    },
    "lider": "cruzador",
-   "vencedor": "cruzador",
-   "equipe": -0.97,
-   "ganhoEquipe": -10.27,
-   "mercado": -1.34,
+   "vencedor": "surfista",
+   "equipe": -2.88,
+   "ganhoEquipe": -29.95,
+   "mercado": -1.08,
    "dinheiro": {
-    "equipe": 1043.89,
-    "mercado": 1326.36,
-    "surfista": 1095.61,
-    "cruzador": 1077.49,
-    "pechincheiro": 1082.51,
-    "leitor": 1014.53,
-    "sozinhos": 1067.54
+    "equipe": 1010.4,
+    "mercado": 1226.31,
+    "surfista": 1008.77,
+    "cruzador": 1047.56,
+    "pechincheiro": 1052.89,
+    "leitor": 965.11,
+    "sozinhos": 1018.58
    }
   },
   {
    "inicio": "2023-05-04",
    "fim": "2023-06-02",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -3710,7 +3722,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 90 dias atrás e vende quando cai abaixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -1.75,
+     "lucro": -1.65,
      "ganhas": 2,
      "fechadas": 8,
      "treino": {
@@ -3783,7 +3795,7 @@
      },
      "descricao": "Compra quando a média de 5 dias passa por cima da média de 20 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -1.88,
+     "lucro": -1.87,
      "ganhas": 0,
      "fechadas": 7,
      "treino": {
@@ -3856,9 +3868,9 @@
      },
      "descricao": "Compra quando o preço para de cair (RSI volta acima de 35) e vende quando ele se recupera (RSI acima de 60); só compra se a moeda estiver subindo no longo prazo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": 0.05,
+     "lucro": -1.24,
      "ganhas": 2,
-     "fechadas": 6,
+     "fechadas": 8,
      "treino": {
       "lucro": 14.2,
       "acerto": 62
@@ -3998,33 +4010,33 @@
    "anoMercado": {
     "BTC": {
      "de": 39690,
-     "ate": 28838.16,
-     "pct": -27.3
+     "ate": 29026.16,
+     "pct": -26.9
     },
     "ETH": {
      "de": 2940.64,
-     "ate": 1877.07,
-     "pct": -36.2
+     "ate": 1905.12,
+     "pct": -35.2
     },
     "SOL": {
      "de": 92.77,
-     "ate": 21.74,
-     "pct": -76.6
+     "ate": 22.24,
+     "pct": -76
     },
     "BNB": {
      "de": 402.6,
-     "ate": 323.8,
-     "pct": -19.6
+     "ate": 325.9,
+     "pct": -19.1
     },
     "XRP": {
      "de": 0.6459,
-     "ate": 0.4608,
-     "pct": -28.7
+     "ate": 0.4632,
+     "pct": -28.3
     },
     "DOGE": {
      "de": 0.1359,
-     "ate": 0.07838,
-     "pct": -42.3
+     "ate": 0.07962,
+     "pct": -41.4
     }
    },
    "humorAno": {
@@ -4034,23 +4046,24 @@
     "dias": 365
    },
    "lider": "cruzador",
-   "vencedor": "pechincheiro",
-   "equipe": -0.91,
-   "ganhoEquipe": -9.52,
-   "mercado": -0.82,
+   "vencedor": "leitor",
+   "equipe": -1.28,
+   "ganhoEquipe": -12.96,
+   "mercado": -1.45,
    "dinheiro": {
-    "equipe": 1034.37,
-    "mercado": 1315.5,
-    "surfista": 1076.44,
-    "cruzador": 1057.23,
-    "pechincheiro": 1083.05,
-    "leitor": 1014.53,
-    "sozinhos": 1057.82
+    "equipe": 997.44,
+    "mercado": 1208.49,
+    "surfista": 992.08,
+    "cruzador": 1028.02,
+    "pechincheiro": 1039.87,
+    "leitor": 965.11,
+    "sozinhos": 1006.27
    }
   },
   {
    "inicio": "2023-06-03",
    "fim": "2023-07-02",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -4069,9 +4082,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 90 dias atrás e vende quando cai abaixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 2.27,
+     "lucro": 2.42,
      "ganhas": 0,
-     "fechadas": 1,
+     "fechadas": 2,
      "treino": {
       "lucro": 4.4,
       "acerto": 22
@@ -4144,9 +4157,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": true,
-     "lucro": 8.5,
+     "lucro": 7.06,
      "ganhas": 1,
-     "fechadas": 2,
+     "fechadas": 3,
      "treino": {
       "lucro": 30.1,
       "acerto": 30
@@ -4217,9 +4230,9 @@
      },
      "descricao": "Compra quando o preço para de cair (RSI volta acima de 25) e vende quando ele se recupera (RSI acima de 70).",
      "mudou": true,
-     "lucro": 3.02,
-     "ganhas": 1,
-     "fechadas": 1,
+     "lucro": 2.5,
+     "ganhas": 2,
+     "fechadas": 3,
      "treino": {
       "lucro": 67.1,
       "acerto": 92
@@ -4354,33 +4367,33 @@
    "anoMercado": {
     "BTC": {
      "de": 29700.21,
-     "ate": 27069.22,
-     "pct": -8.9
+     "ate": 27242.59,
+     "pct": -8.3
     },
     "ETH": {
      "de": 1775.12,
-     "ate": 1892.06,
-     "pct": 6.6
+     "ate": 1906.68,
+     "pct": 7.4
     },
     "SOL": {
      "de": 38.28,
-     "ate": 21.19,
-     "pct": -44.6
+     "ate": 21.26,
+     "pct": -44.5
     },
     "BNB": {
      "de": 298.6,
-     "ate": 306.6,
-     "pct": 2.7
+     "ate": 307.2,
+     "pct": 2.9
     },
     "XRP": {
      "de": 0.3904,
-     "ate": 0.5188,
-     "pct": 32.9
+     "ate": 0.5244,
+     "pct": 34.3
     },
     "DOGE": {
      "de": 0.08029,
-     "ate": 0.0727,
-     "pct": -9.5
+     "ate": 0.07256,
+     "pct": -9.6
     }
    },
    "humorAno": {
@@ -4391,22 +4404,23 @@
    },
    "lider": "cruzador",
    "vencedor": "cruzador",
-   "equipe": 4.53,
-   "ganhoEquipe": 46.89,
-   "mercado": -4.23,
+   "equipe": 3.81,
+   "ganhoEquipe": 38.04,
+   "mercado": -4.15,
    "dinheiro": {
-    "equipe": 1081.26,
-    "mercado": 1259.88,
-    "surfista": 1100.87,
-    "cruzador": 1147.1,
-    "pechincheiro": 1115.76,
-    "leitor": 1014.53,
-    "sozinhos": 1094.57
+    "equipe": 1035.48,
+    "mercado": 1158.34,
+    "surfista": 1016.08,
+    "cruzador": 1100.57,
+    "pechincheiro": 1065.84,
+    "leitor": 965.11,
+    "sozinhos": 1036.9
    }
   },
   {
    "inicio": "2023-07-03",
    "fim": "2023-08-01",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -4425,9 +4439,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 90 dias atrás e vende quando cai abaixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -3.33,
-     "ganhas": 0,
-     "fechadas": 11,
+     "lucro": -4.58,
+     "ganhas": 2,
+     "fechadas": 13,
      "treino": {
       "lucro": 5.3,
       "acerto": 23
@@ -4500,9 +4514,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": 8.85,
-     "ganhas": 2,
-     "fechadas": 4,
+     "lucro": 11.46,
+     "ganhas": 5,
+     "fechadas": 8,
      "treino": {
       "lucro": 23.5,
       "acerto": 28
@@ -4575,7 +4589,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2,5 desvios) e vende ao passar da banda de cima.",
      "mudou": true,
-     "lucro": 0,
+     "lucro": 0.08,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -4717,18 +4731,18 @@
    "anoMercado": {
     "BTC": {
      "de": 19315.83,
-     "ate": 31156.2,
-     "pct": 61.3
+     "ate": 30617.03,
+     "pct": 58.5
     },
     "ETH": {
      "de": 1074.26,
-     "ate": 1955.54,
-     "pct": 82
+     "ate": 1937.48,
+     "pct": 80.4
     },
     "SOL": {
      "de": 33.39,
-     "ate": 19.26,
-     "pct": -42.3
+     "ate": 19.45,
+     "pct": -41.7
     },
     "BNB": {
      "de": 219.2,
@@ -4737,13 +4751,13 @@
     },
     "XRP": {
      "de": 0.3215,
-     "ate": 0.489,
-     "pct": 52.1
+     "ate": 0.4845,
+     "pct": 50.7
     },
     "DOGE": {
      "de": 0.06721,
-     "ate": 0.06845,
-     "pct": 1.8
+     "ate": 0.06801,
+     "pct": 1.2
     }
    },
    "humorAno": {
@@ -4754,22 +4768,23 @@
    },
    "lider": "cruzador",
    "vencedor": "cruzador",
-   "equipe": 2.54,
-   "ganhoEquipe": 27.47,
-   "mercado": 12.54,
+   "equipe": 3.21,
+   "ganhoEquipe": 33.19,
+   "mercado": 11.95,
    "dinheiro": {
-    "equipe": 1108.74,
-    "mercado": 1417.86,
-    "surfista": 1064.22,
-    "cruzador": 1248.62,
-    "pechincheiro": 1115.76,
-    "leitor": 1014.53,
-    "sozinhos": 1110.78
+    "equipe": 1068.67,
+    "mercado": 1296.75,
+    "surfista": 969.54,
+    "cruzador": 1226.69,
+    "pechincheiro": 1066.7,
+    "leitor": 965.11,
+    "sozinhos": 1057.01
    }
   },
   {
    "inicio": "2023-08-02",
    "fim": "2023-08-31",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -4787,7 +4802,7 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.46,
+     "lucro": -1.55,
      "ganhas": 0,
      "fechadas": 4,
      "treino": {
@@ -4862,9 +4877,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": -4.05,
+     "lucro": -5.14,
      "ganhas": 0,
-     "fechadas": 3,
+     "fechadas": 5,
      "treino": {
       "lucro": 45.4,
       "acerto": 32
@@ -4937,7 +4952,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2,5 desvios) e vende ao passar da banda de cima.",
      "mudou": false,
-     "lucro": -0.22,
+     "lucro": -2.18,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -5079,33 +5094,33 @@
    "anoMercado": {
     "BTC": {
      "de": 22987.79,
-     "ate": 29186.01,
-     "pct": 27
+     "ate": 29705.99,
+     "pct": 29.2
     },
     "ETH": {
      "de": 1630.91,
-     "ate": 1839.9,
-     "pct": 12.8
+     "ate": 1873.47,
+     "pct": 14.9
     },
     "SOL": {
      "de": 39.79,
-     "ate": 23.15,
-     "pct": -41.8
+     "ate": 24.05,
+     "pct": -39.6
     },
     "BNB": {
      "de": 283.8,
-     "ate": 240.7,
-     "pct": -15.2
+     "ate": 247.7,
+     "pct": -12.7
     },
     "XRP": {
      "de": 0.3714,
-     "ate": 0.685,
-     "pct": 84.4
+     "ate": 0.7069,
+     "pct": 90.3
     },
     "DOGE": {
      "de": 0.06652,
-     "ate": 0.07422,
-     "pct": 11.6
+     "ate": 0.07815,
+     "pct": 17.5
     }
    },
    "humorAno": {
@@ -5116,22 +5131,23 @@
    },
    "lider": "cruzador",
    "vencedor": "leitor",
-   "equipe": -1.83,
-   "ganhoEquipe": -20.31,
-   "mercado": -14.31,
+   "equipe": -2.87,
+   "ganhoEquipe": -30.68,
+   "mercado": -17.82,
    "dinheiro": {
-    "equipe": 1088.42,
-    "mercado": 1214.95,
-    "surfista": 1048.68,
-    "cruzador": 1198.05,
-    "pechincheiro": 1113.31,
-    "leitor": 1014.53,
-    "sozinhos": 1093.64
+    "equipe": 1037.99,
+    "mercado": 1065.65,
+    "surfista": 954.53,
+    "cruzador": 1163.59,
+    "pechincheiro": 1043.42,
+    "leitor": 965.11,
+    "sozinhos": 1031.66
    }
   },
   {
    "inicio": "2023-09-01",
    "fim": "2023-09-30",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -5149,7 +5165,7 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias.",
      "mudou": true,
-     "lucro": -0.04,
+     "lucro": 0,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -5224,9 +5240,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": 0.41,
-     "ganhas": 0,
-     "fechadas": 4,
+     "lucro": -2.12,
+     "ganhas": 1,
+     "fechadas": 9,
      "treino": {
       "lucro": 39.6,
       "acerto": 30
@@ -5299,7 +5315,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2,5 desvios) e vende ao passar da banda de cima.",
      "mudou": false,
-     "lucro": 1.94,
+     "lucro": 0.28,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -5436,33 +5452,33 @@
    "anoMercado": {
     "BTC": {
      "de": 20131.46,
-     "ate": 25805.05,
-     "pct": 28.2
+     "ate": 25940.78,
+     "pct": 28.9
     },
     "ETH": {
      "de": 1586.16,
-     "ate": 1629.12,
-     "pct": 2.7
+     "ate": 1645.76,
+     "pct": 3.8
     },
     "SOL": {
      "de": 31.61,
-     "ate": 19.33,
-     "pct": -38.8
+     "ate": 19.74,
+     "pct": -37.6
     },
     "BNB": {
      "de": 278.3,
-     "ate": 213.7,
-     "pct": -23.2
+     "ate": 216.7,
+     "pct": -22.1
     },
     "XRP": {
      "de": 0.3331,
-     "ate": 0.498,
-     "pct": 49.5
+     "ate": 0.511,
+     "pct": 53.4
     },
     "DOGE": {
      "de": 0.06239,
-     "ate": 0.06388,
-     "pct": 2.4
+     "ate": 0.06376,
+     "pct": 2.2
     }
    },
    "humorAno": {
@@ -5473,22 +5489,23 @@
    },
    "lider": "cruzador",
    "vencedor": "pechincheiro",
-   "equipe": 0.74,
-   "ganhoEquipe": 8.08,
-   "mercado": 3.1,
+   "equipe": -0.76,
+   "ganhoEquipe": -7.93,
+   "mercado": 1.39,
    "dinheiro": {
-    "equipe": 1096.5,
-    "mercado": 1252.58,
-    "surfista": 1048.26,
-    "cruzador": 1202.96,
-    "pechincheiro": 1134.9,
-    "leitor": 1014.53,
-    "sozinhos": 1100.16
+    "equipe": 1030.06,
+    "mercado": 1080.48,
+    "surfista": 954.49,
+    "cruzador": 1138.94,
+    "pechincheiro": 1046.39,
+    "leitor": 965.11,
+    "sozinhos": 1026.23
    }
   },
   {
    "inicio": "2023-10-01",
    "fim": "2023-10-30",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -5506,9 +5523,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 8.35,
-     "ganhas": 0,
-     "fechadas": 8,
+     "lucro": 10.03,
+     "ganhas": 1,
+     "fechadas": 9,
      "treino": {
       "lucro": 11.7,
       "acerto": 10
@@ -5581,9 +5598,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": 19.08,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": 19.57,
+     "ganhas": 3,
+     "fechadas": 6,
      "treino": {
       "lucro": 38.4,
       "acerto": 29
@@ -5656,9 +5673,9 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2,5 desvios) e vende ao passar da banda de cima.",
      "mudou": false,
-     "lucro": 2.3,
-     "ganhas": 1,
-     "fechadas": 1,
+     "lucro": 4.59,
+     "ganhas": 4,
+     "fechadas": 5,
      "treino": {
       "lucro": 55.8,
       "acerto": 88
@@ -5786,40 +5803,40 @@
    },
    "pesos": {
     "cruzador": 0.4,
-    "pechincheiro": 0.3,
-    "leitor": 0.2,
+    "leitor": 0.3,
+    "pechincheiro": 0.2,
     "surfista": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 19310.95,
-     "ate": 27992.57,
-     "pct": 45
+     "ate": 26962.56,
+     "pct": 39.6
     },
     "ETH": {
      "de": 1311.79,
-     "ate": 1733.79,
-     "pct": 32.2
+     "ate": 1670.89,
+     "pct": 27.4
     },
     "SOL": {
      "de": 32.44,
-     "ate": 23.87,
-     "pct": -26.4
+     "ate": 21.37,
+     "pct": -34.1
     },
     "BNB": {
      "de": 282.9,
-     "ate": 218.2,
-     "pct": -22.9
+     "ate": 214.6,
+     "pct": -24.1
     },
     "XRP": {
      "de": 0.4754,
-     "ate": 0.5241,
-     "pct": 10.2
+     "ate": 0.5149,
+     "pct": 8.3
     },
     "DOGE": {
      "de": 0.06059,
-     "ate": 0.06319,
-     "pct": 4.3
+     "ate": 0.06207,
+     "pct": 2.4
     }
    },
    "humorAno": {
@@ -5830,22 +5847,23 @@
    },
    "lider": "cruzador",
    "vencedor": "cruzador",
-   "equipe": 9.16,
-   "ganhoEquipe": 100.41,
-   "mercado": 16.46,
+   "equipe": 9.74,
+   "ganhoEquipe": 100.33,
+   "mercado": 17.99,
    "dinheiro": {
-    "equipe": 1196.91,
-    "mercado": 1458.79,
-    "surfista": 1135.79,
-    "cruzador": 1432.48,
-    "pechincheiro": 1161.01,
-    "leitor": 1014.53,
-    "sozinhos": 1185.95
+    "equipe": 1130.39,
+    "mercado": 1274.9,
+    "surfista": 1050.24,
+    "cruzador": 1361.86,
+    "pechincheiro": 1094.44,
+    "leitor": 965.11,
+    "sozinhos": 1117.91
    }
   },
   {
    "inicio": "2023-10-31",
    "fim": "2023-11-29",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -5864,9 +5882,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": 13.97,
+     "ganhas": 1,
+     "fechadas": 1,
      "treino": {
       "lucro": 17.1,
       "acerto": 22
@@ -5939,9 +5957,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -1.37,
-     "ganhas": 0,
-     "fechadas": 2,
+     "lucro": 18.11,
+     "ganhas": 6,
+     "fechadas": 8,
      "treino": {
       "lucro": 57.5,
       "acerto": 23
@@ -6156,33 +6174,33 @@
    "anoMercado": {
     "BTC": {
      "de": 20490.74,
-     "ate": 34639.77,
-     "pct": 69.1
+     "ate": 34474.73,
+     "pct": 68.2
     },
     "ETH": {
      "de": 1572.69,
-     "ate": 1814.67,
-     "pct": 15.4
+     "ate": 1809.04,
+     "pct": 15
     },
     "SOL": {
      "de": 32.56,
-     "ate": 38.4,
-     "pct": 17.9
+     "ate": 34.94,
+     "pct": 7.3
     },
     "BNB": {
      "de": 325.7,
-     "ate": 226.2,
-     "pct": -30.5
+     "ate": 228,
+     "pct": -30
     },
     "XRP": {
      "de": 0.4641,
-     "ate": 0.5996,
-     "pct": 29.2
+     "ate": 0.578,
+     "pct": 24.5
     },
     "DOGE": {
      "de": 0.12686,
-     "ate": 0.06827,
-     "pct": -46.2
+     "ate": 0.06959,
+     "pct": -45.1
     }
    },
    "humorAno": {
@@ -6192,23 +6210,24 @@
     "dias": 365
    },
    "lider": "cruzador",
-   "vencedor": "surfista",
-   "equipe": -0.55,
-   "ganhoEquipe": -6.56,
-   "mercado": 15.91,
+   "vencedor": "cruzador",
+   "equipe": 11.42,
+   "ganhoEquipe": 129.06,
+   "mercado": 15.97,
    "dinheiro": {
-    "equipe": 1190.35,
-    "mercado": 1690.93,
-    "surfista": 1135.79,
-    "cruzador": 1412.86,
-    "pechincheiro": 1161.01,
-    "leitor": 1014.53,
-    "sozinhos": 1181.05
+    "equipe": 1259.45,
+    "mercado": 1478.51,
+    "surfista": 1196.95,
+    "cruzador": 1608.48,
+    "pechincheiro": 1094.44,
+    "leitor": 965.11,
+    "sozinhos": 1216.24
    }
   },
   {
    "inicio": "2023-11-30",
    "fim": "2023-12-29",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -6227,9 +6246,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": true,
-     "lucro": 0.17,
-     "ganhas": 2,
-     "fechadas": 8,
+     "lucro": 4.38,
+     "ganhas": 3,
+     "fechadas": 9,
      "treino": {
       "lucro": 62,
       "acerto": 29
@@ -6302,7 +6321,7 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": 8.55,
+     "lucro": 8.95,
      "ganhas": 5,
      "fechadas": 11,
      "treino": {
@@ -6509,33 +6528,33 @@
    "anoMercado": {
     "BTC": {
      "de": 17163.64,
-     "ate": 37723.96,
-     "pct": 119.8
+     "ate": 37854.64,
+     "pct": 120.6
     },
     "ETH": {
      "de": 1294.46,
-     "ate": 2051.96,
-     "pct": 58.5
+     "ate": 2028.81,
+     "pct": 56.7
     },
     "SOL": {
      "de": 14.16,
-     "ate": 59.3,
-     "pct": 318.8
+     "ate": 59.31,
+     "pct": 318.9
     },
     "BNB": {
      "de": 300.6,
-     "ate": 227.6,
-     "pct": -24.3
+     "ate": 227.3,
+     "pct": -24.4
     },
     "XRP": {
      "de": 0.4078,
-     "ate": 0.6063,
-     "pct": 48.7
+     "ate": 0.6091,
+     "pct": 49.4
     },
     "DOGE": {
      "de": 0.10677,
-     "ate": 0.08343,
-     "pct": -21.9
+     "ate": 0.08047,
+     "pct": -24.6
     }
    },
    "humorAno": {
@@ -6546,22 +6565,23 @@
    },
    "lider": "cruzador",
    "vencedor": "cruzador",
-   "equipe": 3.47,
-   "ganhoEquipe": 41.32,
-   "mercado": 25.37,
+   "equipe": 4.89,
+   "ganhoEquipe": 61.62,
+   "mercado": 24.76,
    "dinheiro": {
-    "equipe": 1231.66,
-    "mercado": 2119.92,
-    "surfista": 1137.72,
-    "cruzador": 1533.66,
-    "pechincheiro": 1161.01,
-    "leitor": 1014.53,
-    "sozinhos": 1211.73
+    "equipe": 1321.07,
+    "mercado": 1844.63,
+    "surfista": 1249.39,
+    "cruzador": 1752.38,
+    "pechincheiro": 1094.44,
+    "leitor": 965.11,
+    "sozinhos": 1265.33
    }
   },
   {
    "inicio": "2023-12-30",
    "fim": "2024-01-28",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -6580,9 +6600,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": -4.4,
-     "ganhas": 0,
-     "fechadas": 4,
+     "lucro": -7.47,
+     "ganhas": 2,
+     "fechadas": 7,
      "treino": {
       "lucro": 132.8,
       "acerto": 30
@@ -6653,9 +6673,9 @@
      },
      "descricao": "Compra quando a média de 5 dias passa por cima da média de 20 dias.",
      "mudou": true,
-     "lucro": -5.75,
-     "ganhas": 0,
-     "fechadas": 4,
+     "lucro": -3.81,
+     "ganhas": 1,
+     "fechadas": 5,
      "treino": {
       "lucro": 168.8,
       "acerto": 40
@@ -6728,7 +6748,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da banda de cima; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -1.94,
+     "lucro": -2.04,
      "ganhas": 0,
      "fechadas": 3,
      "treino": {
@@ -6870,33 +6890,33 @@
    "anoMercado": {
     "BTC": {
      "de": 16607.48,
-     "ate": 42140.28,
-     "pct": 153.7
+     "ate": 42066.95,
+     "pct": 153.3
     },
     "ETH": {
      "de": 1199.99,
-     "ate": 2291.68,
-     "pct": 91
+     "ate": 2299.2,
+     "pct": 91.6
     },
     "SOL": {
      "de": 9.9,
-     "ate": 101.9,
-     "pct": 929.3
+     "ate": 106.17,
+     "pct": 972.4
     },
     "BNB": {
      "de": 245.8,
-     "ate": 317.1,
-     "pct": 29
+     "ate": 313.7,
+     "pct": 27.6
     },
     "XRP": {
      "de": 0.3451,
-     "ate": 0.6207,
-     "pct": 79.9
+     "ate": 0.623,
+     "pct": 80.5
     },
     "DOGE": {
      "de": 0.0684,
-     "ate": 0.09,
-     "pct": 31.6
+     "ate": 0.09097,
+     "pct": 33
     }
    },
    "humorAno": {
@@ -6907,22 +6927,23 @@
    },
    "lider": "cruzador",
    "vencedor": "leitor",
-   "equipe": -4.01,
-   "ganhoEquipe": -49.37,
-   "mercado": -6.55,
+   "equipe": -4.17,
+   "ganhoEquipe": -55.13,
+   "mercado": -7.27,
    "dinheiro": {
-    "equipe": 1182.3,
-    "mercado": 1981.09,
-    "surfista": 1087.66,
-    "cruzador": 1445.47,
-    "pechincheiro": 1138.48,
-    "leitor": 1014.53,
-    "sozinhos": 1171.54
+    "equipe": 1265.94,
+    "mercado": 1710.53,
+    "surfista": 1156,
+    "cruzador": 1685.68,
+    "pechincheiro": 1072.1,
+    "leitor": 965.11,
+    "sozinhos": 1219.72
    }
   },
   {
    "inicio": "2024-01-29",
    "fim": "2024-02-27",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -6941,7 +6962,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": 19.29,
+     "lucro": 18.63,
      "ganhas": 3,
      "fechadas": 7,
      "treino": {
@@ -7014,7 +7035,7 @@
      },
      "descricao": "Compra quando a média de 5 dias passa por cima da média de 20 dias.",
      "mudou": false,
-     "lucro": 10.23,
+     "lucro": 8.1,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -7089,9 +7110,9 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da banda de cima; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0,
+     "lucro": -0.8,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 1,
      "treino": {
       "lucro": 33.1,
       "acerto": 22
@@ -7159,40 +7180,40 @@
    },
    "pesos": {
     "cruzador": 0.4,
-    "leitor": 0.3,
-    "pechincheiro": 0.2,
-    "surfista": 0.1
+    "surfista": 0.3,
+    "leitor": 0.2,
+    "pechincheiro": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 23742.3,
-     "ate": 43302.7,
-     "pct": 82.4
+     "ate": 42031.06,
+     "pct": 77
     },
     "ETH": {
      "de": 1644.72,
-     "ate": 2317.6,
-     "pct": 40.9
+     "ate": 2256.9,
+     "pct": 37.2
     },
     "SOL": {
      "de": 26.07,
-     "ate": 101.68,
-     "pct": 290
+     "ate": 95.98,
+     "pct": 268.2
     },
     "BNB": {
      "de": 317.2,
-     "ate": 310.7,
-     "pct": -2
+     "ate": 305.3,
+     "pct": -3.8
     },
     "XRP": {
      "de": 0.4134,
-     "ate": 0.5352,
-     "pct": 29.5
+     "ate": 0.5241,
+     "pct": 26.8
     },
     "DOGE": {
      "de": 0.09009,
-     "ate": 0.08135,
-     "pct": -9.7
+     "ate": 0.07882,
+     "pct": -12.5
     }
    },
    "humorAno": {
@@ -7203,22 +7224,23 @@
    },
    "lider": "cruzador",
    "vencedor": "surfista",
-   "equipe": 6.02,
-   "ganhoEquipe": 71.19,
-   "mercado": 22.44,
+   "equipe": 8.75,
+   "ganhoEquipe": 110.73,
+   "mercado": 25.86,
    "dinheiro": {
-    "equipe": 1253.48,
-    "mercado": 2425.69,
-    "surfista": 1297.47,
-    "cruzador": 1593.35,
-    "pechincheiro": 1138.48,
-    "leitor": 1014.53,
-    "sozinhos": 1260.96
+    "equipe": 1376.67,
+    "mercado": 2152.8,
+    "surfista": 1371.37,
+    "cruzador": 1822.19,
+    "pechincheiro": 1063.58,
+    "leitor": 965.11,
+    "sozinhos": 1305.56
    }
   },
   {
    "inicio": "2024-02-28",
    "fim": "2024-03-28",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -7237,7 +7259,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": 0,
+     "lucro": 49.59,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -7312,9 +7334,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": 5.9,
-     "ganhas": 1,
-     "fechadas": 3,
+     "lucro": 13.47,
+     "ganhas": 4,
+     "fechadas": 5,
      "treino": {
       "lucro": 92.8,
       "acerto": 31
@@ -7387,7 +7409,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da banda de cima; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -0.7,
+     "lucro": -0.71,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -7464,33 +7486,33 @@
    "anoMercado": {
     "BTC": {
      "de": 23141.57,
-     "ate": 62432.1,
-     "pct": 169.8
+     "ate": 57037.34,
+     "pct": 146.5
     },
     "ETH": {
      "de": 1605.23,
-     "ate": 3383.1,
-     "pct": 110.8
+     "ate": 3242.36,
+     "pct": 102
     },
     "SOL": {
      "de": 21.89,
-     "ate": 119.03,
-     "pct": 443.8
+     "ate": 108.36,
+     "pct": 395
     },
     "BNB": {
      "de": 301.4,
-     "ate": 414.6,
-     "pct": 37.6
+     "ate": 394.6,
+     "pct": 30.9
     },
     "XRP": {
      "de": 0.3762,
-     "ate": 0.575,
-     "pct": 52.8
+     "ate": 0.5861,
+     "pct": 55.8
     },
     "DOGE": {
      "de": 0.08085,
-     "ate": 0.11585,
-     "pct": 43.3
+     "ate": 0.09758,
+     "pct": 20.7
     }
    },
    "humorAno": {
@@ -7500,23 +7522,24 @@
     "dias": 365
    },
    "lider": "surfista",
-   "vencedor": "cruzador",
-   "equipe": 1.7,
-   "ganhoEquipe": 21.31,
-   "mercado": 36.19,
+   "vencedor": "surfista",
+   "equipe": 23.79,
+   "ganhoEquipe": 327.52,
+   "mercado": 44.09,
    "dinheiro": {
-    "equipe": 1274.79,
-    "mercado": 3303.56,
-    "surfista": 1297.47,
-    "cruzador": 1687.35,
-    "pechincheiro": 1130.51,
-    "leitor": 1014.53,
-    "sozinhos": 1282.47
+    "equipe": 1704.19,
+    "mercado": 3101.88,
+    "surfista": 2051.46,
+    "cruzador": 2067.6,
+    "pechincheiro": 1055.99,
+    "leitor": 965.11,
+    "sozinhos": 1535.04
    }
   },
   {
    "inicio": "2024-03-29",
    "fim": "2024-04-27",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -7535,9 +7558,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": -1.13,
-     "ganhas": 5,
-     "fechadas": 8,
+     "lucro": -12.69,
+     "ganhas": 11,
+     "fechadas": 14,
      "treino": {
       "lucro": 219.7,
       "acerto": 32
@@ -7610,9 +7633,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": true,
-     "lucro": -8.77,
-     "ganhas": 0,
-     "fechadas": 7,
+     "lucro": -12.06,
+     "ganhas": 1,
+     "fechadas": 9,
      "treino": {
       "lucro": 145.5,
       "acerto": 38
@@ -7685,7 +7708,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2,5 desvios) e vende ao passar da banda de cima.",
      "mudou": true,
-     "lucro": -0.77,
+     "lucro": -0.7,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -7757,33 +7780,33 @@
    "anoMercado": {
     "BTC": {
      "de": 28028.53,
-     "ate": 69850.54,
-     "pct": 149.2
+     "ate": 70780.6,
+     "pct": 152.5
     },
     "ETH": {
      "de": 1793.61,
-     "ate": 3509.74,
-     "pct": 95.7
+     "ate": 3560.49,
+     "pct": 98.5
     },
     "SOL": {
      "de": 20.55,
-     "ate": 192.01,
-     "pct": 834.4
+     "ate": 189.63,
+     "pct": 822.8
     },
     "BNB": {
      "de": 316.4,
-     "ate": 612.5,
-     "pct": 93.6
+     "ate": 583.4,
+     "pct": 84.4
     },
     "XRP": {
      "de": 0.5319,
-     "ate": 0.6301,
-     "pct": 18.5
+     "ate": 0.6244,
+     "pct": 17.4
     },
     "DOGE": {
      "de": 0.07422,
-     "ate": 0.213,
-     "pct": 187
+     "ate": 0.22001,
+     "pct": 196.4
     }
    },
    "humorAno": {
@@ -7794,22 +7817,23 @@
    },
    "lider": "surfista",
    "vencedor": "leitor",
-   "equipe": -3.16,
-   "ganhoEquipe": -40.28,
-   "mercado": -15.65,
+   "equipe": -8.77,
+   "ganhoEquipe": -149.49,
+   "mercado": -16.98,
    "dinheiro": {
-    "equipe": 1234.51,
-    "mercado": 2786.61,
-    "surfista": 1282.81,
-    "cruzador": 1539.37,
-    "pechincheiro": 1121.81,
-    "leitor": 1014.53,
-    "sozinhos": 1239.63
+    "equipe": 1554.71,
+    "mercado": 2575.12,
+    "surfista": 1791.19,
+    "cruzador": 1818.23,
+    "pechincheiro": 1048.57,
+    "leitor": 965.11,
+    "sozinhos": 1405.78
    }
   },
   {
    "inicio": "2024-04-28",
    "fim": "2024-05-27",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -7828,9 +7852,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": 5.17,
-     "ganhas": 3,
-     "fechadas": 8,
+     "lucro": 5.05,
+     "ganhas": 4,
+     "fechadas": 9,
      "treino": {
       "lucro": 173,
       "acerto": 40
@@ -7901,9 +7925,9 @@
      },
      "descricao": "Compra quando a média de 9 dias passa por cima da média de 21 dias.",
      "mudou": true,
-     "lucro": 5.82,
-     "ganhas": 2,
-     "fechadas": 4,
+     "lucro": 3,
+     "ganhas": 1,
+     "fechadas": 5,
      "treino": {
       "lucro": 140.3,
       "acerto": 48
@@ -7976,9 +8000,9 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2,5 desvios) e vende ao passar da banda de cima.",
      "mudou": false,
-     "lucro": 3.45,
-     "ganhas": 1,
-     "fechadas": 1,
+     "lucro": 7.52,
+     "ganhas": 3,
+     "fechadas": 3,
      "treino": {
       "lucro": 21.6,
       "acerto": 83
@@ -8048,33 +8072,33 @@
    "anoMercado": {
     "BTC": {
      "de": 29230.45,
-     "ate": 63118.62,
-     "pct": 115.9
+     "ate": 63461.98,
+     "pct": 117.1
     },
     "ETH": {
      "de": 1907.8,
-     "ate": 3263.45,
-     "pct": 71.1
+     "ate": 3255.56,
+     "pct": 70.6
     },
     "SOL": {
      "de": 23.19,
-     "ate": 137.99,
-     "pct": 495
+     "ate": 141.31,
+     "pct": 509.4
     },
     "BNB": {
      "de": 321.9,
-     "ate": 600.2,
-     "pct": 86.5
+     "ate": 596.2,
+     "pct": 85.2
     },
     "XRP": {
      "de": 0.478,
-     "ate": 0.5103,
-     "pct": 6.8
+     "ate": 0.5179,
+     "pct": 8.3
     },
     "DOGE": {
      "de": 0.08157,
-     "ate": 0.1467,
-     "pct": 79.8
+     "ate": 0.14776,
+     "pct": 81.1
     }
    },
    "humorAno": {
@@ -8084,23 +8108,24 @@
     "dias": 365
    },
    "lider": "surfista",
-   "vencedor": "cruzador",
-   "equipe": 4.16,
-   "ganhoEquipe": 51.34,
-   "mercado": 12.19,
+   "vencedor": "pechincheiro",
+   "equipe": 3.67,
+   "ganhoEquipe": 57.04,
+   "mercado": 12.59,
    "dinheiro": {
-    "equipe": 1285.85,
-    "mercado": 3126.39,
-    "surfista": 1349.13,
-    "cruzador": 1628.96,
-    "pechincheiro": 1160.51,
-    "leitor": 1014.53,
-    "sozinhos": 1288.28
+    "equipe": 1611.74,
+    "mercado": 2899.35,
+    "surfista": 1881.62,
+    "cruzador": 1872.7,
+    "pechincheiro": 1127.44,
+    "leitor": 965.11,
+    "sozinhos": 1461.72
    }
   },
   {
    "inicio": "2024-05-28",
    "fim": "2024-06-26",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -8119,9 +8144,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": -2.47,
-     "ganhas": 1,
-     "fechadas": 3,
+     "lucro": -9.76,
+     "ganhas": 2,
+     "fechadas": 9,
      "treino": {
       "lucro": 185,
       "acerto": 41
@@ -8194,9 +8219,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": true,
-     "lucro": -2.05,
-     "ganhas": 0,
-     "fechadas": 3,
+     "lucro": -4.5,
+     "ganhas": 3,
+     "fechadas": 6,
      "treino": {
       "lucro": 185.4,
       "acerto": 42
@@ -8267,7 +8292,7 @@
      },
      "descricao": "Compra quando o preço para de cair (RSI volta acima de 30) e vende quando ele se recupera (RSI acima de 70).",
      "mudou": true,
-     "lucro": -7.92,
+     "lucro": -9.14,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -8337,40 +8362,40 @@
    },
    "pesos": {
     "surfista": 0.4,
-    "cruzador": 0.3,
-    "pechincheiro": 0.2,
+    "pechincheiro": 0.3,
+    "cruzador": 0.2,
     "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 27736.4,
-     "ate": 68398.39,
-     "pct": 146.6
+     "ate": 69436.43,
+     "pct": 150.3
     },
     "ETH": {
      "de": 1892.6,
-     "ate": 3844.69,
-     "pct": 103.1
+     "ate": 3894.22,
+     "pct": 105.8
     },
     "SOL": {
      "de": 20.57,
-     "ate": 168.68,
-     "pct": 720
+     "ate": 170.15,
+     "pct": 727.2
     },
     "BNB": {
      "de": 311.6,
-     "ate": 601.7,
-     "pct": 93.1
+     "ate": 603.9,
+     "pct": 93.8
     },
     "XRP": {
      "de": 0.4946,
-     "ate": 0.5287,
-     "pct": 6.9
+     "ate": 0.534,
+     "pct": 8
     },
     "DOGE": {
      "de": 0.07313,
-     "ate": 0.16497,
-     "pct": 125.6
+     "ate": 0.16908,
+     "pct": 131.2
     }
    },
    "humorAno": {
@@ -8381,22 +8406,23 @@
    },
    "lider": "surfista",
    "vencedor": "leitor",
-   "equipe": -3.19,
-   "ganhoEquipe": -40.98,
-   "mercado": -13.95,
+   "equipe": -7.56,
+   "ganhoEquipe": -121.82,
+   "mercado": -15.45,
    "dinheiro": {
-    "equipe": 1244.87,
-    "mercado": 2690.19,
-    "surfista": 1315.8,
-    "cruzador": 1595.57,
-    "pechincheiro": 1068.6,
-    "leitor": 1014.53,
-    "sozinhos": 1248.63
+    "equipe": 1489.92,
+    "mercado": 2451.48,
+    "surfista": 1697.92,
+    "cruzador": 1788.38,
+    "pechincheiro": 1024.44,
+    "leitor": 965.11,
+    "sozinhos": 1368.96
    }
   },
   {
    "inicio": "2024-06-27",
    "fim": "2024-07-26",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -8415,7 +8441,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": false,
-     "lucro": 4.87,
+     "lucro": 5.54,
      "ganhas": 0,
      "fechadas": 5,
      "treino": {
@@ -8488,9 +8514,9 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias.",
      "mudou": true,
-     "lucro": 3.3,
+     "lucro": 1.67,
      "ganhas": 1,
-     "fechadas": 1,
+     "fechadas": 3,
      "treino": {
       "lucro": 147.2,
       "acerto": 39
@@ -8563,9 +8589,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; só compra se a moeda estiver subindo no longo prazo.",
      "mudou": true,
-     "lucro": 0.01,
-     "ganhas": 1,
-     "fechadas": 2,
+     "lucro": 8.15,
+     "ganhas": 2,
+     "fechadas": 5,
      "treino": {
       "lucro": 28,
       "acerto": 46
@@ -8632,41 +8658,41 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
-    "leitor": 0.3,
+    "leitor": 0.4,
+    "pechincheiro": 0.3,
     "cruzador": 0.2,
-    "pechincheiro": 0.1
+    "surfista": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 30077.41,
-     "ate": 61706.47,
-     "pct": 105.2
+     "ate": 60864.99,
+     "pct": 102.4
     },
     "ETH": {
      "de": 1828.02,
-     "ate": 3450.44,
-     "pct": 88.8
+     "ate": 3371.44,
+     "pct": 84.4
     },
     "SOL": {
      "de": 15.97,
-     "ate": 149.71,
-     "pct": 837.4
+     "ate": 136.81,
+     "pct": 756.7
     },
     "BNB": {
      "de": 230.6,
-     "ate": 581.7,
-     "pct": 152.3
+     "ate": 573,
+     "pct": 148.5
     },
     "XRP": {
      "de": 0.4647,
-     "ate": 0.4753,
-     "pct": 2.3
+     "ate": 0.4698,
+     "pct": 1.1
     },
     "DOGE": {
      "de": 0.06257,
-     "ate": 0.12711,
-     "pct": 103.1
+     "ate": 0.12276,
+     "pct": 96.2
     }
    },
    "humorAno": {
@@ -8675,24 +8701,25 @@
     "euforia": 58,
     "dias": 365
    },
-   "lider": "surfista",
-   "vencedor": "surfista",
-   "equipe": 2.61,
-   "ganhoEquipe": 32.48,
-   "mercado": 9.94,
+   "lider": "leitor",
+   "vencedor": "pechincheiro",
+   "equipe": 3.33,
+   "ganhoEquipe": 49.66,
+   "mercado": 13.93,
    "dinheiro": {
-    "equipe": 1277.35,
-    "mercado": 2957.48,
-    "surfista": 1379.88,
-    "cruzador": 1648.22,
-    "pechincheiro": 1068.71,
-    "leitor": 1014.53,
-    "sozinhos": 1277.84
+    "equipe": 1539.59,
+    "mercado": 2792.92,
+    "surfista": 1792.03,
+    "cruzador": 1818.32,
+    "pechincheiro": 1107.92,
+    "leitor": 965.11,
+    "sozinhos": 1420.84
    }
   },
   {
    "inicio": "2024-07-27",
    "fim": "2024-08-25",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -8711,9 +8738,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -3.16,
-     "ganhas": 2,
-     "fechadas": 11,
+     "lucro": -17.34,
+     "ganhas": 3,
+     "fechadas": 16,
      "treino": {
       "lucro": 166.9,
       "acerto": 33
@@ -8784,9 +8811,9 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias.",
      "mudou": false,
-     "lucro": -0.36,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": -9.12,
+     "ganhas": 1,
+     "fechadas": 3,
      "treino": {
       "lucro": 175.1,
       "acerto": 41
@@ -8859,9 +8886,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 5 dias depois; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.08,
+     "lucro": -6.62,
      "ganhas": 0,
-     "fechadas": 3,
+     "fechadas": 4,
      "treino": {
       "lucro": 20.8,
       "acerto": 24
@@ -8934,7 +8961,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 75 ou mais; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 15.35,
+     "lucro": 15.24,
      "ganhas": 0,
      "fechadas": 5,
      "treino": {
@@ -8993,41 +9020,41 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
-    "cruzador": 0.3,
-    "leitor": 0.2,
-    "pechincheiro": 0.1
+    "pechincheiro": 0.4,
+    "surfista": 0.3,
+    "cruzador": 0.2,
+    "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 29314.14,
-     "ate": 67896.5,
-     "pct": 131.6
+     "ate": 67907.99,
+     "pct": 131.7
     },
     "ETH": {
      "de": 1874.19,
-     "ate": 3249.01,
-     "pct": 73.4
+     "ate": 3274.61,
+     "pct": 74.7
     },
     "SOL": {
      "de": 24.82,
-     "ate": 183.92,
-     "pct": 641
+     "ate": 183.06,
+     "pct": 637.6
     },
     "BNB": {
      "de": 241.9,
-     "ate": 581.6,
-     "pct": 140.4
+     "ate": 580.9,
+     "pct": 140.1
     },
     "XRP": {
      "de": 0.712,
-     "ate": 0.5956,
-     "pct": -16.3
+     "ate": 0.6034,
+     "pct": -15.3
     },
     "DOGE": {
      "de": 0.07717,
-     "ate": 0.13144,
-     "pct": 70.3
+     "ate": 0.13419,
+     "pct": 73.9
     }
    },
    "humorAno": {
@@ -9036,24 +9063,25 @@
     "euforia": 58,
     "dias": 365
    },
-   "lider": "surfista",
+   "lider": "pechincheiro",
    "vencedor": "leitor",
-   "equipe": 1.59,
-   "ganhoEquipe": 20.31,
-   "mercado": -8.62,
+   "equipe": -8.17,
+   "ganhoEquipe": -125.75,
+   "mercado": -9.74,
    "dinheiro": {
-    "equipe": 1297.66,
-    "mercado": 2702.67,
-    "surfista": 1336.28,
-    "cruzador": 1642.29,
-    "pechincheiro": 1057.16,
-    "leitor": 1170.26,
-    "sozinhos": 1301.5
+    "equipe": 1413.83,
+    "mercado": 2520.75,
+    "surfista": 1481.28,
+    "cruzador": 1652.48,
+    "pechincheiro": 1034.6,
+    "leitor": 1112.2,
+    "sozinhos": 1320.14
    }
   },
   {
    "inicio": "2024-08-26",
    "fim": "2024-09-24",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -9072,7 +9100,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -3.94,
+     "lucro": -3.43,
      "ganhas": 6,
      "fechadas": 17,
      "treino": {
@@ -9147,9 +9175,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": true,
-     "lucro": 10.4,
+     "lucro": 6.78,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 2,
      "treino": {
       "lucro": 157.9,
       "acerto": 43
@@ -9222,9 +9250,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois.",
      "mudou": true,
-     "lucro": 2.96,
+     "lucro": 2.74,
      "ganhas": 1,
-     "fechadas": 4,
+     "fechadas": 5,
      "treino": {
       "lucro": 39,
       "acerto": 50
@@ -9297,9 +9325,9 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 75 ou mais; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 8.75,
+     "lucro": -0.89,
      "ganhas": 0,
-     "fechadas": 24,
+     "fechadas": 10,
      "treino": {
       "lucro": 68.4,
       "acerto": 8
@@ -9357,40 +9385,40 @@
    },
    "pesos": {
     "leitor": 0.4,
-    "cruzador": 0.3,
-    "surfista": 0.2,
-    "pechincheiro": 0.1
+    "pechincheiro": 0.3,
+    "cruzador": 0.2,
+    "surfista": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 26101.77,
-     "ate": 62834,
-     "pct": 140.7
+     "ate": 64220,
+     "pct": 146
     },
     "ETH": {
      "de": 1658.33,
-     "ate": 2680.49,
-     "pct": 61.6
+     "ate": 2746.13,
+     "pct": 65.6
     },
     "SOL": {
      "de": 20.79,
-     "ate": 157.12,
-     "pct": 655.7
+     "ate": 158.92,
+     "pct": 664.4
     },
     "BNB": {
      "de": 218.4,
-     "ate": 548.2,
-     "pct": 151
+     "ate": 573.9,
+     "pct": 162.8
     },
     "XRP": {
      "de": 0.5236,
-     "ate": 0.5874,
-     "pct": 12.2
+     "ate": 0.6,
+     "pct": 14.6
     },
     "DOGE": {
      "de": 0.06318,
-     "ate": 0.1052,
-     "pct": 66.5
+     "ate": 0.10959,
+     "pct": 73.5
     }
    },
    "humorAno": {
@@ -9401,22 +9429,23 @@
    },
    "lider": "leitor",
    "vencedor": "cruzador",
-   "equipe": 6.13,
-   "ganhoEquipe": 79.52,
-   "mercado": 2.33,
+   "equipe": 1.45,
+   "ganhoEquipe": 20.51,
+   "mercado": -0.84,
    "dinheiro": {
-    "equipe": 1377.18,
-    "mercado": 2765.64,
-    "surfista": 1283.63,
-    "cruzador": 1813.09,
-    "pechincheiro": 1088.46,
-    "leitor": 1272.66,
-    "sozinhos": 1364.46
+    "equipe": 1434.34,
+    "mercado": 2499.56,
+    "surfista": 1430.41,
+    "cruzador": 1764.52,
+    "pechincheiro": 1062.91,
+    "leitor": 1102.3,
+    "sozinhos": 1340.03
    }
   },
   {
    "inicio": "2024-09-25",
    "fim": "2024-10-24",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -9435,9 +9464,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 90 dias atrás e vende quando cai abaixo.",
      "mudou": true,
-     "lucro": -0.08,
+     "lucro": -1.64,
      "ganhas": 3,
-     "fechadas": 9,
+     "fechadas": 11,
      "treino": {
       "lucro": 127.2,
       "acerto": 38
@@ -9510,9 +9539,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": 7.16,
-     "ganhas": 3,
-     "fechadas": 5,
+     "lucro": 6.51,
+     "ganhas": 9,
+     "fechadas": 11,
      "treino": {
       "lucro": 173.7,
       "acerto": 43
@@ -9585,9 +9614,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois.",
      "mudou": false,
-     "lucro": 6.78,
-     "ganhas": 4,
-     "fechadas": 7,
+     "lucro": 7.77,
+     "ganhas": 6,
+     "fechadas": 9,
      "treino": {
       "lucro": 42.3,
       "acerto": 48
@@ -9660,7 +9689,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 25 ou menos (medo) e vende quando sobe para 50 ou mais.",
      "mudou": true,
-     "lucro": 0,
+     "lucro": 5.85,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -9704,40 +9733,40 @@
    },
    "pesos": {
     "leitor": 0.4,
-    "cruzador": 0.3,
-    "pechincheiro": 0.2,
+    "pechincheiro": 0.3,
+    "cruzador": 0.2,
     "surfista": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 26221.67,
-     "ate": 63152.01,
-     "pct": 140.8
+     "ate": 64262.7,
+     "pct": 145.1
     },
     "ETH": {
      "de": 1594.01,
-     "ate": 2579.95,
-     "pct": 61.9
+     "ate": 2653.2,
+     "pct": 66.4
     },
     "SOL": {
      "de": 19.03,
-     "ate": 147.98,
-     "pct": 677.6
+     "ate": 152.73,
+     "pct": 702.6
     },
     "BNB": {
      "de": 212.6,
-     "ate": 587.4,
-     "pct": 176.3
+     "ate": 605.9,
+     "pct": 185
     },
     "XRP": {
      "de": 0.5019,
-     "ate": 0.5831,
-     "pct": 16.2
+     "ate": 0.5911,
+     "pct": 17.8
     },
     "DOGE": {
      "de": 0.06062,
-     "ate": 0.10849,
-     "pct": 79
+     "ate": 0.10979,
+     "pct": 81.1
     }
    },
    "humorAno": {
@@ -9747,23 +9776,24 @@
     "dias": 365
    },
    "lider": "leitor",
-   "vencedor": "cruzador",
-   "equipe": 3.5,
-   "ganhoEquipe": 48.15,
-   "mercado": 8.21,
+   "vencedor": "pechincheiro",
+   "equipe": 5.81,
+   "ganhoEquipe": 83.27,
+   "mercado": 6.47,
    "dinheiro": {
-    "equipe": 1425.33,
-    "mercado": 2992.61,
-    "surfista": 1282.6,
-    "cruzador": 1942.91,
-    "pechincheiro": 1162.25,
-    "leitor": 1272.66,
-    "sozinhos": 1415.11
+    "equipe": 1517.62,
+    "mercado": 2661.2,
+    "surfista": 1406.96,
+    "cruzador": 1879.35,
+    "pechincheiro": 1145.47,
+    "leitor": 1166.8,
+    "sozinhos": 1399.64
    }
   },
   {
    "inicio": "2024-10-25",
    "fim": "2024-11-23",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -9781,9 +9811,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias.",
      "mudou": true,
-     "lucro": 59.79,
-     "ganhas": 0,
-     "fechadas": 2,
+     "lucro": 53.12,
+     "ganhas": 1,
+     "fechadas": 3,
      "treino": {
       "lucro": 70.7,
       "acerto": 45
@@ -9856,9 +9886,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": 51.75,
-     "ganhas": 3,
-     "fechadas": 8,
+     "lucro": 46.11,
+     "ganhas": 5,
+     "fechadas": 10,
      "treino": {
       "lucro": 85.9,
       "acerto": 44
@@ -9931,9 +9961,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois.",
      "mudou": false,
-     "lucro": 27.56,
-     "ganhas": 3,
-     "fechadas": 4,
+     "lucro": 23.91,
+     "ganhas": 4,
+     "fechadas": 7,
      "treino": {
       "lucro": 36.8,
       "acerto": 48
@@ -10006,9 +10036,9 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 25 ou menos (medo) e vende quando sobe para 50 ou mais.",
      "mudou": false,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": 4.79,
+     "ganhas": 6,
+     "fechadas": 6,
      "treino": {
       "lucro": 45.4,
       "acerto": 100
@@ -10057,33 +10087,33 @@
    "anoMercado": {
     "BTC": {
      "de": 34151.66,
-     "ate": 66698.33,
-     "pct": 95.3
+     "ate": 68198.28,
+     "pct": 99.7
     },
     "ETH": {
      "de": 1803.38,
-     "ate": 2440.62,
-     "pct": 35.3
+     "ate": 2535.82,
+     "pct": 40.6
     },
     "SOL": {
      "de": 32.77,
-     "ate": 164.9,
-     "pct": 403.2
+     "ate": 177.19,
+     "pct": 440.7
     },
     "BNB": {
      "de": 223.2,
-     "ate": 575.3,
-     "pct": 157.8
+     "ate": 594.5,
+     "pct": 166.4
     },
     "XRP": {
      "de": 0.5533,
-     "ate": 0.5022,
-     "pct": -9.2
+     "ate": 0.532,
+     "pct": -3.8
     },
     "DOGE": {
      "de": 0.07185,
-     "ate": 0.13161,
-     "pct": 83.2
+     "ate": 0.14188,
+     "pct": 97.5
     }
    },
    "humorAno": {
@@ -10094,22 +10124,23 @@
    },
    "lider": "leitor",
    "vencedor": "surfista",
-   "equipe": 27.02,
-   "ganhoEquipe": 385.07,
-   "mercado": 95.4,
+   "equipe": 25.83,
+   "ganhoEquipe": 391.98,
+   "mercado": 70.51,
    "dinheiro": {
-    "equipe": 1810.4,
-    "mercado": 5847.46,
-    "surfista": 2049.47,
-    "cruzador": 2948.36,
-    "pechincheiro": 1482.57,
-    "leitor": 1272.66,
-    "sozinhos": 1938.27
+    "equipe": 1909.6,
+    "mercado": 4537.53,
+    "surfista": 2154.37,
+    "cruzador": 2745.96,
+    "pechincheiro": 1419.32,
+    "leitor": 1222.66,
+    "sozinhos": 1885.58
    }
   },
   {
    "inicio": "2024-11-24",
    "fim": "2024-12-23",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -10127,9 +10158,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 40 dias.",
      "mudou": true,
-     "lucro": 0.61,
-     "ganhas": 0,
-     "fechadas": 1,
+     "lucro": -1.33,
+     "ganhas": 5,
+     "fechadas": 5,
      "treino": {
       "lucro": 123.6,
       "acerto": 44
@@ -10202,9 +10233,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": -0.94,
-     "ganhas": 1,
-     "fechadas": 4,
+     "lucro": 6.75,
+     "ganhas": 4,
+     "fechadas": 9,
      "treino": {
       "lucro": 160.1,
       "acerto": 46
@@ -10277,9 +10308,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois.",
      "mudou": false,
-     "lucro": 12.73,
-     "ganhas": 5,
-     "fechadas": 9,
+     "lucro": 16,
+     "ganhas": 6,
+     "fechadas": 10,
      "treino": {
       "lucro": 57.3,
       "acerto": 47
@@ -10403,33 +10434,33 @@
    "anoMercado": {
     "BTC": {
      "de": 37780.67,
-     "ate": 97900.04,
-     "pct": 159.1
+     "ate": 97672.4,
+     "pct": 158.5
     },
     "ETH": {
      "de": 2083.09,
-     "ate": 3361.2,
-     "pct": 61.4
+     "ate": 3393.91,
+     "pct": 62.9
     },
     "SOL": {
      "de": 58.82,
-     "ate": 252.73,
-     "pct": 329.7
+     "ate": 254.89,
+     "pct": 333.3
     },
     "BNB": {
      "de": 234.4,
-     "ate": 659.65,
-     "pct": 181.4
+     "ate": 650.42,
+     "pct": 177.5
     },
     "XRP": {
      "de": 0.6228,
-     "ate": 1.4331,
-     "pct": 130.1
+     "ate": 1.4685,
+     "pct": 135.8
     },
     "DOGE": {
      "de": 0.07894,
-     "ate": 0.43023,
-     "pct": 445
+     "ate": 0.43015,
+     "pct": 444.9
     }
    },
    "humorAno": {
@@ -10440,22 +10471,23 @@
    },
    "lider": "cruzador",
    "vencedor": "pechincheiro",
-   "equipe": 2.35,
-   "ganhoEquipe": 42.6,
-   "mercado": 2.09,
+   "equipe": 5.48,
+   "ganhoEquipe": 104.61,
+   "mercado": -2.99,
    "dinheiro": {
-    "equipe": 1853,
-    "mercado": 5969.75,
-    "surfista": 2061.97,
-    "cruzador": 2920.64,
-    "pechincheiro": 1671.3,
-    "leitor": 1272.66,
-    "sozinhos": 1981.65
+    "equipe": 2014.2,
+    "mercado": 4401.87,
+    "surfista": 2125.7,
+    "cruzador": 2931.33,
+    "pechincheiro": 1646.4,
+    "leitor": 1222.66,
+    "sozinhos": 1981.52
    }
   },
   {
    "inicio": "2024-12-24",
    "fim": "2025-01-22",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -10474,9 +10506,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo.",
      "mudou": true,
-     "lucro": 0.43,
-     "ganhas": 1,
-     "fechadas": 8,
+     "lucro": 8.89,
+     "ganhas": 0,
+     "fechadas": 4,
      "treino": {
       "lucro": 116.3,
       "acerto": 36
@@ -10549,7 +10581,7 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": true,
-     "lucro": 1.2,
+     "lucro": 8.14,
      "ganhas": 0,
      "fechadas": 8,
      "treino": {
@@ -10624,9 +10656,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois.",
      "mudou": false,
-     "lucro": -3.04,
-     "ganhas": 2,
-     "fechadas": 5,
+     "lucro": -2.02,
+     "ganhas": 4,
+     "fechadas": 6,
      "treino": {
       "lucro": 40,
       "acerto": 45
@@ -10742,41 +10774,41 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
-    "cruzador": 0.3,
+    "cruzador": 0.4,
+    "surfista": 0.3,
     "pechincheiro": 0.2,
     "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 43576.13,
-     "ate": 98663.58,
-     "pct": 126.4
+     "ate": 94881.47,
+     "pct": 117.7
     },
     "ETH": {
      "de": 2271.35,
-     "ate": 3493.18,
-     "pct": 53.8
+     "ate": 3422.53,
+     "pct": 50.7
     },
     "SOL": {
      "de": 120.91,
-     "ate": 197.09,
-     "pct": 63
+     "ate": 190.11,
+     "pct": 57.2
     },
     "BNB": {
      "de": 266.9,
-     "ate": 696.9,
-     "pct": 161.1
+     "ate": 694.16,
+     "pct": 160.1
     },
     "XRP": {
      "de": 0.6462,
-     "ate": 2.3238,
-     "pct": 259.6
+     "ate": 2.2617,
+     "pct": 250
     },
     "DOGE": {
      "de": 0.09435,
-     "ate": 0.3371,
-     "pct": 257.3
+     "ate": 0.32497,
+     "pct": 244.4
     }
    },
    "humorAno": {
@@ -10785,24 +10817,25 @@
     "euforia": 101,
     "dias": 364
    },
-   "lider": "surfista",
-   "vencedor": "cruzador",
-   "equipe": -0.08,
-   "ganhoEquipe": -1.41,
-   "mercado": 12.14,
+   "lider": "cruzador",
+   "vencedor": "surfista",
+   "equipe": 5.52,
+   "ganhoEquipe": 111.11,
+   "mercado": 19.97,
    "dinheiro": {
-    "equipe": 1851.59,
-    "mercado": 6694.42,
-    "surfista": 2070.84,
-    "cruzador": 2955.69,
-    "pechincheiro": 1620.49,
-    "leitor": 1272.66,
-    "sozinhos": 1979.92
+    "equipe": 2125.31,
+    "mercado": 5280.97,
+    "surfista": 2314.62,
+    "cruzador": 3169.83,
+    "pechincheiro": 1613.2,
+    "leitor": 1222.66,
+    "sozinhos": 2080.08
    }
   },
   {
    "inicio": "2025-01-23",
    "fim": "2025-02-21",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -10820,9 +10853,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 40 dias.",
      "mudou": true,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": -16.63,
+     "ganhas": 1,
+     "fechadas": 4,
      "treino": {
       "lucro": 129.6,
       "acerto": 50
@@ -10895,9 +10928,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": true,
-     "lucro": -3.35,
-     "ganhas": 0,
-     "fechadas": 2,
+     "lucro": -9.06,
+     "ganhas": 3,
+     "fechadas": 7,
      "treino": {
       "lucro": 164.1,
       "acerto": 45
@@ -10970,9 +11003,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois.",
      "mudou": false,
-     "lucro": -1.73,
+     "lucro": -1.31,
      "ganhas": 2,
-     "fechadas": 4,
+     "fechadas": 8,
      "treino": {
       "lucro": 49.1,
       "acerto": 48
@@ -11088,41 +11121,41 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
-    "cruzador": 0.3,
+    "cruzador": 0.4,
+    "surfista": 0.3,
     "pechincheiro": 0.2,
     "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 40084.88,
-     "ate": 103910.34,
-     "pct": 159.2
+     "ate": 103706.66,
+     "pct": 158.7
     },
     "ETH": {
      "de": 2235.02,
-     "ate": 3338.21,
-     "pct": 49.4
+     "ate": 3242.6,
+     "pct": 45.1
     },
     "SOL": {
      "de": 88.77,
-     "ate": 253.11,
-     "pct": 185.1
+     "ate": 257.36,
+     "pct": 189.9
     },
     "BNB": {
      "de": 293.1,
-     "ate": 689.74,
-     "pct": 135.3
+     "ate": 695.52,
+     "pct": 137.3
     },
     "XRP": {
      "de": 0.5181,
-     "ate": 3.1194,
-     "pct": 502.1
+     "ate": 3.1803,
+     "pct": 513.8
     },
     "DOGE": {
      "de": 0.07904,
-     "ate": 0.35206,
-     "pct": 345.4
+     "ate": 0.36291,
+     "pct": 359.1
     }
    },
    "humorAno": {
@@ -11131,24 +11164,25 @@
     "euforia": 109,
     "dias": 364
    },
-   "lider": "surfista",
-   "vencedor": "surfista",
-   "equipe": -1.35,
-   "ganhoEquipe": -25.01,
-   "mercado": -19.42,
+   "lider": "cruzador",
+   "vencedor": "leitor",
+   "equipe": -8.88,
+   "ganhoEquipe": -188.66,
+   "mercado": -21.81,
    "dinheiro": {
-    "equipe": 1826.57,
-    "mercado": 5394.38,
-    "surfista": 2070.84,
-    "cruzador": 2856.68,
-    "pechincheiro": 1592.46,
-    "leitor": 1272.66,
-    "sozinhos": 1948.16
+    "equipe": 1936.65,
+    "mercado": 4129.21,
+    "surfista": 1929.64,
+    "cruzador": 2882.78,
+    "pechincheiro": 1592.03,
+    "leitor": 1222.66,
+    "sozinhos": 1906.78
    }
   },
   {
    "inicio": "2025-02-22",
    "fim": "2025-03-23",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -11166,9 +11200,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 40 dias.",
      "mudou": false,
-     "lucro": 0,
+     "lucro": -0.77,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 1,
      "treino": {
       "lucro": 99.2,
       "acerto": 44
@@ -11241,9 +11275,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo.",
      "mudou": false,
-     "lucro": -13.82,
+     "lucro": -28.15,
      "ganhas": 0,
-     "fechadas": 4,
+     "fechadas": 9,
      "treino": {
       "lucro": 117.1,
       "acerto": 43
@@ -11316,9 +11350,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -2.98,
+     "lucro": -2.94,
      "ganhas": 2,
-     "fechadas": 10,
+     "fechadas": 12,
      "treino": {
       "lucro": 37.1,
       "acerto": 28
@@ -11391,7 +11425,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 25 ou menos (medo) e vende quando sobe para 50 ou mais.",
      "mudou": false,
-     "lucro": -7.49,
+     "lucro": -8.02,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -11435,40 +11469,40 @@
    },
    "pesos": {
     "pechincheiro": 0.4,
-    "surfista": 0.3,
+    "cruzador": 0.3,
     "leitor": 0.2,
-    "cruzador": 0.1
+    "surfista": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 50744.15,
-     "ate": 96551.01,
-     "pct": 90.3
+     "ate": 96181.98,
+     "pct": 89.5
     },
     "ETH": {
      "de": 2922.24,
-     "ate": 2763.22,
-     "pct": -5.4
+     "ate": 2663,
+     "pct": -8.9
     },
     "SOL": {
      "de": 99.9,
-     "ate": 172.07,
-     "pct": 72.2
+     "ate": 168.94,
+     "pct": 69.1
     },
     "BNB": {
      "de": 375.5,
-     "ate": 668.57,
-     "pct": 78
+     "ate": 647.47,
+     "pct": 72.4
     },
     "XRP": {
      "de": 0.5342,
-     "ate": 2.574,
-     "pct": 381.8
+     "ate": 2.5721,
+     "pct": 381.5
     },
     "DOGE": {
      "de": 0.08451,
-     "ate": 0.24656,
-     "pct": 191.8
+     "ate": 0.23966,
+     "pct": 183.6
     }
    },
    "humorAno": {
@@ -11479,22 +11513,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "surfista",
-   "equipe": -4.07,
-   "ganhoEquipe": -74.38,
-   "mercado": -17.16,
+   "equipe": -11.32,
+   "ganhoEquipe": -219.17,
+   "mercado": -13.77,
    "dinheiro": {
-    "equipe": 1752.19,
-    "mercado": 4468.59,
-    "surfista": 2070.84,
-    "cruzador": 2461.88,
-    "pechincheiro": 1545,
-    "leitor": 1177.34,
-    "sozinhos": 1813.77
+    "equipe": 1717.49,
+    "mercado": 3560.51,
+    "surfista": 1914.78,
+    "cruzador": 2071.17,
+    "pechincheiro": 1545.24,
+    "leitor": 1124.59,
+    "sozinhos": 1663.94
    }
   },
   {
    "inicio": "2025-03-24",
    "fim": "2025-04-22",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -11513,7 +11548,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -0.37,
+     "lucro": -0.32,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -11588,9 +11623,9 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 5.53,
-     "ganhas": 0,
-     "fechadas": 3,
+     "lucro": 1.31,
+     "ganhas": 1,
+     "fechadas": 9,
      "treino": {
       "lucro": 66.4,
       "acerto": 16
@@ -11663,9 +11698,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -1.83,
-     "ganhas": 3,
-     "fechadas": 11,
+     "lucro": -0.9,
+     "ganhas": 4,
+     "fechadas": 13,
      "treino": {
       "lucro": 30.7,
       "acerto": 27
@@ -11738,7 +11773,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 50 ou mais.",
      "mudou": true,
-     "lucro": 6.48,
+     "lucro": 1.46,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -11797,41 +11832,41 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
+    "pechincheiro": 0.4,
     "leitor": 0.3,
-    "pechincheiro": 0.2,
+    "surfista": 0.2,
     "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 67209.99,
-     "ate": 87498.16,
-     "pct": 30.2
+     "ate": 86082.5,
+     "pct": 28.1
     },
     "ETH": {
      "de": 3454.98,
-     "ate": 2081.2,
-     "pct": -39.8
+     "ate": 2005.99,
+     "pct": -41.9
     },
     "SOL": {
      "de": 183.88,
-     "ate": 141.01,
-     "pct": -23.3
+     "ate": 132.84,
+     "pct": -27.8
     },
     "BNB": {
      "de": 567.7,
-     "ate": 637.08,
-     "pct": 12.2
+     "ate": 623.79,
+     "pct": 9.9
     },
     "XRP": {
      "de": 0.6325,
-     "ate": 2.4501,
-     "pct": 287.4
+     "ate": 2.4393,
+     "pct": 285.7
     },
     "DOGE": {
      "de": 0.17651,
-     "ate": 0.183,
-     "pct": 3.7
+     "ate": 0.1726,
+     "pct": -2.2
     }
    },
    "humorAno": {
@@ -11840,24 +11875,25 @@
     "euforia": 84,
     "dias": 364
    },
-   "lider": "surfista",
+   "lider": "pechincheiro",
    "vencedor": "leitor",
-   "equipe": 1.98,
-   "ganhoEquipe": 34.75,
-   "mercado": -3.04,
+   "equipe": 0.12,
+   "ganhoEquipe": 2.05,
+   "mercado": -0.2,
    "dinheiro": {
-    "equipe": 1786.94,
-    "mercado": 4332.71,
-    "surfista": 2063.18,
-    "cruzador": 2598.03,
-    "pechincheiro": 1516.73,
-    "leitor": 1253.63,
-    "sozinhos": 1857.89
+    "equipe": 1719.54,
+    "mercado": 3553.24,
+    "surfista": 1908.6,
+    "cruzador": 2098.39,
+    "pechincheiro": 1531.35,
+    "leitor": 1140.97,
+    "sozinhos": 1669.83
    }
   },
   {
    "inicio": "2025-04-23",
    "fim": "2025-05-22",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -11876,7 +11912,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 7.39,
+     "lucro": 6.62,
      "ganhas": 3,
      "fechadas": 10,
      "treino": {
@@ -11951,9 +11987,9 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 1.69,
-     "ganhas": 3,
-     "fechadas": 6,
+     "lucro": 0.13,
+     "ganhas": 6,
+     "fechadas": 8,
      "treino": {
       "lucro": 75.4,
       "acerto": 19
@@ -12026,9 +12062,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": 10.07,
-     "ganhas": 6,
-     "fechadas": 9,
+     "lucro": 10.33,
+     "ganhas": 8,
+     "fechadas": 11,
      "treino": {
       "lucro": 46.5,
       "acerto": 31
@@ -12101,9 +12137,9 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 50 ou mais.",
      "mudou": false,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": 0.12,
+     "ganhas": 2,
+     "fechadas": 6,
      "treino": {
       "lucro": 36.3,
       "acerto": 83
@@ -12160,40 +12196,40 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
+    "pechincheiro": 0.4,
     "leitor": 0.3,
-    "pechincheiro": 0.2,
+    "surfista": 0.2,
     "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 66414,
-     "ate": 93691.08,
-     "pct": 41.1
+     "ate": 93442.99,
+     "pct": 40.7
     },
     "ETH": {
      "de": 3219.46,
-     "ate": 1795.07,
-     "pct": -44.2
+     "ate": 1756.26,
+     "pct": -45.4
     },
     "SOL": {
      "de": 154.75,
-     "ate": 151.1,
-     "pct": -2.4
+     "ate": 148.79,
+     "pct": -3.9
     },
     "BNB": {
      "de": 606.2,
-     "ate": 605.71,
-     "pct": -0.1
+     "ate": 618.51,
+     "pct": 2
     },
     "XRP": {
      "de": 0.5445,
-     "ate": 2.2184,
-     "pct": 307.4
+     "ate": 2.2139,
+     "pct": 306.6
     },
     "DOGE": {
      "de": 0.15979,
-     "ate": 0.17864,
+     "ate": 0.17863,
      "pct": 11.8
     }
    },
@@ -12203,24 +12239,25 @@
     "euforia": 67,
     "dias": 364
    },
-   "lider": "surfista",
+   "lider": "pechincheiro",
    "vencedor": "pechincheiro",
-   "equipe": 5.14,
-   "ganhoEquipe": 91.83,
-   "mercado": 24.5,
+   "equipe": 5.51,
+   "ganhoEquipe": 94.67,
+   "mercado": 20.12,
    "dinheiro": {
-    "equipe": 1878.77,
-    "mercado": 5394.18,
-    "surfista": 2215.65,
-    "cruzador": 2641.93,
-    "pechincheiro": 1669.47,
-    "leitor": 1253.63,
-    "sozinhos": 1945.17
+    "equipe": 1814.21,
+    "mercado": 4268.3,
+    "surfista": 2034.86,
+    "cruzador": 2101.07,
+    "pechincheiro": 1689.57,
+    "leitor": 1142.39,
+    "sozinhos": 1741.97
    }
   },
   {
    "inicio": "2025-05-23",
    "fim": "2025-06-21",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -12239,7 +12276,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -0.7,
+     "lucro": -5.86,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -12314,9 +12351,9 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.46,
+     "lucro": -2.38,
      "ganhas": 0,
-     "fechadas": 4,
+     "fechadas": 6,
      "treino": {
       "lucro": 78.8,
       "acerto": 23
@@ -12389,9 +12426,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -3.41,
-     "ganhas": 0,
-     "fechadas": 5,
+     "lucro": -6.73,
+     "ganhas": 1,
+     "fechadas": 8,
      "treino": {
       "lucro": 59.9,
       "acerto": 34
@@ -12523,41 +12560,41 @@
     }
    },
    "pesos": {
-    "surfista": 0.4,
-    "pechincheiro": 0.3,
+    "pechincheiro": 0.4,
+    "surfista": 0.3,
     "leitor": 0.2,
     "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 67969.65,
-     "ate": 107318.3,
-     "pct": 57.9
+     "ate": 111696.21,
+     "pct": 64.3
     },
     "ETH": {
      "de": 3783.61,
-     "ate": 2526.5,
-     "pct": -33.2
+     "ate": 2664.82,
+     "pct": -29.6
     },
     "SOL": {
      "de": 176.16,
-     "ate": 174.01,
-     "pct": -1.2
+     "ate": 179.68,
+     "pct": 2
     },
     "BNB": {
      "de": 599.3,
-     "ate": 656.98,
-     "pct": 9.6
+     "ate": 686.57,
+     "pct": 14.6
     },
     "XRP": {
      "de": 0.5289,
-     "ate": 2.2966,
-     "pct": 334.2
+     "ate": 2.4311,
+     "pct": 359.7
     },
     "DOGE": {
      "de": 0.15973,
-     "ate": 0.22521,
-     "pct": 41
+     "ate": 0.24558,
+     "pct": 53.7
     }
    },
    "humorAno": {
@@ -12566,24 +12603,25 @@
     "euforia": 65,
     "dias": 364
    },
-   "lider": "surfista",
+   "lider": "pechincheiro",
    "vencedor": "leitor",
-   "equipe": -1.45,
-   "ganhoEquipe": -27.22,
-   "mercado": -13.66,
+   "equipe": -4.69,
+   "ganhoEquipe": -85.17,
+   "mercado": -17.74,
    "dinheiro": {
-    "equipe": 1851.55,
-    "mercado": 4657.14,
-    "surfista": 2200.14,
-    "cruzador": 2603.36,
-    "pechincheiro": 1612.54,
-    "leitor": 1253.63,
-    "sozinhos": 1917.42
+    "equipe": 1729.03,
+    "mercado": 3511.03,
+    "surfista": 1915.64,
+    "cruzador": 2051.05,
+    "pechincheiro": 1575.8,
+    "leitor": 1142.39,
+    "sozinhos": 1671.22
    }
   },
   {
    "inicio": "2025-06-22",
    "fim": "2025-07-21",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -12602,9 +12640,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 9.63,
-     "ganhas": 1,
-     "fechadas": 7,
+     "lucro": 12.73,
+     "ganhas": 2,
+     "fechadas": 9,
      "treino": {
       "lucro": 80.8,
       "acerto": 14
@@ -12677,7 +12715,7 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 2.75,
+     "lucro": 1.44,
      "ganhas": 1,
      "fechadas": 6,
      "treino": {
@@ -12752,7 +12790,7 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": 15.94,
+     "lucro": 20.15,
      "ganhas": 6,
      "fechadas": 8,
      "treino": {
@@ -12870,41 +12908,41 @@
     }
    },
    "pesos": {
-    "leitor": 0.4,
-    "surfista": 0.3,
-    "cruzador": 0.2,
-    "pechincheiro": 0.1
+    "pechincheiro": 0.4,
+    "leitor": 0.3,
+    "surfista": 0.2,
+    "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 64262.01,
-     "ate": 100963.87,
-     "pct": 57.1
+     "ate": 102120.01,
+     "pct": 58.9
     },
     "ETH": {
      "de": 3495.75,
-     "ate": 2227.7,
-     "pct": -36.3
+     "ate": 2295.73,
+     "pct": -34.3
     },
     "SOL": {
      "de": 133.69,
-     "ate": 131.71,
-     "pct": -1.5
+     "ate": 135.43,
+     "pct": 1.3
     },
     "BNB": {
      "de": 591.1,
-     "ate": 615.81,
-     "pct": 4.2
+     "ate": 628.97,
+     "pct": 6.4
     },
     "XRP": {
      "de": 0.4866,
-     "ate": 2.0172,
-     "pct": 314.5
+     "ate": 2.0632,
+     "pct": 324
     },
     "DOGE": {
      "de": 0.12375,
-     "ate": 0.15129,
-     "pct": 22.3
+     "ate": 0.15448,
+     "pct": 24.8
     }
    },
    "humorAno": {
@@ -12913,24 +12951,25 @@
     "euforia": 59,
     "dias": 364
    },
-   "lider": "leitor",
+   "lider": "pechincheiro",
    "vencedor": "pechincheiro",
-   "equipe": 5.03,
-   "ganhoEquipe": 93.19,
-   "mercado": 52.26,
+   "equipe": 10.74,
+   "ganhoEquipe": 185.76,
+   "mercado": 48.03,
    "dinheiro": {
-    "equipe": 1944.74,
-    "mercado": 7090.79,
-    "surfista": 2412.01,
-    "cruzador": 2674.95,
-    "pechincheiro": 1869.58,
-    "leitor": 1253.63,
-    "sozinhos": 2052.54
+    "equipe": 1914.79,
+    "mercado": 5197.46,
+    "surfista": 2159.53,
+    "cruzador": 2080.54,
+    "pechincheiro": 1893.26,
+    "leitor": 1142.39,
+    "sozinhos": 1818.93
    }
   },
   {
    "inicio": "2025-07-22",
    "fim": "2025-08-20",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -12949,9 +12988,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 1.89,
+     "lucro": -3.35,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 1,
      "treino": {
       "lucro": 114.5,
       "acerto": 14
@@ -13022,9 +13061,9 @@
      },
      "descricao": "Compra quando a média de 5 dias passa por cima da média de 20 dias.",
      "mudou": true,
-     "lucro": 1.07,
-     "ganhas": 0,
-     "fechadas": 2,
+     "lucro": -0.47,
+     "ganhas": 1,
+     "fechadas": 3,
      "treino": {
       "lucro": 99,
       "acerto": 33
@@ -13097,9 +13136,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": 4.15,
-     "ganhas": 3,
-     "fechadas": 9,
+     "lucro": -1.43,
+     "ganhas": 4,
+     "fechadas": 11,
      "treino": {
       "lucro": 77.8,
       "acerto": 36
@@ -13217,39 +13256,39 @@
    "pesos": {
     "pechincheiro": 0.4,
     "surfista": 0.3,
-    "cruzador": 0.2,
-    "leitor": 0.1
+    "leitor": 0.2,
+    "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 67532.01,
-     "ate": 119954.42,
-     "pct": 77.6
+     "ate": 117380.36,
+     "pct": 73.8
     },
     "ETH": {
      "de": 3439.6,
-     "ate": 3746.21,
-     "pct": 8.9
+     "ate": 3762.33,
+     "pct": 9.4
     },
     "SOL": {
      "de": 178.9,
-     "ate": 205.7,
-     "pct": 15
+     "ate": 195.72,
+     "pct": 9.4
     },
     "BNB": {
      "de": 587.2,
-     "ate": 786.68,
-     "pct": 34
+     "ate": 766.22,
+     "pct": 30.5
     },
     "XRP": {
      "de": 0.608,
-     "ate": 3.5504,
-     "pct": 483.9
+     "ate": 3.5495,
+     "pct": 483.8
     },
     "DOGE": {
      "de": 0.13776,
-     "ate": 0.27093,
-     "pct": 96.7
+     "ate": 0.27142,
+     "pct": 97
     }
    },
    "humorAno": {
@@ -13259,23 +13298,24 @@
     "dias": 364
    },
    "lider": "pechincheiro",
-   "vencedor": "pechincheiro",
-   "equipe": 2.44,
-   "ganhoEquipe": 47.47,
-   "mercado": -3.7,
+   "vencedor": "leitor",
+   "equipe": -1.63,
+   "ganhoEquipe": -31.24,
+   "mercado": -6.17,
    "dinheiro": {
-    "equipe": 1992.21,
-    "mercado": 6828.38,
-    "surfista": 2457.6,
-    "cruzador": 2703.58,
-    "pechincheiro": 1947.16,
-    "leitor": 1253.63,
-    "sozinhos": 2090.49
+    "equipe": 1883.55,
+    "mercado": 4876.62,
+    "surfista": 2087.19,
+    "cruzador": 2070.76,
+    "pechincheiro": 1866.19,
+    "leitor": 1142.39,
+    "sozinhos": 1791.64
    }
   },
   {
    "inicio": "2025-08-21",
    "fim": "2025-09-19",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -13294,9 +13334,9 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.05,
-     "ganhas": 0,
-     "fechadas": 1,
+     "lucro": 4.75,
+     "ganhas": 3,
+     "fechadas": 4,
      "treino": {
       "lucro": 102.9,
       "acerto": 16
@@ -13369,8 +13409,8 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": 3.15,
-     "ganhas": 0,
+     "lucro": 9.84,
+     "ganhas": 2,
      "fechadas": 5,
      "treino": {
       "lucro": 69.1,
@@ -13444,9 +13484,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": 0.6,
-     "ganhas": 3,
-     "fechadas": 10,
+     "lucro": 0.65,
+     "ganhas": 4,
+     "fechadas": 12,
      "treino": {
       "lucro": 75.5,
       "acerto": 37
@@ -13570,39 +13610,39 @@
    "pesos": {
     "pechincheiro": 0.4,
     "surfista": 0.3,
-    "cruzador": 0.2,
-    "leitor": 0.1
+    "leitor": 0.2,
+    "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 61156.03,
-     "ate": 112500,
-     "pct": 84
+     "ate": 114271.24,
+     "pct": 86.9
     },
     "ETH": {
      "de": 2630.71,
-     "ate": 4225.3,
-     "pct": 60.6
+     "ate": 4336.16,
+     "pct": 64.8
     },
     "SOL": {
      "de": 142.79,
-     "ate": 180.29,
-     "pct": 26.3
+     "ate": 187.94,
+     "pct": 31.6
     },
     "BNB": {
      "de": 570.1,
-     "ate": 839.49,
-     "pct": 47.3
+     "ate": 869.05,
+     "pct": 52.4
     },
     "XRP": {
      "de": 0.5999,
-     "ate": 2.8519,
-     "pct": 375.4
+     "ate": 2.9512,
+     "pct": 391.9
     },
     "DOGE": {
      "de": 0.10615,
-     "ate": 0.21473,
-     "pct": 102.3
+     "ate": 0.22169,
+     "pct": 108.8
     }
    },
    "humorAno": {
@@ -13613,22 +13653,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "cruzador",
-   "equipe": 0.85,
-   "ganhoEquipe": 17.03,
-   "mercado": 14.41,
+   "equipe": 2.67,
+   "ganhoEquipe": 50.33,
+   "mercado": 9.3,
    "dinheiro": {
-    "equipe": 2009.24,
-    "mercado": 7812.28,
-    "surfista": 2456.37,
-    "cruzador": 2788.74,
-    "pechincheiro": 1958.85,
-    "leitor": 1253.63,
-    "sozinhos": 2114.4
+    "equipe": 1933.88,
+    "mercado": 5329.94,
+    "surfista": 2186.44,
+    "cruzador": 2274.63,
+    "pechincheiro": 1878.39,
+    "leitor": 1142.39,
+    "sozinhos": 1870.46
    }
   },
   {
    "inicio": "2025-09-20",
    "fim": "2025-10-19",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -13647,7 +13688,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -1.36,
+     "lucro": 1.37,
      "ganhas": 1,
      "fechadas": 7,
      "treino": {
@@ -13722,9 +13763,9 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -4.19,
-     "ganhas": 0,
-     "fechadas": 6,
+     "lucro": -10.83,
+     "ganhas": 4,
+     "fechadas": 11,
      "treino": {
       "lucro": 79.4,
       "acerto": 30
@@ -13797,9 +13838,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -3.84,
-     "ganhas": 1,
-     "fechadas": 9,
+     "lucro": -6,
+     "ganhas": 3,
+     "fechadas": 12,
      "treino": {
       "lucro": 76,
       "acerto": 35
@@ -13872,7 +13913,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 25 ou menos (medo) e vende quando sobe para 75 ou mais; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 1.33,
+     "lucro": 1.39,
      "ganhas": 0,
      "fechadas": 6,
      "treino": {
@@ -13939,33 +13980,33 @@
    "anoMercado": {
     "BTC": {
      "de": 63201.05,
-     "ate": 115685.63,
+     "ate": 115632.38,
      "pct": 83
     },
     "ETH": {
      "de": 2561.4,
-     "ate": 4480.42,
-     "pct": 74.9
+     "ate": 4468.59,
+     "pct": 74.5
     },
     "SOL": {
      "de": 146.66,
-     "ate": 239.48,
-     "pct": 63.3
+     "ate": 238.53,
+     "pct": 62.6
     },
     "BNB": {
      "de": 569,
-     "ate": 1043.77,
-     "pct": 83.4
+     "ate": 984.1,
+     "pct": 73
     },
     "XRP": {
      "de": 0.5851,
-     "ate": 2.975,
-     "pct": 408.5
+     "ate": 2.9901,
+     "pct": 411
     },
     "DOGE": {
      "de": 0.10555,
-     "ate": 0.26759,
-     "pct": 153.5
+     "ate": 0.26527,
+     "pct": 151.3
     }
    },
    "humorAno": {
@@ -13976,22 +14017,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "leitor",
-   "equipe": -2.65,
-   "ganhoEquipe": -53.22,
-   "mercado": -13.18,
+   "equipe": -4.03,
+   "ganhoEquipe": -77.86,
+   "mercado": -13.45,
    "dinheiro": {
-    "equipe": 1956.02,
-    "mercado": 6782.96,
-    "surfista": 2422.96,
-    "cruzador": 2671.89,
-    "pechincheiro": 1883.63,
-    "leitor": 1270.31,
-    "sozinhos": 2062.2
+    "equipe": 1856.02,
+    "mercado": 4613.2,
+    "surfista": 2216.42,
+    "cruzador": 2028.18,
+    "pechincheiro": 1765.66,
+    "leitor": 1158.3,
+    "sozinhos": 1792.14
    }
   },
   {
    "inicio": "2025-10-20",
    "fim": "2025-11-18",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -14009,9 +14051,9 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.83,
-     "ganhas": 0,
-     "fechadas": 5,
+     "lucro": -5.55,
+     "ganhas": 1,
+     "fechadas": 6,
      "treino": {
       "lucro": 76.2,
       "acerto": 21
@@ -14084,7 +14126,7 @@
      },
      "descricao": "Compra quando o MACD (12/26) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -5.47,
+     "lucro": -5.89,
      "ganhas": 0,
      "fechadas": 8,
      "treino": {
@@ -14159,9 +14201,9 @@
      },
      "descricao": "Compra quando aparece um engolfo de alta e vende 10 dias depois; vende se cair 4% do preço de compra.",
      "mudou": false,
-     "lucro": -5.63,
-     "ganhas": 0,
-     "fechadas": 8,
+     "lucro": -2.92,
+     "ganhas": 1,
+     "fechadas": 9,
      "treino": {
       "lucro": 56.6,
       "acerto": 34
@@ -14234,7 +14276,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 25 ou menos (medo) e vende quando sobe para 75 ou mais; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -10.88,
+     "lucro": -13.44,
      "ganhas": 0,
      "fechadas": 37,
      "treino": {
@@ -14293,41 +14335,41 @@
     }
    },
    "pesos": {
-    "leitor": 0.4,
-    "pechincheiro": 0.3,
-    "surfista": 0.2,
-    "cruzador": 0.1
+    "surfista": 0.4,
+    "leitor": 0.3,
+    "cruzador": 0.2,
+    "pechincheiro": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 69031.99,
-     "ate": 110532.09,
-     "pct": 60.1
+     "ate": 108642.78,
+     "pct": 57.4
     },
     "ETH": {
      "de": 2746.91,
-     "ate": 3979.22,
-     "pct": 44.9
+     "ate": 3982.58,
+     "pct": 45
     },
     "SOL": {
      "de": 167.4,
-     "ate": 189.71,
-     "pct": 13.3
+     "ate": 187.86,
+     "pct": 12.2
     },
     "BNB": {
      "de": 605.9,
-     "ate": 1100.19,
-     "pct": 81.6
+     "ate": 1109.88,
+     "pct": 83.2
     },
     "XRP": {
      "de": 0.5482,
-     "ate": 2.4948,
-     "pct": 355.1
+     "ate": 2.3908,
+     "pct": 336.1
     },
     "DOGE": {
      "de": 0.14214,
-     "ate": 0.2,
-     "pct": 40.7
+     "ate": 0.19535,
+     "pct": 37.4
     }
    },
    "humorAno": {
@@ -14336,24 +14378,25 @@
     "euforia": 62,
     "dias": 364
    },
-   "lider": "leitor",
-   "vencedor": "surfista",
-   "equipe": -6.95,
-   "ganhoEquipe": -136.02,
-   "mercado": -18.12,
+   "lider": "surfista",
+   "vencedor": "pechincheiro",
+   "equipe": -7.75,
+   "ganhoEquipe": -143.84,
+   "mercado": -15.89,
    "dinheiro": {
-    "equipe": 1819.99,
-    "mercado": 5553.95,
-    "surfista": 2378.62,
-    "cruzador": 2525.74,
-    "pechincheiro": 1777.58,
-    "leitor": 1132.1,
-    "sozinhos": 1953.51
+    "equipe": 1712.18,
+    "mercado": 3879.95,
+    "surfista": 2093.44,
+    "cruzador": 1908.82,
+    "pechincheiro": 1714.11,
+    "leitor": 1002.64,
+    "sozinhos": 1679.75
    }
   },
   {
    "inicio": "2025-11-19",
    "fim": "2025-12-18",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -14445,7 +14488,7 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.46,
+     "lucro": -1.34,
      "ganhas": 0,
      "fechadas": 4,
      "treino": {
@@ -14518,9 +14561,9 @@
      },
      "descricao": "Compra quando o preço para de cair (RSI volta acima de 25) e vende quando ele se recupera (RSI acima de 50); só compra se a moeda estiver subindo no longo prazo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -0.7,
+     "lucro": -3.6,
      "ganhas": 0,
-     "fechadas": 1,
+     "fechadas": 5,
      "treino": {
       "lucro": 7.3,
       "acerto": 48
@@ -14593,9 +14636,9 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 15 ou menos (medo) e vende quando sobe para 50 ou mais; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -7.41,
+     "lucro": -9.16,
      "ganhas": 0,
-     "fechadas": 21,
+     "fechadas": 20,
      "treino": {
       "lucro": -7.8,
       "acerto": 0
@@ -14660,33 +14703,33 @@
    "anoMercado": {
     "BTC": {
      "de": 92310.79,
-     "ate": 91554.96,
-     "pct": -0.8
+     "ate": 92960.83,
+     "pct": 0.7
     },
     "ETH": {
      "de": 3107.44,
-     "ate": 3025.48,
-     "pct": -2.6
+     "ate": 3123.66,
+     "pct": 0.5
     },
     "SOL": {
      "de": 237.63,
-     "ate": 137.06,
-     "pct": -42.3
+     "ate": 140.69,
+     "pct": -40.8
     },
     "BNB": {
      "de": 615.5,
-     "ate": 897.77,
-     "pct": 45.9
+     "ate": 932.79,
+     "pct": 51.5
     },
     "XRP": {
      "de": 1.1003,
-     "ate": 2.1098,
-     "pct": 91.7
+     "ate": 2.2172,
+     "pct": 101.5
     },
     "DOGE": {
      "de": 0.39067,
-     "ate": 0.1546,
-     "pct": -60.4
+     "ate": 0.16173,
+     "pct": -58.6
     }
    },
    "humorAno": {
@@ -14697,22 +14740,23 @@
    },
    "lider": "surfista",
    "vencedor": "surfista",
-   "equipe": -1.32,
-   "ganhoEquipe": -24.01,
-   "mercado": -11.46,
+   "equipe": -2.06,
+   "ganhoEquipe": -35.2,
+   "mercado": -14.36,
    "dinheiro": {
-    "equipe": 1795.99,
-    "mercado": 4917.57,
-    "surfista": 2378.62,
-    "cruzador": 2488.86,
-    "pechincheiro": 1765.14,
-    "leitor": 1048.21,
-    "sozinhos": 1920.21
+    "equipe": 1676.98,
+    "mercado": 3322.82,
+    "surfista": 2093.44,
+    "cruzador": 1883.18,
+    "pechincheiro": 1652.44,
+    "leitor": 910.84,
+    "sozinhos": 1634.98
    }
   },
   {
    "inicio": "2025-12-19",
    "fim": "2026-01-17",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -14730,7 +14774,7 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 40 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -0.37,
+     "lucro": -0.42,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -14803,7 +14847,7 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.37,
+     "lucro": -0.29,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -14951,9 +14995,9 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 20 ou menos (medo) e vende quando sobe para 50 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": 2.47,
+     "ganhas": 1,
+     "fechadas": 1,
      "treino": {
       "lucro": -5.5,
       "acerto": 0
@@ -15018,33 +15062,33 @@
    "anoMercado": {
     "BTC": {
      "de": 97461.86,
-     "ate": 88136.94,
-     "pct": -9.6
+     "ate": 85516.41,
+     "pct": -12.3
     },
     "ETH": {
      "de": 3417.01,
-     "ate": 2979.5,
-     "pct": -12.8
+     "ate": 2828.57,
+     "pct": -17.2
     },
     "SOL": {
      "de": 193.81,
-     "ate": 126.27,
-     "pct": -34.8
+     "ate": 119.6,
+     "pct": -38.3
     },
     "BNB": {
      "de": 665.62,
-     "ate": 856.17,
-     "pct": 28.6
+     "ate": 830.07,
+     "pct": 24.7
     },
     "XRP": {
      "de": 2.239,
-     "ate": 1.9092,
-     "pct": -14.7
+     "ate": 1.8076,
+     "pct": -19.3
     },
     "DOGE": {
      "de": 0.31431,
-     "ate": 0.13222,
-     "pct": -57.9
+     "ate": 0.12207,
+     "pct": -61.2
     }
    },
    "humorAno": {
@@ -15054,23 +15098,24 @@
     "dias": 365
    },
    "lider": "surfista",
-   "vencedor": "pechincheiro",
-   "equipe": -0.22,
-   "ganhoEquipe": -3.99,
-   "mercado": 9.31,
+   "vencedor": "leitor",
+   "equipe": 0.02,
+   "ganhoEquipe": 0.37,
+   "mercado": 14.74,
    "dinheiro": {
-    "equipe": 1792,
-    "mercado": 5375.31,
-    "surfista": 2369.82,
-    "cruzador": 2479.65,
-    "pechincheiro": 1765.14,
-    "leitor": 1048.21,
-    "sozinhos": 1915.7
+    "equipe": 1677.35,
+    "mercado": 3812.67,
+    "surfista": 2084.72,
+    "cruzador": 1877.69,
+    "pechincheiro": 1652.44,
+    "leitor": 933.34,
+    "sozinhos": 1637.05
    }
   },
   {
    "inicio": "2026-01-18",
    "fim": "2026-02-16",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -15089,7 +15134,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 30 dias atrás e vende quando cai abaixo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -6.7,
+     "lucro": -6.55,
      "ganhas": 0,
      "fechadas": 10,
      "treino": {
@@ -15237,7 +15282,7 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio.",
      "mudou": true,
-     "lucro": -17.46,
+     "lucro": -15.58,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -15379,33 +15424,33 @@
    "anoMercado": {
     "BTC": {
      "de": 104556.23,
-     "ate": 93673.14,
-     "pct": -10.4
+     "ate": 95147.77,
+     "pct": -9
     },
     "ETH": {
      "de": 3307.71,
-     "ate": 3284.03,
-     "pct": -0.7
+     "ate": 3310.56,
+     "pct": 0.1
     },
     "SOL": {
      "de": 261.97,
-     "ate": 137.87,
-     "pct": -47.4
+     "ate": 143.72,
+     "pct": -45.1
     },
     "BNB": {
      "de": 709.52,
-     "ate": 932.51,
-     "pct": 31.4
+     "ate": 947.12,
+     "pct": 33.5
     },
     "XRP": {
      "de": 3.2697,
-     "ate": 1.9914,
-     "pct": -39.1
+     "ate": 2.0631,
+     "pct": -36.9
     },
     "DOGE": {
      "de": 0.39641,
-     "ate": 0.13164,
-     "pct": -66.8
+     "ate": 0.13788,
+     "pct": -65.2
     }
    },
    "humorAno": {
@@ -15416,22 +15461,23 @@
    },
    "lider": "surfista",
    "vencedor": "cruzador",
-   "equipe": -7.92,
-   "ganhoEquipe": -141.89,
-   "mercado": -30.7,
+   "equipe": -7.3,
+   "ganhoEquipe": -122.38,
+   "mercado": -32.11,
    "dinheiro": {
-    "equipe": 1650.11,
-    "mercado": 3725.08,
-    "surfista": 2211.04,
-    "cruzador": 2479.65,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1798.96
+    "equipe": 1554.97,
+    "mercado": 2588.29,
+    "surfista": 1948.13,
+    "cruzador": 1877.69,
+    "pechincheiro": 1394.93,
+    "leitor": 933.34,
+    "sozinhos": 1538.52
    }
   },
   {
    "inicio": "2026-02-17",
    "fim": "2026-03-18",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -15523,7 +15569,7 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -2.23,
+     "lucro": -2.21,
      "ganhas": 0,
      "fechadas": 6,
      "treino": {
@@ -15598,9 +15644,9 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo.",
      "mudou": true,
-     "lucro": 0,
+     "lucro": -1.05,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 5,
      "treino": {
       "lucro": 11.1,
       "acerto": 79
@@ -15733,40 +15779,40 @@
    },
    "pesos": {
     "cruzador": 0.4,
-    "surfista": 0.3,
-    "leitor": 0.2,
+    "leitor": 0.3,
+    "surfista": 0.2,
     "pechincheiro": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 95780,
-     "ate": 67503.52,
-     "pct": -29.5
+     "ate": 68892.43,
+     "pct": -28.1
     },
     "ETH": {
      "de": 2744.05,
-     "ate": 1991.66,
-     "pct": -27.4
+     "ate": 1998.33,
+     "pct": -27.2
     },
     "SOL": {
      "de": 177.53,
-     "ate": 85.08,
-     "pct": -52.1
+     "ate": 86.45,
+     "pct": -51.3
     },
     "BNB": {
      "de": 667.51,
-     "ate": 617.74,
-     "pct": -7.5
+     "ate": 627.19,
+     "pct": -6
     },
     "XRP": {
      "de": 2.6599,
-     "ate": 1.4743,
-     "pct": -44.6
+     "ate": 1.4876,
+     "pct": -44.1
     },
     "DOGE": {
      "de": 0.25819,
-     "ate": 0.10066,
-     "pct": -61
+     "ate": 0.10102,
+     "pct": -60.9
     }
    },
    "humorAno": {
@@ -15777,22 +15823,23 @@
    },
    "lider": "cruzador",
    "vencedor": "surfista",
-   "equipe": -0.89,
-   "ganhoEquipe": -14.72,
-   "mercado": 3.6,
+   "equipe": -1,
+   "ganhoEquipe": -15.62,
+   "mercado": 2.1,
    "dinheiro": {
-    "equipe": 1635.39,
-    "mercado": 3859.34,
-    "surfista": 2211.04,
-    "cruzador": 2424.36,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1785.14
+    "equipe": 1539.35,
+    "mercado": 2642.67,
+    "surfista": 1948.13,
+    "cruzador": 1836.19,
+    "pechincheiro": 1380.24,
+    "leitor": 933.34,
+    "sozinhos": 1524.47
    }
   },
   {
    "inicio": "2026-03-19",
    "fim": "2026-04-17",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -15884,9 +15931,9 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 1.09,
+     "lucro": 0.64,
      "ganhas": 0,
-     "fechadas": 0,
+     "fechadas": 1,
      "treino": {
       "lucro": 16.3,
       "acerto": 18
@@ -16099,33 +16146,33 @@
    "anoMercado": {
     "BTC": {
      "de": 86845.94,
-     "ate": 69930,
-     "pct": -19.5
+     "ate": 71246.54,
+     "pct": -18
     },
     "ETH": {
      "de": 2056.06,
-     "ate": 2137.81,
-     "pct": 4
+     "ate": 2203.39,
+     "pct": 7.2
     },
     "SOL": {
      "de": 135.33,
-     "ate": 88.89,
-     "pct": -34.3
+     "ate": 90.08,
+     "pct": -33.4
     },
     "BNB": {
      "de": 618.7,
-     "ate": 639.15,
-     "pct": 3.3
+     "ate": 652.27,
+     "pct": 5.4
     },
     "XRP": {
      "de": 2.5469,
-     "ate": 1.4475,
-     "pct": -43.2
+     "ate": 1.4647,
+     "pct": -42.5
     },
     "DOGE": {
      "de": 0.17799,
-     "ate": 0.09354,
-     "pct": -47.4
+     "ate": 0.09526,
+     "pct": -46.5
     }
    },
    "humorAno": {
@@ -16136,22 +16183,23 @@
    },
    "lider": "leitor",
    "vencedor": "cruzador",
-   "equipe": 0.33,
-   "ganhoEquipe": 5.35,
-   "mercado": 5.34,
+   "equipe": 0.19,
+   "ganhoEquipe": 2.96,
+   "mercado": 2.94,
    "dinheiro": {
-    "equipe": 1640.74,
-    "mercado": 4065.59,
-    "surfista": 2211.04,
-    "cruzador": 2450.78,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1791.74
+    "equipe": 1542.31,
+    "mercado": 2720.45,
+    "surfista": 1948.13,
+    "cruzador": 1848.03,
+    "pechincheiro": 1380.24,
+    "leitor": 933.34,
+    "sozinhos": 1527.43
    }
   },
   {
    "inicio": "2026-04-18",
    "fim": "2026-05-17",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -16243,9 +16291,9 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -1.46,
+     "lucro": -0.31,
      "ganhas": 0,
-     "fechadas": 4,
+     "fechadas": 5,
      "treino": {
       "lucro": 19.2,
       "acerto": 19
@@ -16458,33 +16506,33 @@
    "anoMercado": {
     "BTC": {
      "de": 84474.69,
-     "ate": 75691.76,
-     "pct": -10.4
+     "ate": 77072,
+     "pct": -8.8
     },
     "ETH": {
      "de": 1588.6,
-     "ate": 2350.32,
-     "pct": 47.9
+     "ate": 2419,
+     "pct": 52.3
     },
     "SOL": {
      "de": 134.04,
-     "ate": 86.16,
-     "pct": -35.7
+     "ate": 88.76,
+     "pct": -33.8
     },
     "BNB": {
      "de": 591.71,
-     "ate": 629.9,
-     "pct": 6.5
+     "ate": 643.12,
+     "pct": 8.7
     },
     "XRP": {
      "de": 2.0619,
-     "ate": 1.4323,
-     "pct": -30.5
+     "ate": 1.4757,
+     "pct": -28.4
     },
     "DOGE": {
      "de": 0.15759,
-     "ate": 0.09479,
-     "pct": -39.9
+     "ate": 0.09941,
+     "pct": -36.9
     }
    },
    "humorAno": {
@@ -16495,22 +16543,23 @@
    },
    "lider": "leitor",
    "vencedor": "surfista",
-   "equipe": -0.44,
-   "ganhoEquipe": -7.19,
-   "mercado": 1.31,
+   "equipe": -0.09,
+   "ganhoEquipe": -1.45,
+   "mercado": -2.23,
    "dinheiro": {
-    "equipe": 1633.55,
-    "mercado": 4118.98,
-    "surfista": 2211.04,
-    "cruzador": 2415,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1782.8
+    "equipe": 1540.86,
+    "mercado": 2659.79,
+    "surfista": 1948.13,
+    "cruzador": 1842.25,
+    "pechincheiro": 1380.24,
+    "leitor": 933.34,
+    "sozinhos": 1525.99
    }
   },
   {
    "inicio": "2026-05-18",
    "fim": "2026-06-16",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -16602,9 +16651,9 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": 0,
-     "ganhas": 0,
-     "fechadas": 0,
+     "lucro": -0.93,
+     "ganhas": 1,
+     "fechadas": 1,
      "treino": {
       "lucro": 9.3,
       "acerto": 13
@@ -16810,40 +16859,40 @@
    },
    "pesos": {
     "surfista": 0.4,
-    "pechincheiro": 0.3,
-    "leitor": 0.2,
+    "leitor": 0.3,
+    "pechincheiro": 0.2,
     "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 106454.26,
-     "ate": 77001.87,
-     "pct": -27.7
+     "ate": 77457.67,
+     "pct": -27.2
     },
     "ETH": {
      "de": 2497.78,
-     "ate": 2130.08,
+     "ate": 2131,
      "pct": -14.7
     },
     "SOL": {
      "de": 173.3,
-     "ate": 85.38,
-     "pct": -50.7
+     "ate": 85.24,
+     "pct": -50.8
     },
     "BNB": {
      "de": 651.53,
-     "ate": 643.53,
-     "pct": -1.2
+     "ate": 649.48,
+     "pct": -0.3
     },
     "XRP": {
      "de": 2.428,
-     "ate": 1.39,
-     "pct": -42.8
+     "ate": 1.4016,
+     "pct": -42.3
     },
     "DOGE": {
      "de": 0.23304,
-     "ate": 0.10477,
-     "pct": -55
+     "ate": 0.10899,
+     "pct": -53.2
     }
    },
    "humorAno": {
@@ -16854,22 +16903,23 @@
    },
    "lider": "surfista",
    "vencedor": "surfista",
-   "equipe": 0,
-   "ganhoEquipe": 0,
-   "mercado": -13.27,
+   "equipe": -0.1,
+   "ganhoEquipe": -1.48,
+   "mercado": -13.61,
    "dinheiro": {
-    "equipe": 1633.55,
-    "mercado": 3572.22,
-    "surfista": 2211.04,
-    "cruzador": 2415,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1782.8
+    "equipe": 1539.38,
+    "mercado": 2297.78,
+    "surfista": 1948.13,
+    "cruzador": 1825.14,
+    "pechincheiro": 1380.24,
+    "leitor": 933.34,
+    "sozinhos": 1521.71
    }
   },
   {
    "inicio": "2026-06-17",
    "fim": "2026-07-16",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -17176,33 +17226,33 @@
    "anoMercado": {
     "BTC": {
      "de": 104551.17,
-     "ate": 64509.4,
-     "pct": -38.3
+     "ate": 65675.01,
+     "pct": -37.2
     },
     "ETH": {
      "de": 2509.95,
-     "ate": 1750.6,
-     "pct": -30.3
+     "ate": 1792.99,
+     "pct": -28.6
     },
     "SOL": {
      "de": 147.57,
-     "ate": 72.05,
-     "pct": -51.2
+     "ate": 73.52,
+     "pct": -50.2
     },
     "BNB": {
      "de": 648.08,
-     "ate": 601.63,
-     "pct": -7.2
+     "ate": 604.94,
+     "pct": -6.7
     },
     "XRP": {
      "de": 2.159,
-     "ate": 1.1868,
-     "pct": -45
+     "ate": 1.2173,
+     "pct": -43.6
     },
     "DOGE": {
      "de": 0.16936,
-     "ate": 0.08593,
-     "pct": -49.3
+     "ate": 0.08717,
+     "pct": -48.5
     }
    },
    "humorAno": {
@@ -17215,20 +17265,21 @@
    "vencedor": "surfista",
    "equipe": 0,
    "ganhoEquipe": 0,
-   "mercado": -3.17,
+   "mercado": -5.15,
    "dinheiro": {
-    "equipe": 1633.55,
-    "mercado": 3458.87,
-    "surfista": 2211.04,
-    "cruzador": 2415,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1782.8
+    "equipe": 1539.38,
+    "mercado": 2179.35,
+    "surfista": 1948.13,
+    "cruzador": 1825.14,
+    "pechincheiro": 1380.24,
+    "leitor": 933.34,
+    "sozinhos": 1521.71
    }
   },
   {
    "inicio": "2026-07-17",
    "fim": "2026-08-15",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -17536,32 +17587,32 @@
    "anoMercado": {
     "BTC": {
      "de": 119177.56,
-     "ate": 63931.67,
+     "ate": 63830.2,
      "pct": -46.4
     },
     "ETH": {
      "de": 3476.87,
-     "ate": 1841.93,
-     "pct": -47
+     "ate": 1864.71,
+     "pct": -46.4
     },
     "SOL": {
      "de": 175.87,
-     "ate": 75.04,
-     "pct": -57.3
+     "ate": 75.32,
+     "pct": -57.2
     },
     "BNB": {
      "de": 720.65,
-     "ate": 568.09,
-     "pct": -21.2
+     "ate": 572.45,
+     "pct": -20.6
     },
     "XRP": {
      "de": 3.4814,
-     "ate": 1.089,
-     "pct": -68.7
+     "ate": 1.0871,
+     "pct": -68.8
     },
     "DOGE": {
      "de": 0.21826,
-     "ate": 0.07256,
+     "ate": 0.07236,
      "pct": -66.8
     }
    },
@@ -17575,20 +17626,21 @@
    "vencedor": "surfista",
    "equipe": 0,
    "ganhoEquipe": 0,
-   "mercado": -0.62,
+   "mercado": -1.22,
    "dinheiro": {
-    "equipe": 1633.55,
-    "mercado": 3437.55,
-    "surfista": 2211.04,
-    "cruzador": 2415,
-    "pechincheiro": 1456.94,
-    "leitor": 1048.21,
-    "sozinhos": 1782.8
+    "equipe": 1539.38,
+    "mercado": 2152.74,
+    "surfista": 1948.13,
+    "cruzador": 1825.14,
+    "pechincheiro": 1380.24,
+    "leitor": 933.34,
+    "sozinhos": 1521.71
    }
   },
   {
    "inicio": "2026-08-16",
    "fim": "2026-09-14",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -17607,7 +17659,7 @@
      },
      "descricao": "Compra quando o preço fica acima de onde estava 60 dias atrás e vende quando cai abaixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -0.37,
+     "lucro": -0.34,
      "ganhas": 0,
      "fechadas": 1,
      "treino": {
@@ -17682,7 +17734,7 @@
      },
      "descricao": "Compra quando o MACD (8/17) cruza para cima da sua linha de sinal e vende no cruzamento para baixo; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": 0.92,
+     "lucro": 0.62,
      "ganhas": 1,
      "fechadas": 3,
      "treino": {
@@ -17755,7 +17807,7 @@
      },
      "descricao": "Compra quando o preço para de cair (RSI volta acima de 35) e vende quando ele se recupera (RSI acima de 50); só compra se a moeda estiver subindo no longo prazo.",
      "mudou": false,
-     "lucro": -0.02,
+     "lucro": 0,
      "ganhas": 0,
      "fechadas": 0,
      "treino": {
@@ -17890,39 +17942,39 @@
    },
    "pesos": {
     "surfista": 0.4,
-    "cruzador": 0.3,
-    "pechincheiro": 0.2,
-    "leitor": 0.1
+    "pechincheiro": 0.3,
+    "leitor": 0.2,
+    "cruzador": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 117380.66,
-     "ate": 62900,
-     "pct": -46.4
+     "ate": 63086.01,
+     "pct": -46.3
     },
     "ETH": {
      "de": 4421.99,
-     "ate": 1876,
-     "pct": -57.6
+     "ate": 1882.64,
+     "pct": -57.4
     },
     "SOL": {
      "de": 189.6,
-     "ate": 74.61,
-     "pct": -60.6
+     "ate": 75.35,
+     "pct": -60.3
     },
     "BNB": {
      "de": 838.71,
-     "ate": 602.98,
-     "pct": -28.1
+     "ate": 607.76,
+     "pct": -27.5
     },
     "XRP": {
      "de": 3.1055,
-     "ate": 0.9936,
-     "pct": -68
+     "ate": 1.0028,
+     "pct": -67.7
     },
     "DOGE": {
      "de": 0.23115,
-     "ate": 0.0696,
+     "ate": 0.06961,
      "pct": -69.9
     }
    },
@@ -17934,22 +17986,23 @@
    },
    "lider": "surfista",
    "vencedor": "cruzador",
-   "equipe": 0.12,
-   "ganhoEquipe": 2.03,
-   "mercado": 29.79,
+   "equipe": -0.08,
+   "ganhoEquipe": -1.16,
+   "mercado": 29.71,
    "dinheiro": {
-    "equipe": 1635.58,
-    "mercado": 4461.57,
-    "surfista": 2202.86,
-    "cruzador": 2437.22,
-    "pechincheiro": 1456.65,
-    "leitor": 1048.21,
-    "sozinhos": 1786.24
+    "equipe": 1538.21,
+    "mercado": 2792.24,
+    "surfista": 1941.48,
+    "cruzador": 1836.4,
+    "pechincheiro": 1380.21,
+    "leitor": 933.34,
+    "sozinhos": 1522.86
    }
   },
   {
    "inicio": "2026-09-15",
    "fim": "2026-10-14",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -17967,7 +18020,7 @@
      },
      "descricao": "Compra quando o preço passa da máxima dos últimos 40 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -2.17,
+     "lucro": -2.02,
      "ganhas": 0,
      "fechadas": 6,
      "treino": {
@@ -18040,7 +18093,7 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.1,
+     "lucro": -1.49,
      "ganhas": 0,
      "fechadas": 3,
      "treino": {
@@ -18113,9 +18166,9 @@
      },
      "descricao": "Compra quando o preço para de cair (RSI volta acima de 35) e vende quando ele se recupera (RSI acima de 50); só compra se a moeda estiver subindo no longo prazo.",
      "mudou": false,
-     "lucro": 1.38,
-     "ganhas": 2,
-     "fechadas": 2,
+     "lucro": 4.55,
+     "ganhas": 3,
+     "fechadas": 3,
      "treino": {
       "lucro": 3.6,
       "acerto": 67
@@ -18248,40 +18301,40 @@
    },
    "pesos": {
     "cruzador": 0.4,
-    "leitor": 0.3,
-    "pechincheiro": 0.2,
+    "pechincheiro": 0.3,
+    "leitor": 0.2,
     "surfista": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 115349.71,
-     "ate": 75644.48,
-     "pct": -34.4
+     "ate": 78189.21,
+     "pct": -32.2
     },
     "ETH": {
      "de": 4523.74,
-     "ate": 2398.26,
-     "pct": -47
+     "ate": 2515.75,
+     "pct": -44.4
     },
     "SOL": {
      "de": 234.31,
-     "ate": 96.88,
-     "pct": -58.7
+     "ate": 102.53,
+     "pct": -56.2
     },
     "BNB": {
      "de": 919.68,
-     "ate": 712.06,
-     "pct": -22.6
+     "ate": 720.42,
+     "pct": -21.7
     },
     "XRP": {
      "de": 2.9969,
-     "ate": 1.2833,
-     "pct": -57.2
+     "ate": 1.4231,
+     "pct": -52.5
     },
     "DOGE": {
      "de": 0.26831,
-     "ate": 0.08008,
-     "pct": -70.2
+     "ate": 0.08366,
+     "pct": -68.8
     }
    },
    "humorAno": {
@@ -18292,22 +18345,23 @@
    },
    "lider": "cruzador",
    "vencedor": "pechincheiro",
-   "equipe": -0.38,
-   "ganhoEquipe": -6.23,
-   "mercado": 4.2,
+   "equipe": 0.57,
+   "ganhoEquipe": 8.72,
+   "mercado": -0.73,
    "dinheiro": {
-    "equipe": 1629.35,
-    "mercado": 4648.86,
-    "surfista": 2155.06,
-    "cruzador": 2410.41,
-    "pechincheiro": 1476.75,
-    "leitor": 1048.21,
-    "sozinhos": 1772.61
+    "equipe": 1546.94,
+    "mercado": 2771.83,
+    "surfista": 1902.32,
+    "cruzador": 1809.07,
+    "pechincheiro": 1442.96,
+    "leitor": 933.34,
+    "sozinhos": 1521.92
    }
   },
   {
    "inicio": "2026-10-15",
    "fim": "2026-11-13",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -18473,9 +18527,9 @@
      },
      "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da banda de cima; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
      "mudou": true,
-     "lucro": -1.82,
+     "lucro": -0.99,
      "ganhas": 0,
-     "fechadas": 5,
+     "fechadas": 6,
      "treino": {
       "lucro": 1.5,
       "acerto": 17
@@ -18548,7 +18602,7 @@
      },
      "descricao": "Compra quando o Índice de Medo e Ganância cai para 25 ou menos (medo) e vende quando sobe para 50 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 4% do preço de compra.",
      "mudou": true,
-     "lucro": -2.79,
+     "lucro": -2.9,
      "ganhas": 0,
      "fechadas": 4,
      "treino": {
@@ -18615,33 +18669,33 @@
    "anoMercado": {
     "BTC": {
      "de": 110763.28,
-     "ate": 82245.93,
-     "pct": -25.7
+     "ate": 81682.01,
+     "pct": -26.3
     },
     "ETH": {
      "de": 3985.61,
-     "ate": 2442.08,
-     "pct": -38.7
+     "ate": 2421.6,
+     "pct": -39.2
     },
     "SOL": {
      "de": 193.84,
-     "ate": 105.44,
-     "pct": -45.6
+     "ate": 104.29,
+     "pct": -46.2
     },
     "BNB": {
      "de": 1162.57,
-     "ate": 729.66,
+     "ate": 730.56,
      "pct": -37.2
     },
     "XRP": {
      "de": 2.4109,
-     "ate": 1.3349,
-     "pct": -44.6
+     "ate": 1.3316,
+     "pct": -44.8
     },
     "DOGE": {
      "de": 0.19621,
-     "ate": 0.08115,
-     "pct": -58.6
+     "ate": 0.08186,
+     "pct": -58.3
     }
    },
    "humorAno": {
@@ -18652,22 +18706,23 @@
    },
    "lider": "pechincheiro",
    "vencedor": "surfista",
-   "equipe": -1.56,
-   "ganhoEquipe": -25.5,
-   "mercado": -20.35,
+   "equipe": -1.27,
+   "ganhoEquipe": -19.57,
+   "mercado": -19.93,
    "dinheiro": {
-    "equipe": 1603.85,
-    "mercado": 3702.78,
-    "surfista": 2155.06,
-    "cruzador": 2410.41,
-    "pechincheiro": 1449.88,
-    "leitor": 1018.96,
-    "sozinhos": 1758.58
+    "equipe": 1527.36,
+    "mercado": 2219.32,
+    "surfista": 1902.32,
+    "cruzador": 1809.07,
+    "pechincheiro": 1428.68,
+    "leitor": 906.31,
+    "sozinhos": 1511.6
    }
   },
   {
    "inicio": "2026-11-14",
    "fim": "2026-12-13",
+   "parcial": false,
    "bots": {
     "surfista": {
      "config": {
@@ -18967,41 +19022,41 @@
     }
    },
    "pesos": {
-    "cruzador": 0.4,
-    "pechincheiro": 0.3,
+    "pechincheiro": 0.4,
+    "cruzador": 0.3,
     "surfista": 0.2,
     "leitor": 0.1
    },
    "anoMercado": {
     "BTC": {
      "de": 94594,
-     "ate": 64150,
-     "pct": -32.2
+     "ate": 68314,
+     "pct": -27.8
     },
     "ETH": {
      "de": 3112.4,
-     "ate": 1769.2,
-     "pct": -43.2
+     "ate": 1929.88,
+     "pct": -38
     },
     "SOL": {
      "de": 138.92,
-     "ate": 70.28,
-     "pct": -49.4
+     "ate": 78.19,
+     "pct": -43.7
     },
     "BNB": {
      "de": 915.25,
-     "ate": 581.9,
-     "pct": -36.4
+     "ate": 630.31,
+     "pct": -31.1
     },
     "XRP": {
      "de": 2.2443,
-     "ate": 0.9144,
-     "pct": -59.3
+     "ate": 1.011,
+     "pct": -55
     },
     "DOGE": {
      "de": 0.15765,
-     "ate": 0.05737,
-     "pct": -63.6
+     "ate": 0.06454,
+     "pct": -59.1
     }
    },
    "humorAno": {
@@ -19010,22 +19065,462 @@
     "euforia": 1,
     "dias": 365
    },
-   "lider": "cruzador",
+   "lider": "pechincheiro",
    "vencedor": "surfista",
    "equipe": 0,
    "ganhoEquipe": 0,
-   "mercado": -19.06,
+   "mercado": -26.54,
    "dinheiro": {
-    "equipe": 1603.85,
-    "mercado": 2997.16,
-    "surfista": 2155.06,
-    "cruzador": 2410.41,
-    "pechincheiro": 1449.88,
-    "leitor": 1018.96,
-    "sozinhos": 1758.58
+    "equipe": 1527.36,
+    "mercado": 1630.38,
+    "surfista": 1902.32,
+    "cruzador": 1809.07,
+    "pechincheiro": 1428.68,
+    "leitor": 906.31,
+    "sozinhos": 1511.6
+   }
+  },
+  {
+   "inicio": "2026-12-14",
+   "fim": "2026-12-28",
+   "parcial": true,
+   "bots": {
+    "surfista": {
+     "config": {
+      "rapida": 9,
+      "lenta": 21,
+      "rsiMax": 70,
+      "rsiCompra": 30,
+      "rsiVenda": 60,
+      "janela": 20,
+      "stop": 0.02,
+      "alvo": 0,
+      "movel": 0,
+      "tendencia": true,
+      "estrategia": "rompimento"
+     },
+     "descricao": "Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+     "mudou": false,
+     "lucro": 0,
+     "ganhas": 0,
+     "fechadas": 0,
+     "treino": {
+      "lucro": 3.3,
+      "acerto": 27
+     },
+     "estudo": {
+      "testadas": 42,
+      "lucrativas": 10,
+      "hist": [
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       4,
+       3,
+       4,
+       10,
+       6,
+       4,
+       6
+      ],
+      "histMin": -31.1,
+      "histMax": 4.7,
+      "quase": {
+       "descricao": "Compra quando o preço passa da máxima dos últimos 10 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+       "lucro": 1.8
+      },
+      "piores": [
+       {
+        "data": "2026-01-08",
+        "par": "BNB",
+        "res": -2.2
+       },
+       {
+        "data": "2026-01-15",
+        "par": "BNB",
+        "res": -2.2
+       },
+       {
+        "data": "2026-08-22",
+        "par": "XRP",
+        "res": -2.2
+       }
+      ],
+      "perdas": 11,
+      "operacoes": 15,
+      "seqPerdas": 7,
+      "manteve": false
+     }
+    },
+    "cruzador": {
+     "config": {
+      "rapida": 12,
+      "lenta": 26,
+      "rsiMax": 70,
+      "rsiCompra": 30,
+      "rsiVenda": 60,
+      "janela": 10,
+      "stop": 0.02,
+      "alvo": 0,
+      "movel": 0,
+      "tendencia": false,
+      "estrategia": "medias"
+     },
+     "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
+     "mudou": false,
+     "lucro": -0.18,
+     "ganhas": 0,
+     "fechadas": 1,
+     "treino": {
+      "lucro": 10.2,
+      "acerto": 19
+     },
+     "estudo": {
+      "testadas": 36,
+      "lucrativas": 7,
+      "hist": [
+       1,
+       0,
+       0,
+       0,
+       2,
+       0,
+       1,
+       3,
+       7,
+       6,
+       6,
+       7,
+       1,
+       0,
+       1,
+       1
+      ],
+      "histMin": -22.9,
+      "histMax": 10.2,
+      "quase": {
+       "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 4% do preço de compra.",
+       "lucro": 7.4
+      },
+      "piores": [
+       {
+        "data": "2026-01-06",
+        "par": "BNB",
+        "res": -2.2
+       },
+       {
+        "data": "2026-02-26",
+        "par": "DOGE",
+        "res": -2.2
+       },
+       {
+        "data": "2026-03-05",
+        "par": "SOL",
+        "res": -2.2
+       }
+      ],
+      "perdas": 21,
+      "operacoes": 26,
+      "seqPerdas": 13,
+      "manteve": false
+     }
+    },
+    "pechincheiro": {
+     "config": {
+      "rapida": 9,
+      "lenta": 21,
+      "rsiMax": 70,
+      "rsiCompra": 30,
+      "rsiVenda": 60,
+      "janela": 10,
+      "stop": 0.02,
+      "alvo": 0,
+      "movel": 0,
+      "tendencia": true,
+      "estrategia": "bollinger",
+      "bk": 2,
+      "bSaida": "meio"
+     },
+     "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+     "mudou": false,
+     "lucro": 0,
+     "ganhas": 0,
+     "fechadas": 0,
+     "treino": {
+      "lucro": 0.1,
+      "acerto": 20
+     },
+     "estudo": {
+      "testadas": 102,
+      "lucrativas": 2,
+      "hist": [
+       3,
+       8,
+       0,
+       0,
+       1,
+       4,
+       4,
+       6,
+       6,
+       1,
+       8,
+       7,
+       11,
+       15,
+       16,
+       12
+      ],
+      "histMin": -50,
+      "histMax": 0.4,
+      "quase": {
+       "descricao": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da banda de cima; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+       "lucro": 0.4
+      },
+      "piores": [
+       {
+        "data": "2026-10-12",
+        "par": "ETH",
+        "res": -2.2
+       },
+       {
+        "data": "2026-10-12",
+        "par": "SOL",
+        "res": -2.2
+       },
+       {
+        "data": "2026-10-12",
+        "par": "BNB",
+        "res": -2.2
+       }
+      ],
+      "perdas": 12,
+      "operacoes": 15,
+      "seqPerdas": 9,
+      "manteve": false
+     }
+    },
+    "leitor": {
+     "config": {
+      "rapida": 9,
+      "lenta": 21,
+      "rsiMax": 70,
+      "rsiCompra": 30,
+      "rsiVenda": 60,
+      "janela": 10,
+      "stop": 0.02,
+      "alvo": 0,
+      "movel": 0,
+      "tendencia": true,
+      "estrategia": "humor",
+      "fgCompra": 30,
+      "fgVenda": 60
+     },
+     "descricao": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+     "mudou": true,
+     "lucro": 0,
+     "ganhas": 0,
+     "fechadas": 0,
+     "treino": {
+      "lucro": -5.1,
+      "acerto": 6
+     },
+     "estudo": {
+      "testadas": 72,
+      "lucrativas": 4,
+      "hist": [
+       3,
+       3,
+       3,
+       5,
+       3,
+       5,
+       8,
+       2,
+       8,
+       1,
+       0,
+       0,
+       0,
+       5,
+       6,
+       20
+      ],
+      "histMin": -52.1,
+      "histMax": 1,
+      "quase": {
+       "descricao": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 50 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+       "lucro": -5.2
+      },
+      "piores": [
+       {
+        "data": "2025-12-15",
+        "par": "BNB",
+        "res": -2.2
+       },
+       {
+        "data": "2025-12-17",
+        "par": "BNB",
+        "res": -2.2
+       },
+       {
+        "data": "2026-01-08",
+        "par": "BNB",
+        "res": -2.2
+       }
+      ],
+      "perdas": 16,
+      "operacoes": 17,
+      "seqPerdas": 13,
+      "manteve": false
+     }
+    }
+   },
+   "pesos": {
+    "pechincheiro": 0.4,
+    "cruzador": 0.3,
+    "surfista": 0.2,
+    "leitor": 0.1
+   },
+   "anoMercado": {
+    "BTC": {
+     "de": 88172.17,
+     "ate": 47601.21,
+     "pct": -46
+    },
+    "ETH": {
+     "de": 3063.5,
+     "ate": 1469.86,
+     "pct": -52
+    },
+    "SOL": {
+     "de": 129.4,
+     "ate": 57.47,
+     "pct": -55.6
+    },
+    "BNB": {
+     "de": 877.27,
+     "ate": 449.19,
+     "pct": -48.8
+    },
+    "XRP": {
+     "de": 1.9784,
+     "ate": 0.7858,
+     "pct": -60.3
+    },
+    "DOGE": {
+     "de": 0.13408,
+     "ate": 0.04789,
+     "pct": -64.3
+    }
+   },
+   "humorAno": {
+    "media": 30,
+    "medoExtremo": 187,
+    "euforia": 1,
+    "dias": 365
+   },
+   "lider": "pechincheiro",
+   "vencedor": "surfista",
+   "equipe": -0.05,
+   "ganhoEquipe": -0.84,
+   "mercado": 2.41,
+   "dinheiro": {
+    "equipe": 1526.52,
+    "mercado": 1669.73,
+    "surfista": 1902.32,
+    "cruzador": 1805.75,
+    "pechincheiro": 1428.68,
+    "leitor": 906.31,
+    "sozinhos": 1510.77
    }
   }
  ],
+ "quedas": {
+  "equipe": {
+   "de": {
+    "v": 2189.081797655869,
+    "d": "2025-01-18"
+   },
+   "ate": {
+    "v": 1500.7341344968352,
+    "d": "2026-02-05"
+   },
+   "pct": 31.4
+  },
+  "sozinhos": {
+   "de": {
+    "v": 2138.2082193852193,
+    "d": "2025-01-18"
+   },
+   "ate": {
+    "v": 1493.9952986476824,
+    "d": "2026-02-05"
+   },
+   "pct": 30.1
+  },
+  "mercado": {
+   "de": {
+    "v": 5568.420893671809,
+    "d": "2025-10-06"
+   },
+   "ate": {
+    "v": 1524.5893116253471,
+    "d": "2026-12-05"
+   },
+   "pct": 72.6
+  },
+  "surfista": {
+   "de": {
+    "v": 2113.1875121953767,
+    "d": "2024-03-31"
+   },
+   "ate": {
+    "v": 1372.6442617897965,
+    "d": "2024-10-03"
+   },
+   "pct": 35
+  },
+  "cruzador": {
+   "de": {
+    "v": 3296.113338370869,
+    "d": "2025-01-18"
+   },
+   "ate": {
+    "v": 1805.7540756956723,
+    "d": "2026-12-28"
+   },
+   "pct": 45.2
+  },
+  "pechincheiro": {
+   "de": {
+    "v": 1950.4824518412158,
+    "d": "2025-08-13"
+   },
+   "ate": {
+    "v": 1216.8207864468673,
+    "d": "2026-02-05"
+   },
+   "pct": 37.6
+  },
+  "leitor": {
+   "de": {
+    "v": 1363.0447171898675,
+    "d": "2025-03-02"
+   },
+   "ate": {
+    "v": 906.3064077407959,
+    "d": "2026-11-12"
+   },
+   "pct": 33.5
+  }
+ },
  "diario": [
   {
    "data": "2026-11-30",
@@ -19419,6 +19914,21 @@
   },
   {
    "data": "2026-12-27",
+   "pesos": {
+    "pechincheiro": 0.4,
+    "cruzador": 0.3,
+    "surfista": 0.2,
+    "leitor": 0.1
+   },
+   "bots": {
+    "surfista": "Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+    "cruzador": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
+    "pechincheiro": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+    "leitor": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra."
+   }
+  },
+  {
+   "data": "2026-12-28",
    "pesos": {
     "pechincheiro": 0.4,
     "cruzador": 0.3,
@@ -27425,6 +27935,10 @@
   [
    "2026-12-27",
    16
+  ],
+  [
+   "2026-12-28",
+   13
   ]
  ],
  "versoes": [
@@ -27435,14 +27949,24 @@
    "descricao": "Surfista (Regra das Tartarugas), Cruzador (médias) e Pechincheiro (RSI). 1.224 regras.",
    "regras": 1224,
    "dinheiro": {
-    "equipe": 1459.86,
-    "sozinhos": 1436.77,
-    "surfista": 2543.62,
-    "cruzador": 979.75,
-    "pechincheiro": 786.95
+    "equipe": 1006.19,
+    "sozinhos": 1120.23,
+    "surfista": 1820.19,
+    "cruzador": 808.94,
+    "pechincheiro": 731.54
    },
-   "quedaEquipe": 14.2,
-   "meses": 54
+   "quedaEquipe": 35,
+   "meses": 55,
+   "medicaoAntiga": {
+    "dinheiro": {
+     "equipe": 1459.86,
+     "sozinhos": 1436.77,
+     "surfista": 2543.62,
+     "cruzador": 979.75,
+     "pechincheiro": 786.95
+    },
+    "quedaEquipe": 14.2
+   }
   },
   {
    "id": "v2",
@@ -27450,16 +27974,27 @@
    "descricao": "Entrou o Leitor (Índice de Medo e Ganância). Surfista ganhou Momentum, Cruzador ganhou MACD, Pechincheiro ganhou Bandas de Bollinger e padrões de velas.",
    "data": "2026-12-01",
    "regras": 3024,
-   "meses": 54,
+   "meses": 55,
    "dinheiro": {
-    "equipe": 1190.22,
-    "sozinhos": 1294.55,
-    "surfista": 2047.08,
-    "cruzador": 1707.66,
-    "pechincheiro": 653.86,
-    "leitor": 769.6
+    "equipe": 1025.81,
+    "sozinhos": 1197.38,
+    "surfista": 1807.92,
+    "cruzador": 1449.35,
+    "pechincheiro": 765.9,
+    "leitor": 766.35
    },
-   "quedaEquipe": 22.5
+   "quedaEquipe": 37.1,
+   "medicaoAntiga": {
+    "dinheiro": {
+     "equipe": 1190.22,
+     "sozinhos": 1294.55,
+     "surfista": 2047.08,
+     "cruzador": 1707.66,
+     "pechincheiro": 653.86,
+     "leitor": 769.6
+    },
+    "quedaEquipe": 22.5
+   }
   },
   {
    "id": "v3",
@@ -27467,16 +28002,44 @@
    "descricao": "Mesmos 4 bots e 8 livros, mas sem alvo de lucro e sem stop móvel: só a regra do livro, o stop simples e o filtro de tendência. Menos chance de escolher uma regra que só teve sorte.",
    "data": "2026-12-01",
    "regras": 252,
-   "meses": 54,
+   "meses": 55,
    "dinheiro": {
-    "equipe": 1603.85,
-    "sozinhos": 1758.58,
-    "surfista": 2155.06,
-    "cruzador": 2410.41,
-    "pechincheiro": 1449.88,
-    "leitor": 1018.96
+    "equipe": 1562.09,
+    "sozinhos": 1499,
+    "surfista": 1901.4,
+    "cruzador": 1925.26,
+    "pechincheiro": 1370.32,
+    "leitor": 799.01
    },
-   "quedaEquipe": 20.2
+   "quedaEquipe": 30.4,
+   "medicaoAntiga": {
+    "dinheiro": {
+     "equipe": 1603.85,
+     "sozinhos": 1758.58,
+     "surfista": 2155.06,
+     "cruzador": 2410.41,
+     "pechincheiro": 1449.88,
+     "leitor": 1018.96
+    },
+    "quedaEquipe": 20.2
+   }
+  },
+  {
+   "id": "v4",
+   "nome": "Estudo igual à vida real",
+   "descricao": "Mesmos bots e mesmas regras da versão 3. Agora quem compra com uma regra vende com a mesma regra, a regra só muda uma vez por mês e o estudo funciona igual à demo ao vivo.",
+   "data": "2026-12-29",
+   "regras": 252,
+   "meses": 55,
+   "dinheiro": {
+    "equipe": 1526.52,
+    "sozinhos": 1510.77,
+    "surfista": 1902.32,
+    "cruzador": 1805.75,
+    "pechincheiro": 1428.68,
+    "leitor": 906.31
+   },
+   "quedaEquipe": 31.4
   }
  ]
 }

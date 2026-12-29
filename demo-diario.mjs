@@ -1,13 +1,14 @@
 // Demo ao vivo (dinheiro de mentira) dos bots da equipe.
 // Cada bot começa com US$ 1.000, divididos igualmente entre as 6 moedas,
-// e usa a regra que aprendeu por último no estudo (progresso.json).
+// e usa a regra que o estudo escolheu para o mês (progresso.json). O que ele já comprou
+// continua seguindo a regra com que foi comprado, até ser vendido.
 // Pode rodar a qualquer hora: decisões só acontecem em velas diárias fechadas,
 // mas o valor é atualizado com o preço do momento. Nenhuma ordem real é enviada.
 
 import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOEDAS, BOTS, TAXA, FIXA, buscarVelas, buscarHumor, anexarHumor, passo, descrever } from './estrategia.mjs';
+import { MOEDAS, BOTS, TAXA, buscarVelas, buscarHumor, anexarHumor, passo, descrever } from './estrategia.mjs';
 
 const PASTA = dirname(fileURLToPath(import.meta.url));
 const ARQ = join(PASTA, 'carteira-demo.json');
@@ -23,15 +24,21 @@ const sinal = (n) => (n >= 0 ? '+' : '−') + us(Math.abs(n), 2);
 const cls = (n) => (n >= 0 ? 'pos' : 'neg');
 
 async function main() {
-  const prog = existsSync(PROG) ? JSON.parse(readFileSync(PROG, 'utf8')) : null;
-  const regra = (id) => prog?.atuais?.[id]?.config || FIXA;
+  if (!existsSync(PROG)) throw new Error('Falta o progresso.json. Rode antes: node estudo.mjs');
+  const prog = JSON.parse(readFileSync(PROG, 'utf8'));
+  // Regra do bot no dia `t`: muda só na virada do mês do estudo. null = parado (não compra nada novo).
+  const regra = (id, t) => {
+    const D = dia(t);
+    if (D >= prog.desde) return prog.atuais[id].config;
+    return prog.passos.findLast((p) => p.inicio <= D)?.bots[id].config ?? null;
+  };
   let estado = existsSync(ARQ) ? JSON.parse(readFileSync(ARQ, 'utf8')) : null;
   if (!estado?.bots || Object.keys(estado.bots).length !== BOTS.length || !BOTS.every((b) => estado.bots[b.id]))
     estado = { inicio: null, bots: {}, operacoes: [], historico: [], precoInicial: {} };   // começa de novo quando a equipe muda
   // Registro dia a dia. Se ainda não existe, refaz a demo desde o primeiro dia para preencher.
   if (estado.inicio && !estado.dias) {
     for (const b of Object.values(estado.bots)) for (const c of Object.values(b.moedas)) {
-      Object.assign(c, { usdt: POR_MOEDA, moeda: 0, entrada: 0, topo: 0, ultimaVela: Date.parse(estado.inicio + 'T00:00:00Z') });
+      Object.assign(c, { usdt: POR_MOEDA, moeda: 0, entrada: 0, topo: 0, tEntrada: 0, regra: null, ultimaVela: Date.parse(estado.inicio + 'T00:00:00Z') });
     }
     estado.operacoes = [];
   }
@@ -49,10 +56,10 @@ async function main() {
     for (const b of BOTS) {
       const bot = (estado.bots[b.id] ??= { moedas: {} });
       let c = bot.moedas[par];
-      if (!c) { bot.moedas[par] = { usdt: POR_MOEDA, moeda: 0, entrada: 0, topo: 0, ultimaVela: v.at(-1).t }; continue; }
-      const cfg = regra(b.id);
+      if (!c) { bot.moedas[par] = { usdt: POR_MOEDA, moeda: 0, entrada: 0, topo: 0, tEntrada: 0, regra: null, ultimaVela: v.at(-1).t }; continue; }
       for (let i = 1; i < v.length; i++) {
         if (v[i].t <= c.ultimaVela) continue;
+        const cfg = regra(b.id, v[i].t);
         passo(c, v, i, cfg, (o) => {
           const reg = { data: dia(v[i].t), bot: b.id, par, ...o };
           estado.operacoes.push(reg); novas.push(reg);
@@ -61,7 +68,7 @@ async function main() {
         // fotografia do fechamento do dia
         const D = dia(v[i].t), reg = (estado.dias[D] ??= { data: D, valores: {}, guardar: {}, regras: {}, humor: null });
         (reg.valores[b.id] ??= {})[par] = +(c.usdt + c.moeda * v[i].close).toFixed(2);
-        reg.regras[b.id] = descrever(cfg);
+        reg.regras[b.id] = cfg ? descrever(cfg) : 'Parado: nenhuma regra funcionou no último ano.';
         reg.guardar[par] = +(POR_MOEDA * (1 - TAXA) / estado.precoInicial[par] * v[i].close).toFixed(2);
         if (par === 'BTCUSDT' && v[i].fg != null) reg.humor = v[i].fg;
       }
@@ -72,20 +79,26 @@ async function main() {
   const valores = Object.fromEntries(BOTS.map((b) => [b.id, +valor(b.id).toFixed(2)]));
   const guardar = MOEDAS.reduce((s, par) => s + POR_MOEDA * (1 - TAXA) / estado.precoInicial[par] * agora[par], 0);
   // Dois cenários ao vivo, os dois começando com US$ 1.000 por bot:
-  //  "sozinhos" = cada bot com seus US$ 1.000, sem trocar dinheiro (é a soma dos 3)
-  //  "equipe"   = o dinheiro acompanha os pesos do estudo (50/30/20 para o melhor dos últimos 3 meses)
+  //  "sozinhos" = cada bot com seus US$ 1.000, sem trocar dinheiro (é a soma dos 4)
+  //  "equipe"   = na virada do mês o dinheiro é redividido (40/30/20/10 para o melhor dos últimos 3 meses),
+  //               com taxa sobre a parte investida que muda de mãos; durante o mês cada fatia segue o seu bot
   const inicialTotal = POR_BOT * BOTS.length;
-  const pesos = prog?.pesosAtuais || Object.fromEntries(BOTS.map((b) => [b.id, 1 / BOTS.length]));
   estado.cenarios ??= { equipe: inicialTotal };
-  if (estado.ultimoValor) {
-    const fator = BOTS.reduce((s, b) => s + pesos[b.id] * (valores[b.id] / (estado.ultimoValor[b.id] || valores[b.id])), 0);
-    estado.cenarios.equipe = +(estado.cenarios.equipe * fator).toFixed(2);
+  const eq = estado.cenarios, pesos = prog.pesosAtuais;
+  const antes = eq.fatias || Object.fromEntries(BOTS.map((b) => [b.id, eq.equipe * pesos[b.id]]));
+  let fatias = Object.fromEntries(BOTS.map((b) => [b.id, antes[b.id] * valores[b.id] / (estado.ultimoValor?.[b.id] || valores[b.id])]));
+  let totalEquipe = BOTS.reduce((s, b) => s + fatias[b.id], 0);
+  if (eq.desde && eq.desde !== prog.desde) {
+    const parteInvestida = (id) => 1 - MOEDAS.reduce((s, par) => s + estado.bots[id].moedas[par].usdt, 0) / valores[id];
+    totalEquipe -= BOTS.reduce((s, b) => s + Math.abs(totalEquipe * pesos[b.id] - fatias[b.id]) * parteInvestida(b.id) * TAXA, 0);
+    fatias = Object.fromEntries(BOTS.map((b) => [b.id, totalEquipe * pesos[b.id]]));
   }
+  estado.cenarios = { equipe: +totalEquipe.toFixed(2), fatias, desde: prog.desde };
   estado.ultimoValor = valores;
   estado.cenarios.sozinhos = +BOTS.reduce((s, b) => s + valores[b.id], 0).toFixed(2);
   const hoje = new Date().toISOString().slice(0, 10);
   estado.historico = estado.historico.filter((h) => h.data !== hoje);
-  estado.historico.push({ data: hoje, ...valores, guardar: +guardar.toFixed(2), ...estado.cenarios });
+  estado.historico.push({ data: hoje, ...valores, guardar: +guardar.toFixed(2), equipe: estado.cenarios.equipe, sozinhos: estado.cenarios.sozinhos });
   estado.atualizadoEm = new Date().toISOString();
 
   // Aviso diário (só quando roda no GitHub): resume os dias fechados que ainda não foram avisados
@@ -175,12 +188,13 @@ function relatorio(e, agora, valores, guardar, prog) {
   const comprado = (id) => MOEDAS.filter((par) => e.bots[id].moedas[par].moeda > 0).map((p) => p.replace('USDT', ''));
   const cards = ranking.map((b, i) => {
     const g = valores[b.id] - POR_BOT, cmp = comprado(b.id);
+    const antiga = MOEDAS.filter((p) => { const c = e.bots[b.id].moedas[p]; return c.moeda > 0 && c.regra && descrever(c.regra) !== prog.atuais[b.id].descricao; }).map((p) => p.replace('USDT', ''));
     return `<article class="bot" style="--c:${b.cor}">
-      <div class="topo"><span class="pos-n">${i + 1}º</span><h3>${b.nome}</h3>${prog ? `<span class="peso">${Math.round(prog.pesosAtuais[b.id] * 100)}% na equipe</span>` : ''}</div>
+      <div class="topo"><span class="pos-n">${i + 1}º</span><h3>${b.nome}</h3><span class="peso">${Math.round(e.cenarios.fatias[b.id] / e.cenarios.equipe * 100)}% na equipe</span></div>
       <div class="grande ${cls(g)}">${us(valores[b.id], 2)}</div>
       <div class="${cls(g)}">${g >= 0 ? 'ganhou' : 'perdeu'} ${us(Math.abs(g), 2)}</div>
       <p class="estado">${cmp.length ? `Comprado em: <strong>${cmp.join(', ')}</strong>` : 'Esperando: está sem nenhuma moeda agora.'}</p>
-      <p class="regra">${prog?.atuais?.[b.id]?.descricao || ''}</p></article>`;
+      <p class="regra">${prog.atuais[b.id].descricao}</p>${antiga.length ? `<p class="regra">${antiga.join(', ')}: comprado com a regra anterior, e só sai por ela.</p>` : ''}</article>`;
   }).join('');
   const total = BOTS.reduce((s, b) => s + valores[b.id], 0), total0 = POR_BOT * BOTS.length;
   const ops = e.operacoes.slice().reverse().map((o) => `<tr><td>${o.data}</td>
@@ -228,11 +242,11 @@ th{text-align:left;font:500 12px Inter,sans-serif;color:var(--suave);padding:6px
 <div class="dias">${dias.length ? dias.slice().reverse().slice(0, 90).map((d, i) => htmlDia(d, i === 0)).join('') : '<p class="mudo">O primeiro dia completo aparece depois do próximo fechamento, às 21h.</p>'}</div></section>
 <section><h2>Os dois cenários, ao vivo</h2><p class="sub">Os mesmos ${BOTS.length} bots, começando com ${us(total0)} nos dois cenários. Só muda quem fica com o dinheiro.</p></section>
 <div class="resp">
-  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">40% / 30% / 20% / 10% conforme os últimos 3 meses</span></div><div class="v ${cls(e.cenarios.equipe - total0)}">${us(e.cenarios.equipe, 2)}</div><div class="${cls(e.cenarios.equipe - total0)}">${sinal(e.cenarios.equipe - total0)}</div></div>
+  <div><div class="r">Dar mais para quem vai melhor<br><span class="mudo" style="font-size:12px">40% / 30% / 20% / 10% conforme os últimos 3 meses, redividido uma vez por mês</span></div><div class="v ${cls(e.cenarios.equipe - total0)}">${us(e.cenarios.equipe, 2)}</div><div class="${cls(e.cenarios.equipe - total0)}">${sinal(e.cenarios.equipe - total0)}</div></div>
   <div><div class="r">Cada um por si<br><span class="mudo" style="font-size:12px">cada bot com seus US$ 1.000</span></div><div class="v ${cls(total - total0)}">${us(total, 2)}</div><div class="${cls(total - total0)}">${sinal(total - total0)}</div></div>
   <div><div class="r">Só guardar as moedas<br><span class="mudo" style="font-size:12px">para comparar</span></div><div class="v ${cls(guardar - POR_BOT)}">${us(guardar * BOTS.length, 2)}</div><div class="${cls(guardar - POR_BOT)}">${sinal((guardar - POR_BOT) * BOTS.length)}</div></div>
 </div>
-<p class="sub" style="margin-top:-8px">${Math.abs(e.cenarios.equipe - total) < 1 ? 'Por enquanto os dois cenários estão empatados.' : e.cenarios.equipe > total ? `Por enquanto, dar mais para quem vai melhor está ganhando por ${us(e.cenarios.equipe - total, 2)}.` : `Por enquanto, cada um por si está ganhando por ${us(total - e.cenarios.equipe, 2)}.`} No estudo dos últimos 4,5 anos eles ficaram quase empatados. Veja na <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.</p>
+<p class="sub" style="margin-top:-8px">${Math.abs(e.cenarios.equipe - total) < 1 ? 'Por enquanto os dois cenários estão empatados.' : e.cenarios.equipe > total ? `Por enquanto, dar mais para quem vai melhor está ganhando por ${us(e.cenarios.equipe - total, 2)}.` : `Por enquanto, cada um por si está ganhando por ${us(total - e.cenarios.equipe, 2)}.`} No estudo desde 2022, US$ 1.000 viraram ${us(prog.passos.at(-1).dinheiro.equipe)} dando mais para quem vai melhor e ${us(prog.passos.at(-1).dinheiro.sozinhos)} com cada um por si. Veja na <a href="evolucao.html" style="color:var(--ouro)">Evolução</a>.</p>
 <section><h2>Como cada bot está</h2><div class="bots" style="margin-top:12px">${cards}</div></section>
 <section class="b"><h2>Compras e vendas</h2><div class="t"><table><thead><tr><th>Dia</th><th>Bot</th><th>Moeda</th><th>O que fez</th><th>Preço (US$)</th><th>Resultado</th></tr></thead><tbody>${ops}</tbody></table></div></section>
 </div></body></html>`;
