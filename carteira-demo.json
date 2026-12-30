@@ -714,12 +714,12 @@
     {
       "data": "2026-12-30",
       "surfista": 1000,
-      "cruzador": 980.1,
+      "cruzador": 981.21,
       "pechincheiro": 1000,
       "leitor": 789.31,
-      "guardar": 832.31,
-      "equipe": 3739.1,
-      "sozinhos": 3769.41
+      "guardar": 838.65,
+      "equipe": 3740.36,
+      "sozinhos": 3770.52
     }
   ],
   "precoInicial": {
@@ -731,23 +731,23 @@
     "DOGEUSDT": 0.05933
   },
   "cenarios": {
-    "equipe": 3739.1,
+    "equipe": 3740.36,
     "fatias": {
       "surfista": 751.3140000000001,
-      "cruzador": 1109.5037589022934,
+      "cruzador": 1110.7603135113961,
       "pechincheiro": 1502.6280000000002,
       "leitor": 375.6570000000001
     },
     "desde": "2026-12-14",
-    "sozinhos": 3769.41
+    "sozinhos": 3770.52
   },
   "ultimoValor": {
     "surfista": 1000,
-    "cruzador": 980.1,
+    "cruzador": 981.21,
     "pechincheiro": 1000,
     "leitor": 789.31
   },
-  "atualizadoEm": "2026-12-30T06:52:19.807Z",
+  "atualizadoEm": "2026-12-30T11:45:34.447Z",
   "dias": {
     "2026-12-01": {
       "data": "2026-12-01",
