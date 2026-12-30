@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-29T00:32:07.431Z",
+ "geradoEm": "2026-12-30T03:27:00.659Z",
  "combinacoesTestadas": 252,
  "desde": "2026-12-14",
  "atuais": {
@@ -19082,7 +19082,7 @@
   },
   {
    "inicio": "2026-12-14",
-   "fim": "2026-12-28",
+   "fim": "2026-12-29",
    "parcial": true,
    "bots": {
     "surfista": {
@@ -19174,9 +19174,9 @@
      },
      "descricao": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
      "mudou": false,
-     "lucro": -0.18,
+     "lucro": -2.08,
      "ganhas": 0,
-     "fechadas": 1,
+     "fechadas": 5,
      "treino": {
       "lucro": 10.2,
       "acerto": 19
@@ -19428,17 +19428,17 @@
    },
    "lider": "pechincheiro",
    "vencedor": "surfista",
-   "equipe": -0.05,
-   "ganhoEquipe": -0.84,
-   "mercado": 2.41,
+   "equipe": -0.63,
+   "ganhoEquipe": -9.55,
+   "mercado": 0.32,
    "dinheiro": {
-    "equipe": 1526.52,
-    "mercado": 1669.73,
+    "equipe": 1517.81,
+    "mercado": 1635.65,
     "surfista": 1902.32,
-    "cruzador": 1805.75,
+    "cruzador": 1771.37,
     "pechincheiro": 1428.68,
     "leitor": 906.31,
-    "sozinhos": 1510.77
+    "sozinhos": 1502.17
    }
   }
  ],
@@ -19493,10 +19493,10 @@
     "d": "2025-01-18"
    },
    "ate": {
-    "v": 1805.7540756956723,
-    "d": "2026-12-28"
+    "v": 1771.3696770993129,
+    "d": "2026-12-29"
    },
-   "pct": 45.2
+   "pct": 46.3
   },
   "pechincheiro": {
    "de": {
@@ -19929,6 +19929,21 @@
   },
   {
    "data": "2026-12-28",
+   "pesos": {
+    "pechincheiro": 0.4,
+    "cruzador": 0.3,
+    "surfista": 0.2,
+    "leitor": 0.1
+   },
+   "bots": {
+    "surfista": "Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+    "cruzador": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
+    "pechincheiro": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+    "leitor": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra."
+   }
+  },
+  {
+   "data": "2026-12-29",
    "pesos": {
     "pechincheiro": 0.4,
     "cruzador": 0.3,
@@ -27939,6 +27954,10 @@
   [
    "2026-12-28",
    13
+  ],
+  [
+   "2026-12-29",
+   12
   ]
  ],
  "versoes": [
@@ -28032,10 +28051,10 @@
    "regras": 252,
    "meses": 55,
    "dinheiro": {
-    "equipe": 1526.52,
-    "sozinhos": 1510.77,
+    "equipe": 1517.81,
+    "sozinhos": 1502.17,
     "surfista": 1902.32,
-    "cruzador": 1805.75,
+    "cruzador": 1771.37,
     "pechincheiro": 1428.68,
     "leitor": 906.31
    },
