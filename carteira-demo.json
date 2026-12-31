@@ -8,7 +8,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -17,7 +17,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -26,7 +26,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -35,7 +35,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -44,7 +44,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -53,7 +53,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         }
@@ -66,7 +66,7 @@
           "moeda": 0,
           "entrada": 49024.35,
           "topo": 49024.35,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 1798416000000,
           "regra": null
         },
@@ -75,7 +75,7 @@
           "moeda": 0,
           "entrada": 1579.52,
           "topo": 1617.99,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 1798243200000,
           "regra": null
         },
@@ -84,37 +84,25 @@
           "moeda": 0,
           "entrada": 60.12,
           "topo": 60.12,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 1798416000000,
           "regra": null
         },
         "BNBUSDT": {
-          "usdt": 0,
-          "moeda": 0.35968891769280625,
+          "usdt": 163.00683,
+          "moeda": 0,
           "entrada": 462.9,
           "topo": 464.8,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 1798416000000,
-          "regra": {
-            "rapida": 12,
-            "lenta": 26,
-            "rsiMax": 70,
-            "rsiCompra": 30,
-            "rsiVenda": 60,
-            "janela": 10,
-            "stop": 0.02,
-            "alvo": 0,
-            "movel": 0,
-            "tendencia": false,
-            "estrategia": "medias"
-          }
+          "regra": null
         },
         "XRPUSDT": {
           "usdt": 163.00682999999998,
           "moeda": 0,
           "entrada": 0.7732,
           "topo": 0.7732,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 1798416000000,
           "regra": null
         },
@@ -123,7 +111,7 @@
           "moeda": 0,
           "entrada": 0.04752,
           "topo": 0.04752,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 1798416000000,
           "regra": null
         }
@@ -136,7 +124,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -145,7 +133,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -154,7 +142,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -163,7 +151,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -172,7 +160,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -181,7 +169,7 @@
           "moeda": 0,
           "entrada": 0,
           "topo": 0,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         }
@@ -194,7 +182,7 @@
           "moeda": 0,
           "entrada": 59696.32,
           "topo": 60751.05,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -203,7 +191,7 @@
           "moeda": 0,
           "entrada": 1663.52,
           "topo": 1698.48,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -212,7 +200,7 @@
           "moeda": 0,
           "entrada": 72.49,
           "topo": 73.75,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -221,7 +209,7 @@
           "moeda": 0,
           "entrada": 565.92,
           "topo": 574.35,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -230,7 +218,7 @@
           "moeda": 0,
           "entrada": 0.9474,
           "topo": 0.9574,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         },
@@ -239,7 +227,7 @@
           "moeda": 0,
           "entrada": 0.05873,
           "topo": 0.06035,
-          "ultimaVela": 1798502400000,
+          "ultimaVela": 1798588800000,
           "tEntrada": 0,
           "regra": null
         }
@@ -418,6 +406,14 @@
       "tipo": "STOP",
       "preco": 0.046569599999999996,
       "res": -2.195902000000005
+    },
+    {
+      "data": "2026-12-30",
+      "bot": "cruzador",
+      "par": "BNBUSDT",
+      "tipo": "STOP",
+      "preco": 453.642,
+      "res": -2.195901999999983
     }
   ],
   "historico": [
@@ -720,6 +716,16 @@
       "guardar": 824.13,
       "equipe": 3738.04,
       "sozinhos": 3768.47
+    },
+    {
+      "data": "2026-12-31",
+      "surfista": 1000,
+      "cruzador": 978.04,
+      "pechincheiro": 1000,
+      "leitor": 789.31,
+      "guardar": 859.1,
+      "equipe": 3736.77,
+      "sozinhos": 3767.35
     }
   ],
   "precoInicial": {
@@ -731,23 +737,23 @@
     "DOGEUSDT": 0.05933
   },
   "cenarios": {
-    "equipe": 3738.04,
+    "equipe": 3736.77,
     "fatias": {
       "surfista": 751.3140000000001,
-      "cruzador": 1108.439649593684,
+      "cruzador": 1107.1717746727875,
       "pechincheiro": 1502.6280000000002,
       "leitor": 375.6570000000001
     },
     "desde": "2026-12-14",
-    "sozinhos": 3768.47
+    "sozinhos": 3767.35
   },
   "ultimoValor": {
     "surfista": 1000,
-    "cruzador": 979.16,
+    "cruzador": 978.04,
     "pechincheiro": 1000,
     "leitor": 789.31
   },
-  "atualizadoEm": "2026-12-30T20:18:23.710Z",
+  "atualizadoEm": "2026-12-31T00:59:05.976Z",
   "dias": {
     "2026-12-01": {
       "data": "2026-12-01",
@@ -2256,7 +2262,59 @@
         "leitor": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra."
       },
       "humor": 12
+    },
+    "2026-12-30": {
+      "data": "2026-12-30",
+      "valores": {
+        "surfista": {
+          "BTCUSDT": 166.67,
+          "ETHUSDT": 166.67,
+          "SOLUSDT": 166.67,
+          "BNBUSDT": 166.67,
+          "XRPUSDT": 166.67,
+          "DOGEUSDT": 166.67
+        },
+        "cruzador": {
+          "BTCUSDT": 163.01,
+          "ETHUSDT": 163.01,
+          "SOLUSDT": 163.01,
+          "BNBUSDT": 163.01,
+          "XRPUSDT": 163.01,
+          "DOGEUSDT": 163.01
+        },
+        "pechincheiro": {
+          "BTCUSDT": 166.67,
+          "ETHUSDT": 166.67,
+          "SOLUSDT": 166.67,
+          "BNBUSDT": 166.67,
+          "XRPUSDT": 166.67,
+          "DOGEUSDT": 166.67
+        },
+        "leitor": {
+          "BTCUSDT": 126.78,
+          "ETHUSDT": 141.43,
+          "SOLUSDT": 132.19,
+          "BNBUSDT": 126.53,
+          "XRPUSDT": 129.17,
+          "DOGEUSDT": 133.23
+        }
+      },
+      "guardar": {
+        "BTCUSDT": 139.65,
+        "ETHUSDT": 159.57,
+        "SOLUSDT": 138.58,
+        "BNBUSDT": 139.18,
+        "XRPUSDT": 133.68,
+        "DOGEUSDT": 132.01
+      },
+      "regras": {
+        "surfista": "Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+        "cruzador": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
+        "pechincheiro": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+        "leitor": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra."
+      },
+      "humor": 10
     }
   },
-  "ultimoAviso": "2026-12-29"
+  "ultimoAviso": "2026-12-30"
 }
