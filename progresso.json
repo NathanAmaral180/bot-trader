@@ -1,5 +1,5 @@
 {
- "geradoEm": "2027-01-01T03:43:55.800Z",
+ "geradoEm": "2027-01-02T01:55:39.756Z",
  "combinacoesTestadas": 252,
  "desde": "2026-12-14",
  "atuais": {
@@ -19082,7 +19082,7 @@
   },
   {
    "inicio": "2026-12-14",
-   "fim": "2026-12-31",
+   "fim": "2027-01-01",
    "parcial": true,
    "bots": {
     "surfista": {
@@ -19430,10 +19430,10 @@
    "vencedor": "surfista",
    "equipe": -0.66,
    "ganhoEquipe": -10.06,
-   "mercado": 1.53,
+   "mercado": -1.35,
    "dinheiro": {
     "equipe": 1517.3,
-    "mercado": 1655.37,
+    "mercado": 1608.37,
     "surfista": 1902.32,
     "cruzador": 1769.34,
     "pechincheiro": 1428.68,
@@ -19974,6 +19974,21 @@
   },
   {
    "data": "2026-12-31",
+   "pesos": {
+    "pechincheiro": 0.4,
+    "cruzador": 0.3,
+    "surfista": 0.2,
+    "leitor": 0.1
+   },
+   "bots": {
+    "surfista": "Compra quando o preço passa da máxima dos últimos 20 dias; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+    "cruzador": "Compra quando a média de 12 dias passa por cima da média de 26 dias; vende se cair 2% do preço de compra.",
+    "pechincheiro": "Compra quando o preço volta para dentro da Banda de Bollinger de baixo (2 desvios) e vende ao passar da linha do meio; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra.",
+    "leitor": "Compra quando o Índice de Medo e Ganância cai para 30 ou menos (medo) e vende quando sobe para 60 ou mais; só compra se a moeda estiver subindo no longo prazo; vende se cair 2% do preço de compra."
+   }
+  },
+  {
+   "data": "2027-01-01",
    "pesos": {
     "pechincheiro": 0.4,
     "cruzador": 0.3,
@@ -27995,6 +28010,10 @@
   ],
   [
    "2026-12-31",
+   19
+  ],
+  [
+   "2027-01-01",
    19
   ]
  ],
